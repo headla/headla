@@ -1,0 +1,2 @@
+# Long functions are hard to read and review. Exceptions: ARCHITECTURE.md.
+too-many-lines-threshold = 60

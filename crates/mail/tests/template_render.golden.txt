@@ -1,0 +1,504 @@
+==== invite en
+SUBJECT: You are invited to <project & "x">
+TEXT:
+Hello <name & "x">,
+
+You have been invited to <project & "x">. Choose your password to start:
+
+<link & "x">
+
+The link works once and expires in <minutes & "x"> minutes. If it has expired, ask the person who invited you to send a new one.
+
+If you did not expect this email, you can ignore it.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">You are invited to &lt;project &amp; &quot;x&quot;&gt;</h2>
+<p>Hello &lt;name &amp; &quot;x&quot;&gt;,</p>
+<p>You have been invited to &lt;project &amp; &quot;x&quot;&gt;. Choose your password to start:</p>
+<p><a href="&lt;link &amp; &quot;x&quot;&gt;" style="display: inline-block; background: #2f6fe0; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 6px; font-weight: 600;">Choose your password</a></p>
+<p style="color: #445063; font-size: 14px;">The link works once and expires in &lt;minutes &amp; &quot;x&quot;&gt; minutes. If it has expired, ask the person who invited you to send a new one.</p>
+<p style="color: #445063; font-size: 14px;">If you did not expect this email, you can ignore it.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== invite de
+SUBJECT: You are invited to <project & "x">
+TEXT:
+Hello <name & "x">,
+
+You have been invited to <project & "x">. Choose your password to start:
+
+<link & "x">
+
+The link works once and expires in <minutes & "x"> minutes. If it has expired, ask the person who invited you to send a new one.
+
+If you did not expect this email, you can ignore it.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">You are invited to &lt;project &amp; &quot;x&quot;&gt;</h2>
+<p>Hello &lt;name &amp; &quot;x&quot;&gt;,</p>
+<p>You have been invited to &lt;project &amp; &quot;x&quot;&gt;. Choose your password to start:</p>
+<p><a href="&lt;link &amp; &quot;x&quot;&gt;" style="display: inline-block; background: #2f6fe0; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 6px; font-weight: 600;">Choose your password</a></p>
+<p style="color: #445063; font-size: 14px;">The link works once and expires in &lt;minutes &amp; &quot;x&quot;&gt; minutes. If it has expired, ask the person who invited you to send a new one.</p>
+<p style="color: #445063; font-size: 14px;">If you did not expect this email, you can ignore it.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== reset en
+SUBJECT: Reset your <project & "x"> password
+TEXT:
+Hello,
+
+Someone asked to reset the password of your <project & "x"> account. To choose a new password, open this link:
+
+<link & "x">
+
+The link works once and expires in <minutes & "x"> minutes.
+
+If you did not ask for this, ignore this email: your password stays as it is.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">Reset your &lt;project &amp; &quot;x&quot;&gt; password</h2>
+<p>Someone asked to reset the password of your &lt;project &amp; &quot;x&quot;&gt; account. To choose a new password, use the button:</p>
+<p><a href="&lt;link &amp; &quot;x&quot;&gt;" style="display: inline-block; background: #2f6fe0; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 6px; font-weight: 600;">Choose a new password</a></p>
+<p style="color: #445063; font-size: 14px;">The link works once and expires in &lt;minutes &amp; &quot;x&quot;&gt; minutes.</p>
+<p style="color: #445063; font-size: 14px;">If you did not ask for this, ignore this email: your password stays as it is.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== reset de
+SUBJECT: Reset your <project & "x"> password
+TEXT:
+Hello,
+
+Someone asked to reset the password of your <project & "x"> account. To choose a new password, open this link:
+
+<link & "x">
+
+The link works once and expires in <minutes & "x"> minutes.
+
+If you did not ask for this, ignore this email: your password stays as it is.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">Reset your &lt;project &amp; &quot;x&quot;&gt; password</h2>
+<p>Someone asked to reset the password of your &lt;project &amp; &quot;x&quot;&gt; account. To choose a new password, use the button:</p>
+<p><a href="&lt;link &amp; &quot;x&quot;&gt;" style="display: inline-block; background: #2f6fe0; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 6px; font-weight: 600;">Choose a new password</a></p>
+<p style="color: #445063; font-size: 14px;">The link works once and expires in &lt;minutes &amp; &quot;x&quot;&gt; minutes.</p>
+<p style="color: #445063; font-size: 14px;">If you did not ask for this, ignore this email: your password stays as it is.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== password_changed en
+SUBJECT: Your <project & "x"> password was changed
+TEXT:
+Hello,
+
+The password of your <project & "x"> account was changed on <when & "x">.
+
+If this was you, there is nothing to do. If it was not, ask an administrator to suspend the account, and reset your password.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">Your &lt;project &amp; &quot;x&quot;&gt; password was changed</h2>
+<p>The password of your &lt;project &amp; &quot;x&quot;&gt; account was changed on &lt;when &amp; &quot;x&quot;&gt;.</p>
+<p style="color: #445063; font-size: 14px;">If this was you, there is nothing to do. If it was not, ask an administrator to suspend the account, and reset your password.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== password_changed de
+SUBJECT: Your <project & "x"> password was changed
+TEXT:
+Hello,
+
+The password of your <project & "x"> account was changed on <when & "x">.
+
+If this was you, there is nothing to do. If it was not, ask an administrator to suspend the account, and reset your password.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">Your &lt;project &amp; &quot;x&quot;&gt; password was changed</h2>
+<p>The password of your &lt;project &amp; &quot;x&quot;&gt; account was changed on &lt;when &amp; &quot;x&quot;&gt;.</p>
+<p style="color: #445063; font-size: 14px;">If this was you, there is nothing to do. If it was not, ask an administrator to suspend the account, and reset your password.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== new_sign_in en
+SUBJECT: New sign-in to <project & "x">
+TEXT:
+Hello,
+
+Your <project & "x"> account was just used to sign in from a device we have not seen before.
+
+  When:   <when & "x">
+  Device: <device & "x">
+  From:   <ip & "x">
+
+If this was you, there is nothing to do. If it was not, change your password now and tell an administrator.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">New sign-in to &lt;project &amp; &quot;x&quot;&gt;</h2>
+<p>Your &lt;project &amp; &quot;x&quot;&gt; account was just used to sign in from a device we have not seen before.</p>
+<table style="border-collapse: collapse;">
+<tr><td style="padding: 2px 16px 2px 0; color: #445063;">When</td><td>&lt;when &amp; &quot;x&quot;&gt;</td></tr>
+<tr><td style="padding: 2px 16px 2px 0; color: #445063;">Device</td><td>&lt;device &amp; &quot;x&quot;&gt;</td></tr>
+<tr><td style="padding: 2px 16px 2px 0; color: #445063;">From</td><td>&lt;ip &amp; &quot;x&quot;&gt;</td></tr>
+</table>
+<p style="color: #445063; font-size: 14px;">If this was you, there is nothing to do. If it was not, change your password now and tell an administrator.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== new_sign_in de
+SUBJECT: New sign-in to <project & "x">
+TEXT:
+Hello,
+
+Your <project & "x"> account was just used to sign in from a device we have not seen before.
+
+  When:   <when & "x">
+  Device: <device & "x">
+  From:   <ip & "x">
+
+If this was you, there is nothing to do. If it was not, change your password now and tell an administrator.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">New sign-in to &lt;project &amp; &quot;x&quot;&gt;</h2>
+<p>Your &lt;project &amp; &quot;x&quot;&gt; account was just used to sign in from a device we have not seen before.</p>
+<table style="border-collapse: collapse;">
+<tr><td style="padding: 2px 16px 2px 0; color: #445063;">When</td><td>&lt;when &amp; &quot;x&quot;&gt;</td></tr>
+<tr><td style="padding: 2px 16px 2px 0; color: #445063;">Device</td><td>&lt;device &amp; &quot;x&quot;&gt;</td></tr>
+<tr><td style="padding: 2px 16px 2px 0; color: #445063;">From</td><td>&lt;ip &amp; &quot;x&quot;&gt;</td></tr>
+</table>
+<p style="color: #445063; font-size: 14px;">If this was you, there is nothing to do. If it was not, change your password now and tell an administrator.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== email_change_confirm en
+SUBJECT: Confirm your new <project & "x"> email address
+TEXT:
+Hello,
+
+A change of the email address of a <project & "x"> account to this address (<new_email & "x">) was asked for. To confirm it, open this link:
+
+<link & "x">
+
+The link works once and expires in <minutes & "x"> minutes. Until then nothing has changed.
+
+If you did not ask for this, ignore this email: the address stays as it is.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">Confirm your new &lt;project &amp; &quot;x&quot;&gt; email address</h2>
+<p>A change of the email address of a &lt;project &amp; &quot;x&quot;&gt; account to this address (&lt;new_email &amp; &quot;x&quot;&gt;) was asked for. To confirm it, use the button:</p>
+<p><a href="&lt;link &amp; &quot;x&quot;&gt;" style="display: inline-block; background: #2f6fe0; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 6px; font-weight: 600;">Confirm the new address</a></p>
+<p style="color: #445063; font-size: 14px;">The link works once and expires in &lt;minutes &amp; &quot;x&quot;&gt; minutes. Until then nothing has changed.</p>
+<p style="color: #445063; font-size: 14px;">If you did not ask for this, ignore this email: the address stays as it is.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== email_change_confirm de
+SUBJECT: Confirm your new <project & "x"> email address
+TEXT:
+Hello,
+
+A change of the email address of a <project & "x"> account to this address (<new_email & "x">) was asked for. To confirm it, open this link:
+
+<link & "x">
+
+The link works once and expires in <minutes & "x"> minutes. Until then nothing has changed.
+
+If you did not ask for this, ignore this email: the address stays as it is.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">Confirm your new &lt;project &amp; &quot;x&quot;&gt; email address</h2>
+<p>A change of the email address of a &lt;project &amp; &quot;x&quot;&gt; account to this address (&lt;new_email &amp; &quot;x&quot;&gt;) was asked for. To confirm it, use the button:</p>
+<p><a href="&lt;link &amp; &quot;x&quot;&gt;" style="display: inline-block; background: #2f6fe0; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 6px; font-weight: 600;">Confirm the new address</a></p>
+<p style="color: #445063; font-size: 14px;">The link works once and expires in &lt;minutes &amp; &quot;x&quot;&gt; minutes. Until then nothing has changed.</p>
+<p style="color: #445063; font-size: 14px;">If you did not ask for this, ignore this email: the address stays as it is.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== email_change_notice en
+SUBJECT: A change of your <project & "x"> email address was asked for
+TEXT:
+Hello,
+
+On <when & "x"> someone, signed in to your <project & "x"> account and knowing its password, asked to change the email address of the account to <new_email & "x">.
+
+Nothing has changed yet: the new address has to confirm the change first. If this was you, there is nothing to do. If it was not, change your password now and ask an administrator to end your sessions.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">A change of your &lt;project &amp; &quot;x&quot;&gt; email address was asked for</h2>
+<p>On &lt;when &amp; &quot;x&quot;&gt; someone, signed in to your &lt;project &amp; &quot;x&quot;&gt; account and knowing its password, asked to change the email address of the account to &lt;new_email &amp; &quot;x&quot;&gt;.</p>
+<p style="color: #445063; font-size: 14px;">Nothing has changed yet: the new address has to confirm the change first.</p>
+<p style="color: #445063; font-size: 14px;">If this was you, there is nothing to do. If it was not, change your password now and ask an administrator to end your sessions.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== email_change_notice de
+SUBJECT: A change of your <project & "x"> email address was asked for
+TEXT:
+Hello,
+
+On <when & "x"> someone, signed in to your <project & "x"> account and knowing its password, asked to change the email address of the account to <new_email & "x">.
+
+Nothing has changed yet: the new address has to confirm the change first. If this was you, there is nothing to do. If it was not, change your password now and ask an administrator to end your sessions.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">A change of your &lt;project &amp; &quot;x&quot;&gt; email address was asked for</h2>
+<p>On &lt;when &amp; &quot;x&quot;&gt; someone, signed in to your &lt;project &amp; &quot;x&quot;&gt; account and knowing its password, asked to change the email address of the account to &lt;new_email &amp; &quot;x&quot;&gt;.</p>
+<p style="color: #445063; font-size: 14px;">Nothing has changed yet: the new address has to confirm the change first.</p>
+<p style="color: #445063; font-size: 14px;">If this was you, there is nothing to do. If it was not, change your password now and ask an administrator to end your sessions.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== email_changed en
+SUBJECT: The email address of your <project & "x"> account was changed
+TEXT:
+Hello,
+
+On <when & "x"> the email address of your <project & "x"> account was changed to <new_email & "x">. This address no longer receives messages for the account.
+
+If this was not you, ask an administrator to suspend the account.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">The email address of your &lt;project &amp; &quot;x&quot;&gt; account was changed</h2>
+<p>On &lt;when &amp; &quot;x&quot;&gt; the email address of your &lt;project &amp; &quot;x&quot;&gt; account was changed to &lt;new_email &amp; &quot;x&quot;&gt;. This address no longer receives messages for the account.</p>
+<p style="color: #445063; font-size: 14px;">If this was not you, ask an administrator to suspend the account.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== email_changed de
+SUBJECT: The email address of your <project & "x"> account was changed
+TEXT:
+Hello,
+
+On <when & "x"> the email address of your <project & "x"> account was changed to <new_email & "x">. This address no longer receives messages for the account.
+
+If this was not you, ask an administrator to suspend the account.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">The email address of your &lt;project &amp; &quot;x&quot;&gt; account was changed</h2>
+<p>On &lt;when &amp; &quot;x&quot;&gt; the email address of your &lt;project &amp; &quot;x&quot;&gt; account was changed to &lt;new_email &amp; &quot;x&quot;&gt;. This address no longer receives messages for the account.</p>
+<p style="color: #445063; font-size: 14px;">If this was not you, ask an administrator to suspend the account.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== sign_in_method_changed en
+SUBJECT: A sign-in method of your <project & "x"> account was <what & "x">
+TEXT:
+Hello,
+
+A way to sign in to your <project & "x"> account was <what & "x">: <provider & "x">.
+
+  When: <when & "x">
+  From: <ip & "x">
+
+If this was you, there is nothing to do. If it was not, sign in, remove what you do not know, change your password and tell an administrator.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">A sign-in method was &lt;what &amp; &quot;x&quot;&gt;</h2>
+<p>A way to sign in to your &lt;project &amp; &quot;x&quot;&gt; account was &lt;what &amp; &quot;x&quot;&gt;: &lt;provider &amp; &quot;x&quot;&gt;.</p>
+<table style="border-collapse: collapse;">
+<tr><td style="padding: 2px 16px 2px 0; color: #445063;">When</td><td>&lt;when &amp; &quot;x&quot;&gt;</td></tr>
+<tr><td style="padding: 2px 16px 2px 0; color: #445063;">From</td><td>&lt;ip &amp; &quot;x&quot;&gt;</td></tr>
+</table>
+<p style="color: #445063; font-size: 14px;">If this was you, there is nothing to do. If it was not, sign in, remove what you do not know, change your password and tell an administrator.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== sign_in_method_changed de
+SUBJECT: A sign-in method of your <project & "x"> account was <what & "x">
+TEXT:
+Hello,
+
+A way to sign in to your <project & "x"> account was <what & "x">: <provider & "x">.
+
+  When: <when & "x">
+  From: <ip & "x">
+
+If this was you, there is nothing to do. If it was not, sign in, remove what you do not know, change your password and tell an administrator.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">A sign-in method was &lt;what &amp; &quot;x&quot;&gt;</h2>
+<p>A way to sign in to your &lt;project &amp; &quot;x&quot;&gt; account was &lt;what &amp; &quot;x&quot;&gt;: &lt;provider &amp; &quot;x&quot;&gt;.</p>
+<table style="border-collapse: collapse;">
+<tr><td style="padding: 2px 16px 2px 0; color: #445063;">When</td><td>&lt;when &amp; &quot;x&quot;&gt;</td></tr>
+<tr><td style="padding: 2px 16px 2px 0; color: #445063;">From</td><td>&lt;ip &amp; &quot;x&quot;&gt;</td></tr>
+</table>
+<p style="color: #445063; font-size: 14px;">If this was you, there is nothing to do. If it was not, sign in, remove what you do not know, change your password and tell an administrator.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== test en
+SUBJECT: <project & "x">: test email
+TEXT:
+Hello,
+
+This is a test email from <project & "x">. If you can read it, your email settings work.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">&lt;project &amp; &quot;x&quot;&gt;: test email</h2>
+<p>This is a test email from &lt;project &amp; &quot;x&quot;&gt;. If you can read it, your email settings work.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== test de
+SUBJECT: <project & "x">: test email
+TEXT:
+Hello,
+
+This is a test email from <project & "x">. If you can read it, your email settings work.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">&lt;project &amp; &quot;x&quot;&gt;: test email</h2>
+<p>This is a test email from &lt;project &amp; &quot;x&quot;&gt;. If you can read it, your email settings work.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== account_locked en
+SUBJECT: Your <project & "x"> account was locked
+TEXT:
+Hello,
+
+Your <project & "x"> account was locked after too many failed sign-in attempts. It unlocks by itself after <lock_minutes & "x"> minutes.
+
+If these attempts were yours and you have forgotten your password, choose a new one with this link. It also unlocks your account at once:
+
+<link & "x">
+
+The link works once and expires in <minutes & "x"> minutes.
+
+If the attempts were not yours, someone may be trying to guess your password. Your account is safe while it is locked; a new, strong password keeps it that way.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">Your &lt;project &amp; &quot;x&quot;&gt; account was locked</h2>
+<p>Your &lt;project &amp; &quot;x&quot;&gt; account was locked after too many failed sign-in attempts. It unlocks by itself after &lt;lock_minutes &amp; &quot;x&quot;&gt; minutes.</p>
+<p>If these attempts were yours and you have forgotten your password, choose a new one. It also unlocks your account at once:</p>
+<p><a href="&lt;link &amp; &quot;x&quot;&gt;" style="display: inline-block; background: #2f6fe0; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 6px; font-weight: 600;">Choose a new password</a></p>
+<p style="color: #445063; font-size: 14px;">The link works once and expires in &lt;minutes &amp; &quot;x&quot;&gt; minutes.</p>
+<p style="color: #445063; font-size: 14px;">If the attempts were not yours, someone may be trying to guess your password. Your account is safe while it is locked; a new, strong password keeps it that way.</p>
+</body>
+</html>
+
+MESSAGE-ID: []
+==== account_locked de
+SUBJECT: Your <project & "x"> account was locked
+TEXT:
+Hello,
+
+Your <project & "x"> account was locked after too many failed sign-in attempts. It unlocks by itself after <lock_minutes & "x"> minutes.
+
+If these attempts were yours and you have forgotten your password, choose a new one with this link. It also unlocks your account at once:
+
+<link & "x">
+
+The link works once and expires in <minutes & "x"> minutes.
+
+If the attempts were not yours, someone may be trying to guess your password. Your account is safe while it is locked; a new, strong password keeps it that way.
+
+HTML:
+<!doctype html>
+<html>
+<body style="font-family: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif; color: #0b0f17; background: #ffffff; line-height: 1.5; max-width: 520px; margin: 0 auto; padding: 24px;">
+<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin: 0 0 16px;"><tr><td style="padding: 0 12px 0 0; vertical-align: middle;"><img src="cid:headla-mark" width="48" height="56" alt="" style="display: block; border: 0;"></td><td style="padding: 0; vertical-align: middle; font-size: 22px; font-weight: 700; color: #0b0f17;">Headla</td></tr></table>
+<h2 style="margin: 0 0 16px;">Your &lt;project &amp; &quot;x&quot;&gt; account was locked</h2>
+<p>Your &lt;project &amp; &quot;x&quot;&gt; account was locked after too many failed sign-in attempts. It unlocks by itself after &lt;lock_minutes &amp; &quot;x&quot;&gt; minutes.</p>
+<p>If these attempts were yours and you have forgotten your password, choose a new one. It also unlocks your account at once:</p>
+<p><a href="&lt;link &amp; &quot;x&quot;&gt;" style="display: inline-block; background: #2f6fe0; color: #ffffff; text-decoration: none; padding: 10px 18px; border-radius: 6px; font-weight: 600;">Choose a new password</a></p>
+<p style="color: #445063; font-size: 14px;">The link works once and expires in &lt;minutes &amp; &quot;x&quot;&gt; minutes.</p>
+<p style="color: #445063; font-size: 14px;">If the attempts were not yours, someone may be trying to guess your password. Your account is safe while it is locked; a new, strong password keeps it that way.</p>
+</body>
+</html>
+
+MESSAGE-ID: []

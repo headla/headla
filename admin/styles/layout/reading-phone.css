@@ -1,0 +1,28 @@
+/* The text size on a phone (issue #269). A bigger text size grows the text, and every length with it; on a phone the room is the window, so
+   the spacing between things (the gutters, the padding of a card) stays the size it has at the default text size, and what must give way
+   (a date and its time in one row) goes one under the other. At the default size nothing here changes. */
+@media (max-width: 600px) {
+  html:root {
+    --space-xs: calc(0.625rem / var(--text-scale, 1));
+    --space-sm: calc(0.75rem / var(--text-scale, 1));
+    --space-md: calc(1rem / var(--text-scale, 1));
+    --space-lg: calc(1.25rem / var(--text-scale, 1));
+    --space-xl: calc(2rem / var(--text-scale, 1));
+  }
+  html:is([data-text-size="large"], [data-text-size="larger"]) :is(.datetime-input, .datetime-input.with-quick) { grid-template-columns: minmax(0, 1fr); }
+  html:is([data-text-size="large"], [data-text-size="larger"]) .datetime-at { display: none; }
+  /* The two dates of a range stand one under the other (its words "From" and "to" before them), the calendar button beside both. */
+  html:is([data-text-size="large"], [data-text-size="larger"]) .range-box { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; row-gap: var(--space-xs); height: auto; }
+  html:is([data-text-size="large"], [data-text-size="larger"]) .range-box > .field-btn { grid-column: 3; grid-row: 1 / span 2; }
+  html:is([data-text-size="large"], [data-text-size="larger"]) .range-box .field-input { min-width: 0; }
+  html:is([data-text-size="large"], [data-text-size="larger"]) .range-box > .range-sep { padding-inline-start: 0.75rem; }
+  /* The row of the header needs 388 px with the product name at the default size: with a bigger text the name leaves it out. */
+  html:is([data-text-size="large"], [data-text-size="larger"]) .brand-name { display: none; }
+  /* The pages of a long list (previous, 1 2 3 … 29, next) are 44 px targets; when they do not fit in a row at this size they close up and wrap. */
+  html:is([data-text-size="large"], [data-text-size="larger"]) .pagination { gap: 0.25rem; flex-wrap: wrap; justify-content: center; }
+  /* A date and time with its zone beside it (the item form): the two boxes stand one under the other too, the note of the zone and the row of
+     Now, Clear and Change time zone follow, and that row wraps instead of widening the page. */
+  html:is([data-text-size="large"], [data-text-size="larger"]) :is(.datetime-input.with-zone, .item-fields .datetime-input.with-zone, .item-fields .datetime-input.with-quick.with-zone) { grid-template-columns: minmax(0, 1fr); }
+  html:is([data-text-size="large"], [data-text-size="larger"]) .datetime-input.with-zone > .zone-note { grid-row: 3; min-width: 0; }
+  html:is([data-text-size="large"], [data-text-size="larger"]) .datetime-input.with-zone > .date-quick { grid-row: 4; flex-wrap: wrap; max-width: 100%; }
+}

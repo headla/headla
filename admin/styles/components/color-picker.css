@@ -1,0 +1,60 @@
+/* The colour picker of the Colour control (issue #246): it opens in a popover from the colour square in the box. The area
+   (saturation across, brightness up) and the hue strip are dragged with a mouse or a finger (no page scroll while dragging)
+   and moved with the arrow keys. Every part fills the popover's one column, with one 12 px step between parts, and every
+   ring (focus, chosen colour) is drawn inside its own box, so all left edges line up. */
+/* The popover is as wide as the box, at most 360 px on a wide form; on a phone it is a sheet (below). */
+.popover:has(> .color-panel) { max-width: 22.5rem; }
+/* The colour square is a button: a segment at the start of the box (over the box's own border, in the box's border colour)
+   with the colour and a chevron, as high as the box (36 px, 44 px on a phone). */
+.color-open { order: -1; flex: none; align-self: stretch; display: inline-flex; align-items: center; gap: 0.25rem; min-width: 3.25rem;
+  margin-block: -1px; margin-inline: -1px 0; padding: 0 0.5rem; border: 1px solid; border-color: inherit; border-inline-end-color: var(--gray-5);
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm); background: var(--gray-0); color: var(--gray-7); cursor: pointer; }
+[dir=rtl] .color-open { border-radius: 0 var(--radius-sm) var(--radius-sm) 0; }
+.color-open:hover { background: var(--gray-1); color: var(--gray-9); }
+.color-open .color-preview { margin: 0; }
+.color-open-chevron { display: inline-flex; transition: transform .12s; }
+.color-open[aria-expanded=true] .color-open-chevron { transform: rotate(180deg); }
+.color-open:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.color-panel { display: grid; gap: 0.75rem; }
+.color-picker { display: grid; gap: 0.75rem; width: 100%; user-select: none; }
+.cp-area { position: relative; height: 10rem; border-radius: var(--radius-md); cursor: crosshair; touch-action: none; }
+.cp-hue { position: relative; height: 1.75rem; display: flex; align-items: center; cursor: pointer; touch-action: none; border-radius: 0.875rem; }
+.cp-hue-bar { width: 100%; height: 1.75rem; border-radius: 0.875rem; }
+.cp-marker { position: absolute; width: 1.5rem; height: 1.5rem; border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none; box-sizing: border-box; }
+/* The strip and the area have one handle size, and the strip's handle sits inside its track (issue 363). */
+.cp-hue .cp-marker { top: 50%; }
+.cp-area:focus-visible, .cp-hue:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; box-shadow: inset 0 0 0 4px var(--surface); }
+.color-picker.disabled .cp-area, .color-picker.disabled .cp-hue { cursor: default; opacity: 0.5; }
+.color-choices { display: grid; gap: 0.25rem; }
+.color-choices-label { font-size: 0.8125rem; color: var(--gray-7); }
+.color-choices .color-presets { margin-top: 0; }
+/* The title (the field's name) and the close button at the head of the popover (issue 363). */
+.color-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; }
+.color-panel-title { margin: 0; font-size: 0.9375rem; font-weight: 600; color: var(--gray-9); line-height: 1.3; overflow-wrap: anywhere; }
+.color-close { flex: none; }
+/* The foot: on a wide window only Done (the hex box is the field's own box beside the popover); on a phone the hex box and Done. */
+.color-panel-foot { display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; }
+.color-panel-hex { display: none; }
+@media (max-width: 600px) {
+  .color-open { min-width: 4rem; }
+  .color-open .color-preview { width: 1.5rem; height: 1.5rem; }
+  .color-panel { grid-template-columns: minmax(0, 1fr); }
+  .color-panel-title { font-size: 1rem; }
+  .color-panel-hex { display: flex; flex: 1 1 auto; min-width: 0; }
+  .color-panel-foot { justify-content: flex-start; }
+  /* A sheet along the bottom over a dimmed page: the whole width, nothing cut off beside it. The inline place of the
+     popover is worked out for a popover under its field, so the sheet sets its own. */
+  .popover:has(> .color-panel) { left: 0 !important; right: 0; top: auto !important; bottom: 0 !important; width: auto !important; max-width: none;
+    max-height: 90vh !important; padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom)); border-radius: var(--radius-md) var(--radius-md) 0 0; }
+  .popover-scrim:has(+ .popover > .color-panel) { background: var(--overlay); }
+  .color-done { min-height: var(--touch, 44px); min-width: 6rem; }
+  .cp-area { height: 11.25rem; }
+  .cp-marker { width: 1.75rem; height: 1.75rem; }
+  /* The strip is a 44 px target with a 44 px thumb on a 32 px track; the 6 px above and below the track lie in the step,
+     so the track still looks 12 px away from its neighbours. */
+  .cp-hue { height: var(--touch, 44px); margin-block: -0.375rem; }
+  .cp-hue-bar { height: 2rem; border-radius: 1rem; }
+  /* The strip's thumb is the area's marker in size (28 px), inside the 32 px track. */
+  /* The swatches are 44 px targets; the colour is the 24 px inside them (issue 363). */
+  .color-presets .swatch { width: var(--touch, 44px); height: var(--touch, 44px); padding: 0.625rem; border: 0; background-clip: content-box; }
+}

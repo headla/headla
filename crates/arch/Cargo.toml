@@ -1,0 +1,27 @@
+[package]
+name = "headla-arch"
+description = "Headla architecture tests: the rules of the source tree, with baselines that can only shrink"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+publish = false
+
+# The rules read the source tree as text. The core gives the registries (the ids of the controls and
+# formats, for the registry tests and the generated reference pages), and serde_json is what its checks
+# speak. Nothing
+# in the workspace can depend on this crate.
+
+[dependencies]
+headla-core = { workspace = true }
+headla-testroot = { workspace = true }
+serde_json.workspace = true
+
+[dev-dependencies]
+headla-events = { workspace = true }
+headla-registry-build = { workspace = true }
+
+[lints]
+workspace = true

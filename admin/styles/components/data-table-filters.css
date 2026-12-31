@@ -1,0 +1,98 @@
+/* The bar of a list with filters (issues #40 and #339): the search box, the Filter button and the Columns button are one row of one height, and the
+   chips of the active filters are a row of their own under them; the controls of the bar are as high as each other. */
+.dt { --ctl-h: 2.25rem; }
+.dt-toolbar { flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.dt-filters { display: contents; }
+.dt-filters > .input-icon { order: 0; flex: 0 1 15rem; min-width: min(100%, 12.5rem); }
+.dt-filters > .filter-toggle { order: 1; }
+.dt-toolbar > .grow { order: 2; flex: 1 1 0; }
+.dt-toolbar > [data-testid=columns-menu] { order: 3; }
+.dt-filters > .filter-chips { order: 4; flex: 1 1 100%; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm); min-width: 0; }
+.dt-toolbar .input-icon, .dt-toolbar .input-icon .input, .dt-toolbar > .btn, .dt-filters > .btn, .dt-toolbar .filter-chips .btn, .filter-chips .chip { height: var(--ctl-h); box-sizing: border-box; }
+.dt-toolbar > .btn, .dt-filters > .btn, .dt-toolbar .filter-chips .btn { display: inline-flex; align-items: center; gap: 0.375rem; padding-block: 0; flex: none; }
+.filter-toggle[aria-expanded=true] { background: var(--primary-light); border-color: var(--primary); color: var(--primary-text); }
+.filter-toggle[aria-expanded=true] { position: relative; z-index: 92; }
+.filter-count { display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 600; }
+
+/* A chip: its words (a click changes the filter) and a cross that is a target of its own. */
+.filter-chips .chip { display: inline-flex; align-items: center; gap: 2px; padding: 0 0.25rem 0 0.75rem; border: 1px solid var(--gray-3); border-radius: calc(var(--ctl-h) / 2); background: var(--gray-1); font-size: 0.8125rem; color: var(--gray-9); white-space: nowrap; flex: none; max-width: 100%; }
+.filter-chips .chip .chip-label { width: auto; height: 100%; margin: 0; padding: 0 2px; border: 0; background: transparent; border-radius: 0.625rem; font: inherit; color: var(--gray-9); cursor: pointer; overflow: hidden; text-overflow: ellipsis; }
+.filter-chips .chip .chip-label:hover { text-decoration: underline; }
+.filter-chips .chip .chip-x { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin: 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--gray-8); cursor: pointer; flex: none; }
+.filter-chips .chip .chip-x:hover { background: var(--gray-3); color: var(--gray-9); }
+.filter-chips .chip .chip-x svg { width: 0.875rem; height: 0.875rem; }
+.chip-unit { display: inline-flex; align-items: center; gap: var(--space-sm); flex: none; max-width: 100%; }
+.chip-and { display: inline-flex; align-items: center; height: var(--ctl-h); font-size: 0.8125rem; color: var(--gray-7); flex: none; }
+
+/* The panel of a new filter: one layer above the page (the page behind it is dimmed, the Filter button stays above the dim), every control one height. */
+[data-testid=filter-panel-box] { padding: var(--space-md); background: var(--gray-1); box-shadow: var(--shadow-md); }
+.popover-scrim:has(+ [data-testid=filter-panel-box]) { background: var(--overlay); }
+.filter-panel { display: flex; flex-direction: column; gap: var(--space-md); min-width: min(18.75rem, calc(100vw - 2rem)); }
+.filter-panel .field { display: flex; flex-direction: column; gap: var(--space-xs); }
+.filter-panel .label { margin: 0; }
+.filter-panel .input, .filter-panel .select-box, .filter-panel .field-box { min-height: var(--ctl-h); height: var(--ctl-h); box-sizing: border-box; }
+.filter-panel ::placeholder { color: var(--gray-7); opacity: 1; }
+/* And | Or: an outlined control on the edges of the boxes above it, its two options filling it evenly, the chosen one in the colour of the main button. */
+.filter-panel .segmented { display: flex; width: 100%; height: var(--ctl-h); box-sizing: border-box; padding: 0; gap: 0; overflow: hidden; background: var(--surface); border: 1px solid var(--gray-5); border-radius: var(--radius-md); }
+.filter-panel .seg-btn { flex: 1 1 0; display: inline-flex; align-items: center; justify-content: center; min-height: 0; padding-block: 0; border-radius: 0; color: var(--gray-9); }
+.filter-panel .seg-btn + .seg-btn { border-inline-start: 1px solid var(--gray-5); }
+.filter-panel .seg-btn.active { background: var(--primary-light); color: var(--primary-text); font-weight: 600; box-shadow: none; }
+.filter-actions { display: flex; flex-direction: row-reverse; justify-content: flex-start; gap: var(--space-sm); margin-top: var(--space-xs); }
+.filter-actions .btn { height: var(--ctl-h); min-height: var(--ctl-h); }
+/* Add is solid blue when it can be pressed and a flat grey (readable words, no outline) while it waits, so it does not look like Cancel, which has an outline. */
+.filter-actions .btn-filled:disabled { background: var(--gray-3); border-color: var(--gray-3); color: var(--gray-8); opacity: 1; cursor: not-allowed; }
+.filter-pair { display: flex; gap: var(--space-sm); align-items: center; }
+/* The selects and the date boxes of a bar are as high as its buttons, so the controls of one row line up (issue 409). */
+.dt-filters .select-box, .dt-filters .field-box { min-height: var(--ctl-h); height: var(--ctl-h); box-sizing: border-box; }
+/* The box of several choices grows with its rows of chips, so none reaches over its border (issue #1121). */
+.filter-panel .multi-box { height: auto; }
+.filter-pair > .input, .filter-pair > .field-box { flex: 1 1 0; min-width: 0; }
+.filter-pair > .dimmed { flex: none; }
+
+@media (max-width: 600px) {
+  .dt { --ctl-h: var(--touch); }
+  /* The search box takes the whole first row; Filter and Columns sit on the second, so a two-word search reads whole (issue #105). */
+  .dt-toolbar { flex-wrap: wrap; }
+  .dt-filters > .input-icon { flex: 1 1 100%; }
+  .dt-toolbar > .grow { display: none; }
+  /* The Columns button keeps its word on a phone, as the Filter button beside it does: the search box has a row of its own above
+     them (issue #248 review; the sliders alone read as a second filter, issue 342). */
+  .dt-toolbar > [data-testid=columns-menu] { min-width: var(--touch); justify-content: center; }
+  .dt-filters > .filter-toggle { padding-inline: 0.75rem; justify-content: center; }
+  /* Filter and Columns share the second row evenly, edge to edge, so no gap is left between them (issue #546 review). */
+  .dt-toolbar:has(.dt-filters > .filter-toggle) > [data-testid=columns-menu], .dt-filters > .filter-toggle { flex: 1 1 0; min-width: 0; }
+  /* The search box gets the free width, so its whole placeholder shows ("Search authors", issue #341). */
+  .dt-toolbar, .dt-filters { gap: 0.5rem; }
+  .filter-chips .chip .chip-x { width: 2.25rem; height: 2.25rem; }
+  /* The panel is inside the card, with a little room on both sides. */
+  [data-testid=filter-panel-box] { left: 1.5rem !important; right: 1.5rem !important; width: auto !important; max-width: none !important; }
+  .filter-panel { min-width: 0; }
+  /* One row of chips is as high as the boxes above it: the 44 px of its button take in the padding and the border. */
+  .filter-panel .multi-box { padding-block: 0; }
+  .filter-panel .multi-trigger { margin-block: -1px; }
+  .filter-panel .multi-box .chip { margin-block: 0.5rem; }
+}
+/* The search box and the buttons of a bar are one family (issue #546 review): the same frame, the colour of a box's frame (strong enough
+   to see, WCAG 1.4.11), the same corners and the same height, so no control of the row looks like another style. */
+/* Only the bar's own controls: the Columns menu is drawn inside the bar, and its small buttons keep their own look. */
+:is(.dt-toolbar, .dt-filters) > .input-icon > .input:not(:focus):not(:hover):not(.invalid),
+:is(.dt-toolbar, .dt-filters) > .btn-default:not([aria-expanded=true]):not(:disabled) { border-color: var(--gray-5); }
+:is(.dt-toolbar, .dt-filters) > .input-icon > .input, :is(.dt-toolbar, .dt-filters) > .btn-default { border-radius: var(--radius-md); }
+/* The search box of a list read whole (roles, users, tokens, collections; issue #341). */
+.list-search { flex: 1 1 7.5rem; min-width: min(100%, 12.5rem); max-width: 15rem; }
+@media (max-width: 600px) { .dt-toolbar:has(.list-search) > .grow { display: none; } .list-search { max-width: none; } .dt-toolbar .list-search .input, .dt-toolbar > .btn { height: var(--touch); box-sizing: border-box; } }
+/* Filters that fold behind one button on a phone (Activity, issue #341); the button is not there on a wider window. On a wider window the
+   filters are one box that wraps inside itself, so the Columns button keeps the first row, at the right edge. */
+.dt-toolbar > .filters-fold { display: none; }
+.dt-filters.foldable { display: flex; flex: 1 1 0; min-width: 0; flex-wrap: wrap; align-items: center; gap: var(--space-sm); }
+.dt-toolbar:has(> .dt-filters.foldable) > .grow { display: none; }
+.dt-toolbar > [data-testid=columns-menu] { margin-inline-start: auto; }
+@media (max-width: 600px) {
+  /* The button is alone in the bar, so it fills the bar (issue #1208). */
+  .dt-toolbar > .filters-fold { display: inline-flex; height: var(--touch); flex: 1 1 100%; justify-content: center; }
+  .dt-filters.foldable:not(.open) { display: none; }
+  .dt-filters.foldable.open { flex-basis: 100%; }
+}
+/* The toolbar's two buttons (Filter and Columns) have one label size, so their words sit on one line of type (issue #268). */
+/* The Filter button sits in `.dt-filters` (a `display: contents` box), so it is named here too: the same size and weight as Columns (issue #545 review). */
+.dt-toolbar > .btn, .dt-filters > .btn, .dt-toolbar > [data-testid=columns-menu] { font-size: 0.875rem; font-weight: 600; }

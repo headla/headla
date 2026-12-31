@@ -1,0 +1,15 @@
+/* ---------- the loading indicator: the mark, its beams pulsing and its ring turning slowly ---------- */
+.loader { display: flex; justify-content: center; padding: var(--space-xl); }
+.loader-mark { width: 3.5rem; height: 3.5rem; overflow: visible; }
+/* The ring turns around the centre of its drawing: units of the drawing (its view box is 200 by 200), not lengths of the page. */
+.loader-ring { fill: var(--logo-ring); transform-origin: 100px 100px; animation: loader-turn 9s linear infinite; }
+.loader-star { fill: var(--logo-star); }
+.loader-beams { fill: var(--logo-star); animation: loader-pulse 1.8s ease-in-out infinite; }
+@keyframes loader-turn { to { transform: rotate(360deg); } }
+@keyframes loader-pulse { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+/* the page before the admin has loaded fills the window */
+.boot-loader, .boot-screen { display: flex; height: 100vh; align-items: center; justify-content: center; }
+.boot-screen .loader { padding: 0; }
+.boot-loader .loader-mark { width: 4.5rem; height: 4.5rem; }
+/* the static copy in index.html goes as soon as the admin has drawn anything after it */
+#main > .boot-loader:not(:last-child) { display: none; }

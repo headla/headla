@@ -1,0 +1,9 @@
+Open Government Licence v3.0
+
+common-long.txt is made from the 100k-most-used-passwords-NCSC.txt list of SecLists
+(https://github.com/danielmiessler/SecLists), which is the UK National Cyber Security Centre's list
+of the most used passwords.
+
+Contains public sector information licensed under the Open Government Licence v3.0.
+
+The licence: https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/

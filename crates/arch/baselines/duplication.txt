@@ -1,0 +1,48 @@
+# The copies of issue #503's duplication rule (crates/arch/src/duplication): one line per file that holds a copied block,
+# with a fingerprint of the block's tokens (and `, <n> times` when the file holds it more than once), then on the last line
+# the total of duplicated lines, which must match the lines found, so it only goes down. The fingerprint stays when lines
+# above a copy move or rustfmt re-wraps it, and changes when the copy grows or another block takes its place.
+# Figure when the rule began (9 Dec 2026): 464 copies, 4909 duplicated lines. A new, grown or swapped copy fails; when a copy
+# is removed, delete the line of its file and lower the total. This list can only shrink; issue drafts for the rest are in #362.
+# Issue #612 (10 Dec 2026): the finder follows the longest earlier match and drops short runs before they block a copy, so
+# it finds more of the real copies: on main the total rose from 4271 to 4323 lines with that change alone.
+# Issue #611 (11 Dec 2026): a copy's lines are the lines that hold its tokens, without comment and blank lines, for the
+# total and the six-line minimum: the total fell from 4323 to 3683 lines and 20 entries went. The copy shared by
+# crates/check/src/batch.rs and batch_providers.rs changed its fingerprint (b50d66e0 to 87644b27) with that count alone.
+# Issue #825 (12 Dec 2026): this file merges with `merge=union` (.gitattributes), keeping the lines of both sides. After a
+# merge, delete the stale lines the test names, keep one `total:` line and keep the list sorted: since issue #842 the command
+# `cargo run -p headla-arch --bin fix-duplication-baseline` does all three and never adds a line or raises the total.
+# Issue #530 (12 Dec 2026): the copied blocks of the self-test (crates/check) went into shared helpers, the total fell from 3510
+# to 2875 lines and every entry of crates/check went, with the copies it shared with core and the server tests.
+# Issue #532 (12 Dec 2026): a registry entry is written with one macro (`headla_core::registry_entry!`, and the controls and
+# formats of headla-core with `control_entry!`/`format_entry!`), the controls share option blocks and the admin views share
+# helpers: the total fell from 3542 to 2654 lines and 154 entries went. With both #530 and #532 the total is 1987 lines.
+# Issue #529 (13 Dec 2026): the admin shares a field frame, a sign-in method view, a facts panel, number settings and a few helpers,
+# and the core holds the hue, the HTML escape and the percent-encoding: the total fell from 2622 to 2244 lines and 69 entries went.
+# With #529, #530 and #532 together the total is 1609 lines.
+# Issue #533 (13 Dec 2026): the tests share their set-up helpers (`headla-testroot`'s recorded copies, the `common` and
+# `support` modules of the crates): the total fell from 1609 to 922 lines and 116 entries went.
+# Issue #531 (13 Dec 2026): the server crates share their copied blocks (field types, relation kinds, renames, test fixtures),
+# with #532's macro for every registry entry: against main when it was merged the total fell from 2622 to 1784 lines and 153
+# entries went. Seven pairs stay on purpose. (1) The database models of `headla-core` and the shapes of `headla-wire` are
+# separate types by the layer rule of ARCHITECTURE.md, and `core` and `services` may not name `wire`:
+# core/automations/model.rs | wire/automations.rs, core/jobs/mod.rs | wire/jobs.rs and services/auth/providers/admin.rs |
+# wire/providers.rs. (2) The handler signatures of one route each (typed extractors, as the controller rule asks):
+# api/items/handlers.rs with itself, api/items/revisions.rs with itself, and api/model/handlers/fields.rs | indexes.rs.
+# (3) Two test fakes of the outbox store in crates that may not name each other (the one of `jobs` panics on purpose):
+# jobs/src/relay.rs | services/src/testing/mail.rs. With #529, #530, #532 and #533 merged, these seven pairs (nine copies)
+# are all that is left: 103 lines.
+crates/api/src/items/handlers.rs: block 39e500ea, 2 times
+crates/core/src/automations/model.rs: block cebe6f91
+crates/core/src/automations/model.rs: block dec9a088
+crates/core/src/jobs/mod.rs: block 3ef1e828
+crates/jobs/src/relay.rs: block 58f818e8
+crates/services/src/auth/providers/admin.rs: block 05bbb8ea
+crates/services/src/auth/providers/admin.rs: block e6b057ff
+crates/services/src/testing/mail.rs: block 58f818e8
+crates/wire/src/automations.rs: block cebe6f91
+crates/wire/src/automations.rs: block dec9a088
+crates/wire/src/jobs.rs: block 3ef1e828
+crates/wire/src/providers.rs: block 05bbb8ea
+crates/wire/src/providers.rs: block e6b057ff
+total: 85 lines

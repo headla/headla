@@ -1,0 +1,282 @@
+/* ---------- shell: header on top; sidebar, page and right panel in a grid ---------- */
+.shell {
+  height: 100vh; display: grid;
+  grid-template-columns: var(--navbar-w) minmax(0, 1fr) 0px;
+  grid-template-rows: var(--header-h) minmax(0, 1fr);
+  grid-template-areas: "header header header" "nav main aside";
+  transition: grid-template-columns .18s ease;
+}
+.shell.nav-collapsed { grid-template-columns: var(--navbar-w-collapsed) minmax(0, 1fr) 0px; }
+.shell.aside-open { grid-template-columns: var(--navbar-w) minmax(0, 1fr) var(--aside-w-open); }
+.shell.nav-collapsed.aside-open { grid-template-columns: var(--navbar-w-collapsed) minmax(0, 1fr) var(--aside-w-open); }
+.header {
+  grid-area: header; position: relative; z-index: 40;
+  display: flex; align-items: center; gap: var(--space-md);
+  padding: 0 var(--space-md);
+  background: var(--surface); border-bottom: 1px solid var(--gray-3);
+}
+.brand { display: flex; align-items: center; gap: 0.625rem; font-weight: 700; font-size: 1.0625rem; color: var(--gray-9); letter-spacing: -0.01em; }
+.brand-mark { flex: none; width: 2rem; height: 2rem; background: var(--logo) center / contain no-repeat; }
+.demo-banner { flex: none; padding: 0.1875rem 0.625rem; border-radius: 0.6875rem; background: var(--orange-light); color: var(--orange); border: 1px solid var(--orange); font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+.header-project { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--gray-6); font-size: 0.8125rem; padding-inline-start: var(--space-sm); border-inline-start: 1px solid var(--gray-3); }
+.header-spacer { flex: 1; }
+@media (max-width: 1100px) { .header-project { display: none; } } /* no room for the name beside the search and the account: it would wrap or end in dots */
+.header-user { display: flex; align-items: center; gap: var(--space-xs); min-width: 0; } /* it may shrink with the room that is left; its buttons stay as they are */
+@media (max-width: 1000px) { .header-who { display: none; } } /* a small tablet has room for the avatar only: with the name, Sign out left the window (issue #1023) */
+/* the menus and Sign out are outlined buttons of one height, so they do not read as plain text (issue 342) */
+.header .icon-btn { width: 2.25rem; height: 2.25rem; flex: none; }
+.header .nav-toggle { flex: none; width: 2.25rem; height: 2.25rem; }
+/* The link may shrink with the bar, but never below its avatar (with its padding): the words give way first, so the avatar is never squeezed (issue #1967). The gap before the words belongs to the words and goes with them. */
+.header-account { --account-pad: 0.375rem; display: flex; align-items: center; color: inherit; text-decoration: none; border-radius: var(--radius-sm); padding: 0 var(--account-pad); min-width: calc(var(--touch, 2.25rem) + 2 * var(--account-pad)); }
+.header-account .header-who { margin-inline-start: var(--space-xs); }
+/* The name and the address take the room that is left in the bar and no fixed width: an ordinary address is whole wherever there is room, and
+   only a window or an address that leaves less ends in dots, so the bar never grows wider than the window (issue #1967). The whole words are in the link's title and in the page for a screen reader. */
+.header-who { min-width: 0; }
+.header-who > div { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The avatar is as high as the buttons beside it: 36 px, 44 px where a phone's touch targets are (review of #544). */
+.header-account .avatar { width: var(--touch, 2.25rem); height: var(--touch, 2.25rem); }
+.header-account:hover { background: var(--gray-1); }
+/* The avatar has one shape, size and ring on every screen; the open account page deepens its fill only, with no second ring (#914). */
+.header-account[aria-current="page"] .avatar { background: var(--primary-light-hover); }
+.avatar {
+  width: 2rem; height: 2rem; border-radius: 50%; display: grid; place-items: center; box-sizing: border-box;
+  border: 1px solid var(--primary-light-hover); background: var(--primary-light); color: var(--primary-text); font-weight: 600; font-size: 0.8125rem; flex: none;
+}
+.navbar {
+  grid-area: nav; position: relative; z-index: 30; min-width: 0;
+  background: var(--surface); border-inline-end: 1px solid var(--gray-3);
+  padding: var(--space-md) var(--space-sm); overflow-y: auto; overflow-x: hidden;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.nav-section { font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-6); padding: var(--space-sm) var(--space-sm) 0.375rem; white-space: nowrap; }
+.nav-link {
+  display: flex; align-items: center; gap: var(--space-sm); position: relative; min-height: var(--nav-row-h);
+  padding: 0.5rem var(--space-sm); border-radius: var(--radius-sm);
+  color: var(--gray-8); cursor: pointer; font-size: 0.875rem; font-weight: 500; user-select: none;
+}
+.nav-link svg { flex: none; }
+/* The common look of a navigation link (issue #406): 14 px, a light grey on hover, the primary tint when chosen and a deeper tint on hover. */
+.nav-link:hover { background: var(--gray-0); }
+.nav-link:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.nav-link.active { background: var(--primary-light); color: var(--primary-text); }
+.nav-link.active:hover { background: var(--primary-light-hover); }
+.nav-link .nav-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-link .nav-count { font-size: 0.75rem; color: var(--gray-6); font-variant-numeric: tabular-nums; }
+.nav-link.active .nav-count { color: var(--primary-text); }
+.nav-footer { margin-top: auto; padding: var(--space-sm); font-size: 0.75rem; color: var(--gray-6); display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
+/* groups of the sidebar (issue 280): a heading button closes and opens what is under it */
+.nav-group { display: flex; flex-direction: column; gap: 2px; }
+.nav-group + .nav-group { margin-top: var(--space-sm); }
+.nav-group-items { display: flex; flex-direction: column; gap: 2px; }
+.nav-group-items[hidden] { display: none; }
+.nav-group-head {
+  display: flex; align-items: center; gap: 0.375rem; width: 100%; min-height: 2rem; padding: 0.25rem var(--space-sm);
+  border: 0; background: none; border-radius: var(--radius-sm); cursor: pointer; text-align: start;
+  font: inherit; font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-7);
+}
+.nav-group-head:hover { background: var(--gray-1); }
+.nav-group-head:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.nav-group-head svg { flex: none; transition: transform 0.15s; }
+.nav-group-head[aria-expanded="false"] svg { transform: rotate(-90deg); }
+[dir="rtl"] .nav-group-head[aria-expanded="false"] svg { transform: rotate(90deg); }
+.nav-group-label { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nav-group.sub { margin-top: 0; }
+.nav-group.sub > .nav-group-head { text-transform: none; letter-spacing: 0; font-size: 0.8125rem; font-weight: 600; color: var(--gray-8); }
+.nav-group.sub > .nav-group-items { padding-inline-start: var(--space-md); }
+.nav-group .nav-footer { margin-top: 0; }
+/* Positioned, so what is placed inside the page (a hidden label) stays in its scroll area and never makes the window scroll. */
+.main { grid-area: main; position: relative; min-width: 0; overflow: auto; padding: var(--space-lg) var(--space-xl) var(--space-xl); }
+.page { min-width: 0; width: 100%; }
+.scrim { display: none; }
+
+/* sidebar collapsed to icons: labels become tooltips */
+@media (min-width: 901px) {
+  .nav-collapsed .navbar { overflow: visible; padding: var(--space-md) 0.5rem; align-items: stretch; }
+  /* Hidden from the eye, not from the accessible name: the link keeps saying what it is. */
+  .nav-collapsed .nav-label, .nav-collapsed .nav-count {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+  .nav-collapsed .nav-link { position: relative; }
+  .nav-collapsed .nav-group-head { display: none; }
+  .nav-collapsed .nav-group.sub > .nav-group-items { padding-inline-start: 0; }
+  .nav-collapsed .nav-group + .nav-group { margin-top: 0.5rem; border-top: 1px solid var(--gray-3); padding-top: 0.5rem; }
+  .nav-collapsed .nav-section { font-size: 0; height: 1px; padding: 0; margin: 0.5rem 0.375rem; background: var(--gray-3); }
+  .nav-collapsed .nav-link { justify-content: center; padding: 0.5625rem 0; }
+  .nav-collapsed .nav-footer { justify-content: center; padding: var(--space-sm) 0; }
+}
+
+/* right context panel */
+.aside {
+  grid-area: aside; min-width: 0; overflow-y: auto; overflow-x: hidden;
+  background: var(--surface); border-inline-start: 1px solid var(--gray-3);
+  scroll-padding-top: 3.75rem; /* what is scrolled to stops below the sticky head, not under it (issue #1957) */
+}
+.aside[hidden] { display: none; }
+.aside-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 0.5rem; padding: 0.625rem var(--space-md); background: var(--surface); border-bottom: 1px solid var(--gray-2); }
+.aside-grip { display: none; }
+.aside-title { flex: 1; margin: 0; font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-6); }
+/* The title is where the focus lands when the panel opens (to be read out), not a control: it draws no outline (issue #425). */
+.aside-title:focus { outline: none; }
+/* A row's title names the event, so it reads as a sentence, not as a small label (issue #512). */
+.aside-title.row-title { font-size: 0.875rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--gray-9); overflow-wrap: anywhere; }
+.aside-history-entry { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.375rem 0.5rem; border: 0; border-radius: var(--radius-sm, 0.375rem); background: transparent; color: inherit; font: inherit; cursor: pointer; min-height: var(--touch, 1.875rem); }
+.aside-history-entry:hover, .aside-history-entry:focus-visible { background: var(--primary-light); }
+/* The entry shown in the panel: tinted, with an edge on the start side like a picked row of a table. */
+.aside-history-entry.active { background: color-mix(in srgb, var(--primary) 14%, var(--surface)); box-shadow: inset 3px 0 0 var(--primary); }
+.aside-body { padding: var(--space-md); }
+.aside-section { padding-bottom: var(--space-md); border-bottom: 1px solid var(--gray-2); }
+.aside-section:last-child { border-bottom: 0; }
+.aside-heading { font-size: 0.875rem; font-weight: 600; margin: 0 0 0.5rem; overflow-wrap: anywhere; }
+/* The title of the panel and its first row are one group: the gap under the title is the gap under each heading (issue 409). */
+.aside-summary { display: flex; flex-direction: column; gap: var(--space-sm); }
+.aside-summary > .aside-heading { margin: 0; }
+.aside-summary > .aside-kv { margin: 0; }
+/* The facts of an event are stacked, label over value, so a long value ("Ana Lee (ana@example.org)", a time with its zone) has the whole
+   width of the panel and stays on one line (issue #512). */
+.aside-summary > .aside-kv { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.aside-summary > .aside-kv dt { font-size: 0.75rem; margin-top: var(--space-sm); }
+.aside-summary > .aside-kv dt:first-child { margin-top: 0; }
+.aside-summary > .aside-kv dd { text-align: start; font-size: 0.875rem; color: var(--gray-9); overflow-wrap: break-word; }
+/* The close button is one touch target; its frame ends where the values under it end, on both sides of a right-to-left page (issue #1740). */
+.aside-head .icon-btn { width: var(--touch, 1.875rem); height: var(--touch, 1.875rem); }
+.aside-kv dd { overflow-wrap: anywhere; }
+/* A moment with its zone ("Dec 20, 2026 at 10:40 UTC") fits beside the longest label of a panel on one line (review 2 of issue 109). */
+.aside .aside-kv { column-gap: 0.75rem; }
+.aside-history { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.aside-history li { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+.aside-toggle.active { background: var(--primary-light); color: var(--primary-text); }
+
+/* phones: the sidebar and the right panel slide in over the page */
+@media (max-width: 900px) {
+  .shell, .shell.aside-open, .shell.nav-collapsed, .shell.nav-collapsed.aside-open {
+    grid-template-columns: minmax(0, 1fr); grid-template-areas: "header" "main"; transition: none;
+  }
+  .header { gap: var(--space-xs); }
+  .header-user { gap: 0.5rem; } /* the buttons of the bar 8 px apart, not crowded (issue #508, review round 2) */
+  .nav-toggle { flex: none; }
+  .header-project, .header-who, .sign-out-label { display: none; }
+  .main { padding: var(--space-md); }
+  .navbar {
+    position: fixed; top: var(--header-h); bottom: 0; inset-inline-start: 0; width: min(17.5rem, 82vw); z-index: 70;
+    transform: translateX(-100%); transition: transform .2s ease; visibility: hidden;
+  }
+  /* The open menu has a ringed edge: on the dark theme's near-black page a shadow alone does not show where it ends (review of #544). */
+  .shell.nav-open .navbar { transform: none; visibility: visible; box-shadow: var(--shadow-md); border-inline-end-color: var(--gray-4); }
+  /* The page under an open menu is dimmed and blurred, so its cut words beside the menu do not read as part of it (review of #29). */
+  .scrim { display: block; position: fixed; inset: var(--header-h) 0 0 0; background: var(--scrim); backdrop-filter: blur(2px); z-index: 65; }
+  /* the dimmed screen covers the header too, so the bright bar does not stay above the sheet (issue 409) */
+  .aside-scrim { z-index: 55; inset: 0; }
+  .aside { position: fixed; top: var(--header-h); bottom: 0; inset-inline-end: 0; width: min(21.25rem, 90vw); z-index: 60; box-shadow: var(--shadow-md); }
+}
+/* On a tablet the details panel slides over the page too, up to 1199 px: beside the sidebar it left the form 220 to 420 px, too little for the Body's
+   strip and a title of two lines (issue #1186). From 1200 px the form keeps 560 px or more beside it. */
+@media (min-width: 901px) and (max-width: 1199px) {
+  .shell.aside-open, .shell.nav-collapsed.aside-open { grid-template-columns: var(--navbar-w) minmax(0, 1fr) 0px; }
+  .shell.nav-collapsed.aside-open { grid-template-columns: var(--navbar-w-collapsed) minmax(0, 1fr) 0px; }
+  .aside { position: fixed; top: var(--header-h); bottom: 0; inset-inline-end: 0; width: min(var(--aside-w-open), 90vw); z-index: 60; box-shadow: var(--shadow-md); }
+  .aside-scrim { display: block; position: fixed; inset: 0; background: var(--scrim); z-index: 55; }
+}
+/* On a phone the details panel is a sheet along the bottom edge, at most 60% of the window: the page's title and the top of its list stay in
+   view above it, and its close button, a tap on the dimmed page or Escape close it (issue 409). */
+@media (max-width: 600px) {
+  .aside { top: auto; inset-inline: 0; width: auto; max-height: 60vh; scroll-padding-top: 5.25rem; border-inline-start: 0; border-top: 1px solid var(--gray-3); border-radius: var(--radius-md) var(--radius-md) 0 0; }
+  /* The grip of the sheet, the one of the Columns sheet: a short bar centred at its top; the head has room for it above the title. */
+  .aside-head { padding-top: 1.125rem; }
+  /* The picked row stays in view above the sheet and is not blurred, so its highlight can be seen (issue #512). */
+  .aside-scrim { backdrop-filter: none; }
+  .shell:has(.aside:not([hidden])) .dt-body-row { scroll-margin-bottom: 62vh; }
+  .aside-grip { display: block; position: absolute; top: 0.375rem; left: 50%; width: 2.25rem; height: 0.25rem; margin-left: -1.125rem; border-radius: 2px; background: var(--gray-4); }
+}
+
+/* small phones: the header has room for the menus and the account, not for every word: the language, theme and Sign out buttons stay
+   and the demo chip goes (the review of issue 342); the account is a square as high as the buttons beside it */
+@media (max-width: 480px) {
+  .demo-banner { display: none; }
+  /* Tighter gaps around the logo, so the row keeps its 16 px gutter on the right as on the left with the buttons 8 px apart (issue #508,
+     review round 2: the row was 2 px wider than the window and its last button sat in the gutter). */
+  .header, .brand { gap: 0.375rem; }
+  .header-account { --account-pad: 0rem; padding: 0; }
+  /* As high as the buttons beside it (the review of issue #406), but round and tinted as on a wide window: it reads as the person, not as
+     one more icon button (the review of issue #544). */
+  .header-account { border-radius: 50%; }
+  .header-account .avatar { width: var(--touch); height: var(--touch); }
+}
+/* The product name stays beside the logo on a phone (the review of issue #406); only a window too narrow for it leaves it out. */
+/* The row needs 388 px with the name (issue #508, review round 2). */
+@media (max-width: 387px) { .brand-name { display: none; } }
+/* The search button of the header (issue #29) takes 52 px of the row: below 440 px the theme button gives its place, as the avatar beside
+   it leads to the account page, which has the same choice of theme. */
+@media (max-width: 439px) { .header [data-testid=theme-menu] { display: none; } }
+/* The product name keeps 20 px or more from the search button (review round 3 of #29: 14 px crowded the row): below 440 px the logo is
+   28 px and the name 16 px, and the empty room between them never closes. */
+@media (max-width: 439px) {
+  .brand-mark { width: 1.75rem; height: 1.75rem; }
+  .brand { font-size: 1rem; }
+  .header-spacer { min-width: 0.5rem; }
+}
+
+/* The Settings hub (issue 313): the list of the setup pages beside the page, under one heading, Settings (no heading for each group: the
+   review of issue 343); above the page on a narrow window, the heading and then the list as one row that scrolls. */
+.hub { display: grid; grid-template-columns: var(--hub-w) minmax(0, 1fr); gap: var(--space-xl); align-items: stretch; }
+/* The heading starts as high as the sidebar's first heading: the page area has a deeper padding than the sidebar (issue 341). A shift, not
+   a margin: a sticky list keeps a negative margin on some pages and not on others (measured in issue 341). */
+.hub-side { position: sticky; top: 0; align-self: start; display: flex; flex-direction: column; gap: 2px; min-width: 0; translate: 0 calc(var(--space-md) - var(--space-lg)); }
+/* The heading has the look of the headings of the sidebar (`.nav-group-head`), without the chevron: it does not close. */
+.hub-title { display: flex; align-items: center; min-height: 2rem; margin: 0; padding: 0.25rem var(--space-sm); font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-7); }
+.hub-nav { display: flex; flex-direction: column; gap: 2px; }
+.hub-link { display: flex; align-items: center; gap: var(--space-sm); min-height: var(--nav-row-h); padding: 0.5rem var(--space-sm); border-radius: var(--radius-sm); color: var(--gray-8); font-weight: 500; }
+.hub-link:hover { background: var(--gray-1); }
+.hub-link:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.hub-link.active { background: var(--primary-light); color: var(--primary-text); }
+.hub-link svg { flex: none; width: 1.125rem; height: 1.125rem; }
+/* The heading of the hub names the list (issue 360): it is set as a name, not as the small capitals of a group, so it is not read as a group. */
+.hub-side > h2.hub-title { font-size: 0.9375rem; font-weight: 600; text-transform: none; letter-spacing: 0; color: var(--gray-9); }
+/* System is set apart from the setup pages under a heading of its own, with the gap the sidebar keeps before a heading (issue 342). */
+.hub-group { margin-top: var(--space-md); }
+.hub-page { min-width: 0; }
+/* Where the window is not wide enough for the list beside the page (and the right panel beside that), the heading and the list are above the
+   page, the list one row that scrolls sideways; the page that is open is marked. */
+@media (max-width: 1366px) {
+  .hub { grid-template-columns: minmax(0, 1fr); gap: var(--space-md); }
+  .hub-side { position: static; translate: none; gap: 0; }
+  .hub-title { padding-inline: 0; min-height: 0; padding-block: 0 var(--space-xs); }
+  /* The row has the look of every other row of tabs (components/tabs.css, issue 341): the words on a line, the open page underlined; the
+     first word starts at the edge of the content, and the edges fade only while more of the row lies past them. */
+  .hub-nav { flex-direction: row; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: var(--space-xs); padding: 0; border-bottom: 1px solid var(--gray-3); }
+  .hub-nav::-webkit-scrollbar { display: none; }
+  .hub-link { position: relative; flex: none; min-height: var(--touch, 2.25rem); white-space: nowrap; font-size: 0.875rem; padding-inline: 0.75rem; border-radius: 0; color: var(--gray-7); }
+  .hub-link:first-child { padding-inline-start: 0; }
+  .hub-link::after { content: ""; position: absolute; inset-inline: 0.75rem; bottom: 0; height: 2px; border-radius: 1px; background: transparent; }
+  .hub-link:first-child::after { inset-inline-start: 0; }
+  .hub-link:hover { background: transparent; color: var(--gray-9); }
+  .hub-link.active { background: transparent; color: var(--primary-text); box-shadow: none; }
+  .hub-link.active::after { background: var(--primary); }
+  /* In the row the heading System is a small label after a line, before its pages (issue 342). */
+  .hub-nav .hub-group { flex: none; align-self: center; margin: 0 0 0 var(--space-xs); padding: 0 0 0 0.75rem; min-height: 1.25rem; border-inline-start: 1px solid var(--gray-3); white-space: nowrap; }
+}
+/* Above a phone the row wraps onto a second line when the pages do not fit (issue 1328: with Policies the last tab was cut at 1440 px): no tab
+   is cut at an edge, so the row needs no fade and no sideways scroll. */
+@media (min-width: 601px) and (max-width: 1366px) {
+  .hub-nav { flex-wrap: wrap; overflow-x: visible; animation: none; -webkit-mask-image: none; mask-image: none; }
+}
+/* The select of the hub is for a phone only (issue 342): there the heading and the select are one row above the page, in place of the row of
+   links that scrolled and cut the words at both edges. */
+.hub-pick { display: none; }
+@media (max-width: 600px) {
+  .hub-side { flex-direction: row; align-items: center; gap: var(--space-sm); }
+  .hub-title { flex: none; padding-block: 0; }
+  .hub-nav { display: none; }
+  .hub-pick { display: block; flex: 1 1 auto; min-width: 0; }
+}
+/* The pages of daily work (Users, Activity) are apart from the collections, so they are not read as one of them (issue 343). */
+.nav-daily { display: flex; flex-direction: column; gap: 2px; }
+/* A line sets each top group of the sidebar apart from the one before it, above its heading (issue 360: the line sat between Manage and
+   its pages). */
+.navbar > .nav-group + :is(.nav-group, .nav-phone-only) { margin-top: var(--space-md); padding-top: var(--space-md); border-top: 1px solid var(--gray-3); }
+/* Settings, the entry for the pages that set the project up, is at the bottom of the sidebar: the space before it takes what is left, and
+   at least a gap when the list is long. */
+.nav-spacer { flex: 1 0 var(--space-md); }
+/* The drawer's entry for the text size and font (issue #269): only on a phone, where the header has no room for the appearance button.
+   The line above it (issue 1895) says that it is no page of the section before it. */
+.nav-phone-only { display: none; }
+@media (max-width: 600px) { .nav-phone-only { display: block; } }

@@ -1,0 +1,96 @@
+/* ---------- activity details in the right panel ---------- */
+.aside-changes { display: flex; flex-direction: column; gap: var(--space-sm); }
+.change { display: flex; flex-direction: column; gap: 0.25rem; padding: 0.5rem 0.625rem; border: 1px solid var(--gray-2); border-radius: var(--radius-sm); }
+.change-field { font-weight: 600; color: var(--gray-8); }
+.change-before, .change-after { display: flex; gap: 0.5rem; align-items: baseline; border-radius: var(--radius-xs); padding: 2px 0.375rem; font-size: 0.8125rem; }
+.change-before { background: var(--red-light); }
+.change-after { background: var(--green-light); }
+.change-tag { flex: none; width: 2.75rem; font-size: 0.625rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--gray-8); }
+.change-value { min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+
+.system-fields { margin-top: var(--space-xs); border-top: 1px solid var(--gray-2); padding-top: var(--space-xs); }
+.system-fields summary { display: flex; align-items: center; gap: 0.5rem; box-sizing: border-box; min-height: 2.25rem; cursor: pointer; font-size: 0.8125rem; font-weight: 600; color: var(--gray-8); padding: 0.375rem 0.75rem; border: 1px solid var(--gray-3); border-radius: var(--radius-sm); list-style: none; }
+.system-fields summary::-webkit-details-marker { display: none; }
+.system-fields summary::before { content: ""; flex: none; width: 0.375rem; height: 0.375rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); }
+.system-fields[open] summary::before { transform: rotate(45deg); }
+.system-fields summary:hover { background: var(--gray-1); }
+.system-fields summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+@media (max-width: 600px) { .system-fields summary { min-height: 2.75rem; } }
+.system-fields[open] summary { margin-bottom: 0.5rem; }
+
+
+/* The days of the filters under a visible label, "When" (issue 342). */
+.filter-when { display: flex; align-items: center; gap: var(--space-sm); min-width: 0; }
+.filter-when-label { flex: none; color: var(--gray-7); font-weight: 500; white-space: nowrap; }
+@media (max-width: 600px) {
+  .filter-when { flex-direction: column; align-items: stretch; gap: 0.25rem; }
+  /* On a phone the days box is the width of the screen, and its two days share it. */
+  .filter-when .range-box .field-input { flex: 1 1 0; }
+}
+/* The Columns button sits on the first row of the filters, level with the selects, also when the days wrap onto a row of their own (issue 409). */
+.dt-toolbar:has(> .dt-filters.foldable) > [data-testid=columns-menu], .dt-toolbar > .dt-filters.foldable { align-self: flex-start; }
+/* The days box asks for the width of its dates (or the words of its empty days), so the filters keep one row wherever they fit on one
+   (issue 409). With room to spare it stays that wide and the calendar icon sits right after the dates; in a narrower bar (the last rules of
+   this file) it grows, on the row of the selects too, and the icon stands at its end. */
+@media (min-width: 601px) {
+  .filter-when .range-box { flex: none; width: auto; max-width: none; }
+  .filter-when .range-box .field-input { flex: none; field-sizing: content; min-width: 0; padding-inline: 0.5rem; }
+}
+/* A stacked list has no columns to choose: the Columns button is hidden on a phone, where the list stacks (issue 409). */
+@media (max-width: 600px) { .dt-toolbar:has(.filter-when) > [data-testid=columns-menu] { display: none; } }
+/* The phone rows: the title, then the time under it, and the badge clears the time (issue 409). On a wider window the time is the
+   only line of its cell and reads like the cells beside it (review of issue 109): only its second line on a phone is small and grey. */
+@media (max-width: 600px) {
+  .phone-stack > .when-line { font-size: 0.75rem; color: var(--gray-6); }
+  .dt-body-row:has(.phone-stack).active { box-shadow: none; }
+  .dt-body-row:has(.phone-stack) > .dt-cell:has(.badge) { padding-block-end: 0.5rem; }
+}
+/* On a wide table the time under the title is the cell's own text, as big and dark as Collection, Item and By beside it. */
+@media (min-width: 601px) {
+  .dt:not([data-narrow]) .phone-stack > .num.dimmed { color: inherit; font-size: inherit; }
+}
+/* The footer draws the line under the last row, so the row does not draw a second one (issue 409): one line, like the rows between. */
+.dt-body-row:last-child > .dt-cell, .dt-body-row:last-child:has(.phone-stack) { border-bottom: 0; }
+/* With the details panel open the bar is narrower (issue 409): the selects keep one width (a pick does not move them), the days box drops
+   the word "When" (it still reads "From … to …" and keeps its name) and the Columns button shows its icon (its name stays its label), so
+   the filters and the button keep one row at 1440 px. A bar this narrow only comes with the panel open. */
+@media (min-width: 601px) {
+  .dt-toolbar:has(> .dt-filters.foldable) { container: activity-bar / inline-size; }
+}
+/* At 1280 px with the panel closed the bar is about 920 px: three selects of 140 px, the days under "When" and Columns keep one row, so the
+   days box does not drop under the selects (issue #1040). */
+@container activity-bar (max-width: 960px) {
+  .dt-filters.foldable { gap: 0.5rem; }
+  .dt-filters.foldable > .select-box { flex: none; width: 8.75rem; }
+}
+@container activity-bar (max-width: 850px) {
+  /* The selects share the row they are on in equal parts, so it ends beside the Columns button whatever is picked in them: a long pick ends in dots
+     (issue #1208). The days box asks for the width of its days first, so the filters keep one row where they fit on one (issue #409); there it takes
+     nearly all the spare room and the selects keep their width. On a row of its own it fills that row, so it ends where the selects above it end
+     (issue #1167). Its two days share the width. */
+  /* 8.5rem: at 1440 px beside the open panel the three selects and the empty days share one row, with a little less room in
+     the selects so that "Any collection" is whole (issue #1740). */
+  .dt-filters.foldable { --pick-w: 8.5rem; }
+  .dt-filters.foldable > .select-box .select-trigger { padding-inline: 0.625rem 1.625rem; }
+  .dt-filters.foldable > .select-box { flex: 1 1 var(--pick-w); width: auto; min-width: 0; }
+  .filter-when-label { display: none; }
+  .filter-when { flex: 1000 1 auto; max-width: 100%; }
+  .dt-filters .filter-when .range-box { flex: 1 1 auto; width: auto; min-width: 0; max-width: none; }
+  .dt-filters .filter-when .range-box .field-input { flex: 1 1 auto; }
+  [data-testid=columns-menu] .btn-label { display: none; }
+  /* Named with its bar, so it wins over the room `buttons.css` leaves before a leading icon: the icon alone stands in the middle (issue #1208). */
+  .dt-toolbar:has(> .dt-filters.foldable) > [data-testid=columns-menu] { min-width: var(--ctl-h); padding-inline: 0; justify-content: center; }
+}
+/* Three selects of 8.5rem, two gaps, and the Columns button with its gap are 30rem, so from 30.75rem on they have a little room. In a narrower bar the selects are a little
+   smaller, so all three still stand on one row (issue #1208). */
+@container activity-bar (max-width: 30.74rem) {
+  .dt-toolbar > .dt-filters.foldable { --pick-w: 8rem; column-gap: 0.5rem; }
+}
+/* Under 28rem (a large text size beside the open panel) three do not fit: each filter has a row of its own, all of one width, and the two days
+   stand one under the other, as on a phone with a large text, so none is cut off (issue #1208). */
+@container activity-bar (max-width: 27.99rem) {
+  .dt-toolbar > .dt-filters.foldable { --pick-w: 100%; }
+  .dt-filters .filter-when .range-box { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; row-gap: var(--space-xs); height: auto; }
+  .dt-filters .filter-when .range-box > .range-sep { padding-inline-start: 0.75rem; }
+  .dt-filters .filter-when .range-box > .field-btn { grid-column: 3; grid-row: 1 / span 2; }
+}

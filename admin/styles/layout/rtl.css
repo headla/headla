@@ -1,0 +1,30 @@
+/* Right-to-left (issue #21). Most of the layout turns by itself with `dir="rtl"` (flex and grid run from the other side, and the
+   styles use logical properties: inline-start and inline-end). What does not turn by itself is here: things that move by a
+   transform, icons that point somewhere, and text that stays left to right (code, addresses, a slider). */
+
+[dir="rtl"] .switch.on .switch-track::after { transform: translateX(-1rem); }
+
+[dir="rtl"] svg[data-icon="arrow-left"],
+[dir="rtl"] svg[data-icon="arrow-right"],
+[dir="rtl"] svg[data-icon="chevron-left"],
+[dir="rtl"] svg[data-icon="chevron-right"],
+[dir="rtl"] svg[data-icon="chevrons-left"],
+[dir="rtl"] svg[data-icon="chevrons-right"],
+[dir="rtl"] svg[data-icon="log-out"] { transform: scaleX(-1); }
+
+[dir="rtl"] pre,
+[dir="rtl"] .value-source,
+[dir="rtl"] .code-block,
+[dir="rtl"] .mono { direction: ltr; unicode-bidi: isolate; }
+
+[dir="rtl"] input[type="email"],
+[dir="rtl"] input[type="url"],
+[dir="rtl"] input[type="password"],
+[dir="rtl"] input[type="number"] { direction: ltr; text-align: end; }
+
+@media (max-width: 900px) {
+  [dir="rtl"] .navbar { transform: translateX(100%); }
+  [dir="rtl"] .shell.nav-open .navbar { transform: none; }
+}
+/* A select's chevron sits at the end of its text, which is on the left in a right-to-left page (issue 268). */
+[dir="rtl"] .select-trigger { background-position: left 0.625rem center; }

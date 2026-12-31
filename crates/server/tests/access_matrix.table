@@ -1,0 +1,210 @@
+# Who may call each route of the API (issue #1375; OWASP ASVS 5.0.0 V8.2.1 and V8.3.1). `access_matrix.rs` sends each line as each caller.
+#
+#   METHOD /path | the status each caller gets | the address asked, when it is not the path | the body
+#
+# The callers, in order: a visitor (no credential); the demo author, editor and administrator; a person whose role has no grant; an API token
+# of the author role; a member who holds rights only through an access policy (reading and changing articles, reading the activity).
+#
+# A status comes from the documented rule (`docs/security/sessions-and-authorization.md`), never from what the server answers: where the two
+# differ, the server has a fault, which gets an issue of its own. `403(404)` is such a fault that lets nobody in: the rule says 403, the
+# server answers 404 until the issue is done that the comment above the line names as "known fault (issue #<number>)".
+# 400 is not allowed: the body is a good one, so a refused body never hides a missing check.
+#
+# `<name>` is made fresh for the one request (`matrix/things.rs`, `matrix/account.rs`); under `/auth` and `/users/me` it belongs to a new
+# account with the caller's roles. A new route needs a line here, also for `crates/arch/tests/access_matrix.rs`.
+
+# Open to everyone: signing in, the parts of the project a visitor sees, and the health of the server. The links and tickets of the bodies
+# are good ones, so the answer is the one of a request that works.
+GET / | 200 200 200 200 200 200 200
+GET /server/ping | 200 200 200 200 200 200 200
+GET /server/health | 200 200 200 200 200 200 200
+GET /server/info | 200 200 200 200 200 200 200
+GET /server/openapi | 200 200 200 200 200 200 200
+GET /settings | 200 200 200 200 200 200 200
+GET /setup | 200 200 200 200 200 200 200
+GET /auth/methods | 200 200 200 200 200 200 200
+POST /auth/login | 200 200 200 200 200 200 200 | | {"email": "<email>", "password": "<password>"}
+POST /auth/{method}/start | 200 200 200 200 200 200 200 | /auth/password/start | {"email": "<email>", "password": "<password>"}
+GET /auth/{method}/callback | 303 303 303 303 303 303 303 | /auth/google/callback?<flow>
+POST /auth/pending | 200 200 200 200 200 200 200 | | {"ticket": "<pending>", "otp": "<totp>"}
+POST /auth/refresh | 200 200 200 200 200 200 200 | | {"refresh_token": "<refresh>"}
+POST /auth/logout | 204 204 204 204 204 204 204 | | {"refresh_token": "<refresh>"}
+POST /auth/password/forgot | 202 202 202 202 202 202 202 | | {"email": "<email>"}
+POST /auth/password/set | 204 204 204 204 204 204 204 | | {"token": "<reset>", "password": "<new-password>"}
+POST /auth/email/confirm | 200 200 200 200 200 200 200 | | {"token": "<confirm>"}
+
+# No sign-in method is answered with a form, so everyone is told there is none.
+POST /auth/{method}/callback | 404 404 404 404 404 404 404 | /auth/password/callback | {}
+
+# The first-run setup is open until the project has an administrator, and closed to everyone from then on.
+POST /setup | 409 409 409 409 409 409 409 | | {"project_name": "Taken over", "email": "setup-<n>@example.com", "password": "<new-password>"}
+
+# The own account: every signed-in person, whatever their roles. A visitor has no account, and an API token is no person.
+GET /users/me | 403 200 200 200 200 403 200
+PATCH /users/me | 403 200 200 200 200 403 200 | | {"first_name": "Renamed"}
+GET /users/me/abilities | 403 200 200 200 200 403 200
+GET /users/me/preferences | 403 200 200 200 200 403 200
+PATCH /users/me/preferences | 403 200 200 200 200 403 200 | | {"language": "en"}
+GET /auth/sessions | 403 200 200 200 200 403 200
+DELETE /auth/sessions | 403 204 204 204 204 403 204 | | {"password": "<password>"}
+DELETE /auth/sessions/{id} | 403 204 204 204 204 403 204 | /auth/sessions/<own-session> | {"password": "<password>"}
+POST /auth/password/change | 403 200 200 200 200 403 200 | | {"current_password": "<password>", "new_password": "<new-password>"}
+POST /auth/password/add | 403 204 204 204 204 403 204 | | {"ticket": "<ticket>", "password": "<new-password>"}
+POST /auth/email/change | 403 200 200 200 200 403 200 | | {"new_email": "moved-<n>@example.com", "password": "<password>"}
+GET /auth/2fa | 403 200 200 200 200 403 200
+POST /auth/2fa/setup | 403 200 200 200 200 403 200
+POST /auth/2fa/enable | 403 200 200 200 200 403 200 | | {"code": "<setup-code>"}
+POST /auth/2fa/codes | 403 200 200 200 200 403 200 | | {"code": "<totp>", "password": "<password>"}
+POST /auth/2fa/disable | 403 200 200 200 200 403 200 | | {"code": "<totp>", "password": "<password>"}
+GET /auth/identities | 403 200 200 200 200 403 200
+POST /auth/identities/link | 403 200 200 200 200 403 200 | | {"provider": "google", "password": "<password>"}
+POST /auth/identities/fresh | 403 200 200 200 200 403 200 | | {"provider": "<linked>"}
+POST /auth/identities/{id}/unlink | 403 204 204 204 204 403 204 | /auth/identities/<identity>/unlink | {"password": "<password>"}
+
+# No sign-in method is set up this way, so a person is told there is none; whoever has no account is refused before that.
+POST /auth/{method}/enrol | 403 404 404 404 404 403 404 | /auth/password/enrol | {}
+
+# The model as the caller may see it. Everyone may read the published articles, so everyone may see their collection and fields, and the
+# grants that make it so.
+GET /collections | 200 200 200 200 200 200 200
+GET /collections/{collection} | 200 200 200 200 200 200 200 | /collections/articles
+GET /fields | 200 200 200 200 200 200 200
+GET /fields/{collection} | 200 200 200 200 200 200 200 | /fields/articles
+GET /fields/{collection}/{field} | 200 200 200 200 200 200 200 | /fields/articles/title
+GET /relations | 200 200 200 200 200 200 200
+GET /permissions | 200 200 200 200 200 200 200
+
+# Reading a published article of the demo author: the public role may, and whoever signs in may do at least what the public may.
+GET /items/{collection} | 200 200 200 200 200 200 200 | /items/articles
+GET /items/{collection}/{id} | 200 200 200 200 200 200 200 | /items/articles/<article>
+GET /export/{collection} | 200 200 200 200 200 200 200 | /export/articles
+GET /search | 200 200 200 200 200 200 200 | /search?q=matrix
+
+# Adding an article of the demo author: the author adds only their own, and an API token of the role is no person. The access policy holds
+# no right to add.
+POST /items/{collection} | 403 200 200 200 403 403 403 | /items/articles | {"title": "Matrix", "slug": "added-<n>", "author": 1}
+
+# Changing an article of the demo author, and what is known about its changes: the author their own, the editor and the administrator
+# every one, and the last caller through the access policy. An API token of the author role is no person, so no article is its own: it may
+# read the article and not change it, which is 403 on every route (issue #1465).
+PATCH /items/{collection} | 403 200 200 200 403 403 200 | /items/articles | {"keys": [<article>], "data": {"title": "Changed"}}
+PATCH /items/{collection}/{id} | 403 200 200 200 403 403 200 | /items/articles/<article> | {"title": "Changed"}
+GET /items/{collection}/{id}/draft | 403 200 200 200 403 403 200 | /items/articles/<article>/draft
+PATCH /items/{collection}/{id}/draft | 403 200 200 200 403 403 200 | /items/articles/<article>/draft | {"title": "Later"}
+DELETE /items/{collection}/{id}/draft | 403 204 204 204 403 403 204 | /items/articles/<drafted>/draft
+POST /items/{collection}/{id}/publish | 403 200 200 200 403 403 200 | /items/articles/<drafted>/publish | {"version": <draft-version>}
+GET /items/{collection}/{id}/revisions | 403 200 200 200 403 403 200 | /items/articles/<article>/revisions
+GET /items/{collection}/{id}/revisions/{version} | 403 200 200 200 403 403 200 | /items/articles/<article>/revisions/1
+POST /items/{collection}/{id}/revisions/{version}/restore | 403 200 200 200 403 403 200 | /items/articles/<article>/revisions/1/restore
+GET /items/{collection}/{id}/schedules | 403 200 200 200 403 403 200 | /items/articles/<article>/schedules
+POST /items/{collection}/{id}/schedules | 403 200 200 200 403 403 200 | /items/articles/<article>/schedules | {"run_at": "<soon>", "action": "change", "changes": {"title": "Later"}}
+DELETE /items/{collection}/{id}/schedules/{schedule} | 403 204 204 204 403 403 204 | /items/articles/<article>/schedules/<schedule>
+
+# Deleting: only the editor and the administrator hold the right, for articles and for files.
+DELETE /items/{collection} | 403 403 204 204 403 403 403 | /items/articles | {"keys": [<article>]}
+DELETE /items/{collection}/{id} | 403 403 204 204 403 403 403 | /items/articles/<article>
+DELETE /files/{id} | 403 403 204 204 403 403 403 | /files/<file>
+
+# Files: the author role, its API token too, reads every file and adds files, which record the person who made the token. It changes only
+# what the person uploaded (`docs/files.md`): the file is the demo author's, and a token is no person, so it changes none.
+GET /files | 403 200 200 200 403 200 403
+GET /files/export | 403 200 200 200 403 200 403
+GET /files/{id} | 403 200 200 200 403 200 403 | /files/<file>
+GET /assets/{id} | 403 200 200 200 403 200 403 | /assets/<file>
+POST /files | 403 200 200 200 403 200 403 | | @upload
+PATCH /files/{id} | 403 200 200 200 403 403 403 | /files/<file> | {"title": "Changed"}
+# The versions of a file are for who may change it, so the author's API token is refused: 403 (issue #1465).
+GET /files/{id}/revisions | 403 200 200 200 403 403 403 | /files/<file>/revisions
+GET /files/{id}/revisions/{version} | 403 200 200 200 403 403 403 | /files/<file>/revisions/1
+POST /files/{id}/revisions/{version}/restore | 403 200 200 200 403 403 403 | /files/<file>/revisions/1/restore
+
+# The draft and the schedules of a file are for who may change the file, so the author's API token is refused, as with an article: 403
+# (issue #1465).
+GET /files/{id}/draft | 403 200 200 200 403 403 403 | /files/<file>/draft
+PATCH /files/{id}/draft | 403 200 200 200 403 403 403 | /files/<file>/draft | {"title": "Later"}
+DELETE /files/{id}/draft | 403 204 204 204 403 403 403 | /files/<drafted-file>/draft
+POST /files/{id}/publish | 403 200 200 200 403 403 403 | /files/<drafted-file>/publish | {"version": <draft-version>}
+GET /files/{id}/schedules | 403 200 200 200 403 403 403 | /files/<file>/schedules
+POST /files/{id}/schedules | 403 200 200 200 403 403 403 | /files/<file>/schedules | {"run_at": "<soon>", "action": "change", "changes": {"title": "Later"}}
+DELETE /files/{id}/schedules/{schedule} | 403 204 204 204 403 403 403 | /files/<file>/schedules/<file-schedule>
+
+# The activity list (`headla:activity`): the administrator, and the last caller through the access policy.
+GET /activity | 403 403 403 200 403 403 200
+
+# Changing the model, and reading all of it (`headla:schema`): the administrator.
+POST /collections | 403 403 403 200 403 403 403 | | {"collection": "new_<n>", "fields": [{"field": "first", "type": "string"}]}
+PUT /collections | 403 403 403 200 403 403 403 | | {"collections": <order>}
+PATCH /collections/{collection} | 403 403 403 200 403 403 403 | /collections/<collection> | {"meta": {"description": "Changed"}}
+DELETE /collections/{collection} | 403 403 403 204 403 403 403 | /collections/<collection>
+POST /collections/{collection}/rename | 403 403 403 200 403 403 403 | /collections/<collection>/rename | {"to": "renamed_<n>"}
+POST /fields/{collection} | 403 403 403 200 403 403 403 | /fields/<collection> | {"field": "third", "type": "string"}
+PUT /fields/{collection} | 403 403 403 200 403 403 403 | /fields/<collection> | {"fields": ["second", "first", "id"]}
+PATCH /fields/{collection}/{field} | 403 403 403 200 403 403 403 | /fields/<collection>/first | {"meta": {"note": "Changed"}}
+DELETE /fields/{collection}/{field} | 403 403 403 204 403 403 403 | /fields/<collection>/first
+POST /fields/{collection}/{field}/rename | 403 403 403 200 403 403 403 | /fields/<collection>/first/rename | {"to": "renamed"}
+GET /indexes/{collection} | 403 403 403 200 403 403 403 | /indexes/articles
+POST /indexes/{collection} | 403 403 403 200 403 403 403 | /indexes/<collection> | {"fields": ["first", "second"]}
+DELETE /indexes/{collection}/{name} | 403 403 403 204 403 403 403 | /indexes/<collection>/<index>
+POST /relations | 403 403 403 200 403 403 403 | | {"kind": "m2o", "collection": "<collection>", "related": "articles", "field": "link"}
+POST /relations/convert | 403 403 403 200 403 403 403 | | {"collection": "<linking>", "field": "link"}
+GET /model/export | 403 403 403 200 403 403 403
+POST /model/import | 403 403 403 200 403 403 403 | | {"collections": [{"collection": "imported_<n>", "fields": [{"field": "first", "type": "string"}]}]}
+
+# Roles, access policies, their grants and their row policies (`headla:roles`): the administrator.
+GET /roles | 403 403 403 200 403 403 403
+POST /roles | 403 403 403 200 403 403 403 | | {"name": "New <n>"}
+GET /roles/{id} | 403 403 403 200 403 403 403 | /roles/<role>
+PATCH /roles/{id} | 403 403 403 200 403 403 403 | /roles/<role> | {"description": "Changed"}
+DELETE /roles/{id} | 403 403 403 204 403 403 403 | /roles/<role>
+PUT /roles/{id}/access-policies/{policy} | 403 403 403 200 403 403 403 | /roles/<role>/access-policies/<policy>
+DELETE /roles/{id}/access-policies/{policy} | 403 403 403 204 403 403 403 | /roles/<role>/access-policies/<policy>
+GET /access-policies | 403 403 403 200 403 403 403
+POST /access-policies | 403 403 403 200 403 403 403 | | {"name": "New <n>"}
+GET /access-policies/{id} | 403 403 403 200 403 403 403 | /access-policies/<policy>
+PATCH /access-policies/{id} | 403 403 403 200 403 403 403 | /access-policies/<policy> | {"description": "Changed"}
+DELETE /access-policies/{id} | 403 403 403 204 403 403 403 | /access-policies/<policy>
+POST /permissions | 403 403 403 200 403 403 403 | | {"role": "<role>", "collection": "articles", "privilege": "select", "effect": "allow"}
+DELETE /permissions/{id} | 403 403 403 204 403 403 403 | /permissions/<grant>
+GET /policies | 403 403 403 200 403 403 403
+POST /policies | 403 403 403 200 403 403 403 | | {"role": "<role>", "collection": "articles", "privilege": "select", "name": "drafts", "using": {"status": {"_eq": "draft"}}}
+PATCH /policies/{id} | 403 403 403 200 403 403 403 | /policies/<rule> | {"name": "renamed"}
+DELETE /policies/{id} | 403 403 403 204 403 403 403 | /policies/<rule>
+
+# Other people (`headla:users`): the administrator. The person is somebody else, so nobody reaches them as their own account.
+GET /users | 403 403 403 200 403 403 403
+POST /users | 403 403 403 200 403 403 403 | | {"email": "new-<n>@example.com", "password": "<new-password>"}
+POST /users/invite | 403 403 403 200 403 403 403 | | {"email": "invite-<n>@example.com"}
+GET /users/{id} | 403 403 403 200 403 403 403 | /users/<person>
+PATCH /users/{id} | 403 403 403 200 403 403 403 | /users/<person> | {"first_name": "Renamed"}
+DELETE /users/{id} | 403 403 403 204 403 403 403 | /users/<person>
+DELETE /users/{id}/2fa | 403 403 403 204 403 403 403 | /users/<guarded>/2fa | {"password": "<password>"}
+POST /users/{id}/invite | 403 403 403 204 403 403 403 | /users/<invited>/invite
+POST /users/{id}/unlock | 403 403 403 204 403 403 403 | /users/<locked>/unlock
+GET /users/{id}/sessions | 403 403 403 200 403 403 403 | /users/<person>/sessions
+DELETE /users/{id}/sessions | 403 403 403 204 403 403 403 | /users/<person>/sessions | {"password": "<password>"}
+DELETE /users/{id}/sessions/{session} | 403 403 403 204 403 403 403 | /users/<person>/sessions/<session> | {"password": "<password>"}
+
+# The project settings, the sign-in providers and the counts of security events (`headla:settings`): the administrator.
+PATCH /settings | 403 403 403 200 403 403 403 | | {"project_name": "Matrix"}
+POST /settings/mail/test | 403 403 403 202 403 403 403 | | {"to": "test@example.com"}
+GET /auth/providers | 403 403 403 200 403 403 403
+PUT /auth/providers/{id} | 403 403 403 200 403 403 403 | /auth/providers/github | {"client_id": "changed"}
+GET /server/security-events | 403 403 403 200 403 403 403
+
+# API tokens, jobs and webhooks (`headla:tokens`, `headla:jobs`, `headla:webhooks`): the administrator.
+GET /tokens | 403 403 403 200 403 403 403
+POST /tokens | 403 403 403 201 403 403 403 | | {"name": "New <n>", "role": "author"}
+DELETE /tokens/{id} | 403 403 403 204 403 403 403 | /tokens/<token>
+GET /jobs | 403 403 403 200 403 403 403
+GET /jobs/stats | 403 403 403 200 403 403 403
+GET /jobs/{id} | 403 403 403 200 403 403 403 | /jobs/<failed-job>
+POST /jobs/{id}/retry | 403 403 403 200 403 403 403 | /jobs/<failed-job>/retry
+POST /jobs/{id}/cancel | 403 403 403 200 403 403 403 | /jobs/<waiting-job>/cancel
+GET /webhooks | 403 403 403 200 403 403 403
+POST /webhooks | 403 403 403 201 403 403 403 | | {"name": "New", "url": "https://hooks.example.com/new", "collections": ["articles"], "events": ["created"]}
+GET /webhooks/{id} | 403 403 403 200 403 403 403 | /webhooks/<webhook>
+PATCH /webhooks/{id} | 403 403 403 200 403 403 403 | /webhooks/<webhook> | {"name": "Changed"}
+DELETE /webhooks/{id} | 403 403 403 204 403 403 403 | /webhooks/<webhook>
+GET /webhooks/{id}/deliveries | 403 403 403 200 403 403 403 | /webhooks/<webhook>/deliveries
+POST /webhooks/{id}/secret | 403 403 403 200 403 403 403 | /webhooks/<webhook>/secret
+POST /webhooks/{id}/test | 403 403 403 200 403 403 403 | /webhooks/<webhook>/test

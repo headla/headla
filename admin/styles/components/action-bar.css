@@ -1,0 +1,223 @@
+:root { --short-window: 1; } /* 1 under a window of 1024 px: the item head asks for a head of 36 rem to keep its buttons beside the title, from 1024 px for 32 rem (issue #1324) */
+@media (min-width: 1024px) { :root { --short-window: 0; } }
+/* The head of a form page (issue 276): the title on the left and the buttons (Cancel, Delete, Save, the details panel) on the right, in one row
+   that stays at the top of the page area while the form scrolls (issue 255). It reaches across the padding of the page area (its top is minus
+   that padding: a sticky box keeps clear of it), so nothing shows between it and the edge while the form passes under it. */
+.page-head.sticky { position: sticky; top: calc(-1 * var(--space-lg)); z-index: 4; align-items: center; margin: 0 calc(-1 * var(--space-xl)) var(--space-md); padding: 0.625rem var(--space-xl); background: var(--page); border-bottom: 1px solid var(--gray-3); }
+.page-head.sticky .title { line-height: 1.2; } /* a title is never broken inside a word (issue 568): whole, or one line ending in an ellipsis with its text in the tooltip */
+/* On a window wide enough for buttons beside it the title keeps to one line: with the count of changes and Discard in the bar it would take three. */
+@media (min-width: 601px) {
+  .page-head.sticky .grow { flex: 1 1 8rem; min-width: 0; }
+  /* The buttons stay in one row (the title is cut before they wrap): a second row would make the bar taller than the scroll padding (issue 363). */
+  .page-head.sticky .page-actions { flex-wrap: nowrap; }
+  .page-head.sticky .title { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+}
+.page-head.sticky .page-actions > .icon-btn { width: 2.25rem; height: 2.25rem; }
+.page-head.sticky .page-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-sm); }
+/* Inside the Settings hub the head spans the page column only: its line starts where the title does, not in the list beside it. */
+.hub-page .page-head.sticky { margin-inline: 0; padding-inline: 0; }
+@media (max-width: 900px) { .page-head.sticky { top: calc(-1 * var(--space-md)); margin-inline: calc(-1 * var(--space-md)); padding-inline: var(--space-md); } }
+
+/* On a phone the title takes the first line (two at most, without the tile) and the buttons the next, with even gaps (issue 247: the panel button
+   no longer stands apart at the end). */
+@media (max-width: 600px) {
+  .page-head.sticky { gap: var(--space-xs); column-gap: 0.5rem; }
+  /* The tile stays on a phone, level with the title, 16 px from it, as on every other header (issue 568 review). */
+  .page-head.sticky > .coll-tile { display: inline-grid; align-self: flex-start; margin-inline-end: 0.5rem; }
+  .page-head.sticky .grow { flex: 1 1 0; min-width: 0; }
+  /* The title wraps at its break points to two lines at most, with the state chip beside it (issues #707, #442), so the sticky head stays short;
+     a longer title ends in an ellipsis and has its text in the tooltip. */
+  .page-head.sticky .title { white-space: normal; flex: 0 1 auto; min-width: 0; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; max-height: 2.4em; overflow: hidden; }
+  /* An address is read whole (issue #762), as its breadcrumb: it wraps at its break points, a word wider than the row breaks last, balanced so no line holds one letter. */
+  .page-head.sticky .title.unbroken { display: block; -webkit-line-clamp: unset; white-space: normal; max-height: 3.6em; overflow: hidden; text-overflow: clip; overflow-wrap: anywhere; text-wrap: balance; } /* the three-line cap of #707 stays: an address of 254 characters never covers the page */
+  /* The state chip stands beside a title of one line and wraps under a longer one, at its left edge (issue #979: one place at every width). */
+  .page-head.sticky .title-row { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 2px 0.5rem; }
+  /* A tighter head on a phone (issue #442): the title, the chip beside or under it and one row of buttons stay under 150 px, nothing hidden. */
+  .page-head.sticky { padding-block: 0.375rem; }
+  .page-head.sticky .save-chip { padding-block: 1px; }
+  /* Discard, Delete, Save with its menu and the panel toggle keep one row at 390 px (issue 369): 8 px apart, 10 px inside, 6 px to an icon. */
+  /* The row starts at the left edge of the head (the tile, or the title when there is none) on a new item and on a saved one, so no empty gap stands before the first button (issues #707, #979);
+     Discard stands first, disabled while nothing changed. A head with a description keeps its own rows below. */
+  .page-head.sticky:not(:has(.subtitle)) .page-actions { flex: 1 1 100%; justify-content: flex-start; gap: 0.5rem; }
+  .page-head.sticky:has(.subtitle) .page-actions { flex: 1 1 100%; justify-content: flex-end; gap: 0.5rem; }
+  .page-head.sticky:not(:has(.subtitle)):has(> .coll-tile):not(:has(.discard-changes)):not(:has(.page-actions > .aside-toggle:only-child)) .page-actions { padding-inline-start: 0; } /* the row starts at the left edge of the head, as the fields do (review of #284) */
+  .page-head.sticky .page-actions .btn:not(.icon-btn) { padding-inline: 0.625rem; gap: 0.375rem; }
+  .page-head.sticky .page-actions > .icon-btn { width: var(--touch); height: var(--touch); }
+  /* A head with no hidden Discard (a new item, a person) starts its row of buttons at the left edge of the head, and Save takes the free
+     width, so no empty gap stands after the buttons (review of #555); Cancel keeps the width of its word, never wider than Save (review of
+     #509). Discard keeps its place, drawn disabled (issues 369, #707, #979, #442). */
+  .page-head.sticky:not(:has(.discard-changes)) .page-actions { justify-content: flex-start; }
+  .page-head.sticky:not(:has(.discard-changes)) .page-actions > :is(.btn:not(.icon-btn), .split-btn) { flex: 1 1 0; }
+  .page-head.sticky:not(:has(.discard-changes)) .page-actions > .btn-default:not(.icon-btn) { flex: 0 1 auto; min-width: 6rem; }
+  .page-head.sticky:not(:has(.discard-changes)) .page-actions > .split-btn > .btn:first-child { flex: 1 1 auto; }
+  /* Beside Discard and Delete, Save takes the free width too, so the row ends at the right edge in every language (issue #1023). */
+  .page-head.sticky .discard-changes ~ .split-btn, .page-head.sticky .discard-changes ~ .split-btn > .btn:first-child { flex: 1 1 auto; }
+  /* A form head with a description (a person and their address, a role and what it is for, issue #508): the tile, the title with
+     the description right under it take the first line; the buttons (Cancel, Save, the menu, the panel toggle) are one row on the next line, from
+     edge to edge, 12 px under it and above the rule, so an address has the whole first line (review of issue #1257). Icon buttons with no text
+     button beside them stay on the first line. The buttons of the toolbar become items of the head (the
+     toolbar box is left out), and an empty line break (the head's ::after) sits between the two kinds. An empty state chip takes no
+     line here. A head without a description is the one above (issue 267). */
+  .page-head.sticky:has(.subtitle) { flex-wrap: wrap; column-gap: 0.5rem; row-gap: 0; padding-block: 0.75rem; } /* room to the top bar while the page scrolls, and above the rule (issue #1155) */
+  .page-head.sticky:has(.subtitle) > .coll-tile { order: 0; }
+  .page-head.sticky:has(.subtitle) > .grow { flex: 1 1 0; min-width: 0; order: 1; display: flex; flex-direction: column; justify-content: flex-start; }
+  .page-head.sticky:has(.subtitle) .subtitle { order: 1; }
+  .page-head.sticky:has(.subtitle) .save-state.empty { display: none; }
+  .page-head.sticky:has(.subtitle) > .page-actions { display: contents; }
+  .page-head.sticky:has(.subtitle) .page-actions > .icon-btn { order: 2; flex: none; }
+  .page-head.sticky:has(.subtitle):has(.page-actions > .btn:not(.icon-btn), .page-actions > .split-btn) .page-actions > .icon-btn { order: 5; margin-top: 0.75rem; }
+  .page-head.sticky:has(.subtitle)::after { content: ""; order: 3; flex: 1 1 100%; height: 0; }
+  .page-head.sticky:has(.subtitle) .page-actions > .btn:not(.icon-btn), .page-head.sticky:has(.subtitle) .page-actions > .split-btn { order: 4; flex: 1 1 0; margin-top: 0.75rem; }
+  /* The text buttons start at the left edge of the page, as the icon, the breadcrumb and the cards do (review of #95). */
+  /* With no text button the line break would add a gap under the first line. */
+  .page-head.sticky:has(.subtitle):not(:has(.page-actions > .btn:not(.icon-btn), .page-actions > .split-btn))::after { display: none; }
+  /* A bar with no button but the panel toggle (a page the person may only read, issue 545 review) has nothing to save: no chip keeps its
+     place, and the toggle stays at the end of the title's row, as on a wide window, instead of on a row of its own. */
+  .page-head.sticky:has(.page-actions > .aside-toggle:only-child) .grow { flex: 1 1 0; }
+  .page-head.sticky:has(.page-actions > .aside-toggle:only-child) .page-actions { flex: none; }
+  .page-head.sticky:has(.page-actions > .aside-toggle:only-child) .save-state.empty { display: none; }
+}
+
+/* Save and the menu of the other ways to save, as one button. */
+.split-btn { display: inline-flex; align-items: stretch; }
+.split-btn > .btn:first-child { border-start-end-radius: 0; border-end-end-radius: 0; }
+.split-btn > .split-more { height: auto; width: 2rem; margin-inline-start: 1px; border-start-start-radius: 0; border-end-start-radius: 0; }
+@media (max-width: 600px) { .split-btn > .split-more { width: var(--touch); } }
+
+/* The head covers the top of the page area, so what scrolls into view (a field the keyboard focuses, an element a self-test clicks) must stop
+   below it and not under it (WCAG 2.2 SC 2.4.11, focus not obscured). */
+.main:has(.page-head.sticky) { scroll-padding-top: 7rem; } /* the bar is about 110 px with its changes chip (issue 363) */
+/* On a phone a head with a description of two lines and a row of buttons is about 161 px high (issue #1155). */
+@media (max-width: 600px) { .main:has(.page-head.sticky .subtitle) { scroll-padding-top: 10.5rem; } }
+/* Where the head of an item is too narrow for buttons beside the title (up to 860 px, see the end of this file), a title of two lines, the chip and
+   the buttons in rows are about 150 px high, so its fields stop lower (issue #1023; `item-header` measures it): in a window
+   with the sidebar, and in a wider one with the details panel too. */
+@media (max-width: 1200px) { .main:has(.page-head.sticky :is(.discard-changes, [data-testid=cancel-item])) { scroll-padding-top: 10rem; } }
+@media (max-width: 1560px) { .shell.aside-open .main:has(.page-head.sticky :is(.discard-changes, [data-testid=cancel-item])) { scroll-padding-top: 10rem; } }
+/* Between the sidebar and the details panel the title may take four lines (issue #1023). */
+@media (min-width: 901px) and (max-width: 1100px) { .shell.aside-open .main:has(.page-head.sticky :is(.discard-changes, [data-testid=cancel-item])) { scroll-padding-top: 13rem; } }
+
+/* What changed in a form (issue 277): a bar beside each field that differs from its saved text (a shape, not only a colour, and the word
+   "Changed" for a screen reader). The bar sits in the gap of the grid, which the item form widens (issue 363), so it is as far from the
+   field before as from its own field. */
+.item-fields { column-gap: 2rem; }
+/* The card of the fields is a fieldset, so a person who may only read the item gets every control disabled at once (issue 545): it keeps
+   the card's look, not the fieldset's frame. */
+fieldset.item-card { margin: 0; min-inline-size: 0; }
+/* The forms of the settings pages a person may only read are bare fieldsets with the same read-only look (issue 546). */
+fieldset.read-only-form { margin: 0; padding: 0; border: 0; min-inline-size: 0; }
+/* A card the person may only read shows its values as read-only boxes, not as disabled ones (issue 545 review): the value in the text
+   colour, a light fill and a light border, no chevron and no "not allowed" pointer, as the read-only select box already looks. */
+:is(fieldset.item-card, fieldset.read-only-form):disabled :is(.input, .textarea, .select, .select-box, .field-box) {
+  background: var(--gray-0); border-color: var(--gray-3); color: var(--gray-9); cursor: default; -webkit-text-fill-color: var(--gray-9); opacity: 1;
+}
+/* In a form the person may only read, a value is text (issue 495 point 5): no fill, no border, no inset, only the words. */
+fieldset.read-only-form:disabled :is(.input, .textarea, .select, .select-box, .field-box, .select-trigger) {
+  background: transparent; border-color: transparent; box-shadow: none; padding-inline: 0; resize: none;
+}
+:is(fieldset.item-card, fieldset.read-only-form):disabled :is(.select-trigger, .field-input, .select-value) { color: var(--gray-9); cursor: default; -webkit-text-fill-color: var(--gray-9); }
+:is(fieldset.item-card, fieldset.read-only-form):disabled :is(.select-trigger, .select) { background-image: none; }
+:is(fieldset.item-card, fieldset.read-only-form):disabled .select-clear { display: none; }
+/* A switch, box or radio of such a card keeps its words in the text colour and its track unfaded: it is read, not unavailable (546). */
+:is(fieldset.item-card, fieldset.read-only-form):disabled :is(.switch, .cb, .rd) :is(.switch-label, .cb-label, .rd-label) { color: var(--gray-9); opacity: 1; }
+:is(fieldset.item-card, fieldset.read-only-form):disabled :is(button.switch, button.cb, .rd) { cursor: default; }
+:is(fieldset.item-card, fieldset.read-only-form):disabled button.switch .switch-track { opacity: 1; }
+/* Its track is drawn light, as a read-only box is (a light fill, a light edge), so it does not look as strong as a switch that can be
+   pressed; the knob still shows on or off, and an "on" track keeps a light tint of the main colour (issue 546 review). */
+:is(fieldset.item-card, fieldset.read-only-form):disabled button.switch .switch-track { background: var(--gray-2); box-shadow: inset 0 0 0 1px var(--gray-3); }
+:is(fieldset.item-card, fieldset.read-only-form):disabled button.switch.on .switch-track { background: var(--primary-light); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--primary) 35%, transparent); }
+/* The read-only notice of a list stands between its header and its table (issue 545). */
+.list-notice { margin-bottom: var(--space-md); }
+.field-changed { position: relative; }
+/* Save and its menu half keep their look when nothing is to save (disabled, not faded): one style on every page (issue 267).
+   The outlined look of the idle split button (issue 250) is kept, and only its fading is taken away. */
+/* Nothing to save: Save and its menu half are plainly disabled, the same grey ground, frame and words as every disabled button, with
+   words at 4.5:1 or more (issue #269 review: the pale blue Save read as enabled-but-faded, and its seam showed). */
+.split-btn > .btn-filled:disabled, .page-actions > .btn-filled:disabled { opacity: 1; cursor: not-allowed; }
+.split-btn > .btn:disabled:first-child { border-inline-end-color: transparent; }
+/* The mark of a changed field is the word "Changed" after a dot, on the label's line at the end of the field's column (issue 546
+   review: the bar in the gap stood outside the column, ran past the field and had no words). It is out of the flow, so nothing moves on
+   the first change (issue 363). */
+.field-changed > .field-changed-note {
+  position: absolute; inset-block-start: 0; inset-inline-end: 0; display: inline-flex; align-items: center; gap: 0.375rem;
+  font-size: 0.75rem; font-weight: 600; line-height: 1.25rem; color: var(--orange);
+}
+.field-changed > .field-changed-note::before { content: ""; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; }
+/* No room is kept free for a neighbour's help text: the help text stands under the box (above), so the label of every field is directly
+   above its box and the boxes of one row start at one height, whether a field has a help text, a lock or a calculated chip or not
+   (rework of #95: the 22 px of room pushed the box of a field beside one with a help text down). */
+/* The state chip is the same at every width and in the same place: beside the title (issues 363, #979). A title too long for one line with it
+   wraps the chip under it, at the title's left edge, so the title keeps its width and the buttons their row. The pill is as wide as its text. */
+.page-head.sticky .save-state:not(.empty) { min-width: 9rem; }
+/* On an item the chip's place asks only for the room of its short word, and takes all that the title leaves, whatever the chip says: so the
+   chip stands beside a title of one line in a narrow head too, and nothing moves at the first change (issue #1023). Where the place is too
+   small for the longest text of the language ("99 unsaved changes") the pill draws the short word ("Unsaved"); the whole text is its tooltip
+   and what a screen reader reads. `item-header` measures both words of every language in their places. */
+.page-head.sticky .save-state.fits { container: save-state / inline-size; flex: 1 1 4.375rem; min-width: 4.375rem; }
+.page-head.sticky .save-state.fits:lang(ar) { flex-basis: 5.5rem; min-width: 5.5rem; }
+@container save-state (max-width: 9.99875rem) {
+  .save-chip[data-short] { position: relative; padding-inline: 0.5rem; }
+  .save-chip[data-short] > .save-words { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .save-chip[data-short]::after { content: attr(data-short); content: attr(data-short) / ""; }
+}
+/* Discard changes is drawn in its place while nothing changed (disabled, not removed), so the buttons do not move at the first change. It says
+   the short word at every width, with the whole one as its name and tooltip, so the title has room for the chip beside it (issues #442, #1023).
+   It sits before Delete at every width, with the form actions; the panel toggle stays last (issue 369). */
+.discard-changes { order: -1; white-space: nowrap; }
+.discard-changes:disabled, .discard-changes:disabled:hover { background: var(--surface); color: var(--gray-7); border-color: var(--button-edge); cursor: default; } /* readable and the height of Delete (issue #442) */
+/* Save and its menu half are one button in every state: the two halves touch, with one border between them (issue 363, second review of
+   issue 250: one margin in every state, so the bar does not move at the first change). */
+.split-btn > .split-more { margin-inline-start: 1px; }
+/* A tighter head on a tablet, as on a phone (issue #442): its buttons have a row of their own. */
+@media (min-width: 601px) and (max-width: 1100px) {
+  .page-head.sticky { padding-block: 0.375rem; }
+  .page-head.sticky .title-row { flex-wrap: wrap; gap: 2px 0.5rem; }
+  .page-head.sticky .save-chip { padding-block: 1px; }
+}
+/* The head of an item (a new one: Cancel, Save; a saved one: Discard, Delete, Save) is laid out by its own width, not the window's, because the
+   sidebar and the details panel take from it (issue #1023). In a wide head the buttons stand beside the title, and their row has one width on a
+   new and on a saved item, shared by its text buttons, so both start at one left edge as well as end at one right edge (issue #979: Cancel and
+   Save are wider than their words there, because two buttons fill the row of three). */
+@media (min-width: 601px) {
+  .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) .title-row { flex-wrap: wrap; gap: 0.25rem 0.5rem; }
+  .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) { container: item-head / inline-size; flex-wrap: wrap; row-gap: 0.5rem; }
+  .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) > .coll-tile { align-self: center; } /* in the middle of the title, whether it takes one line or two (#1169) */
+  .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) .title-row { flex-wrap: nowrap; } /* the chip stands beside the last line of the title, never alone under it (#1169) */
+  .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) .page-actions { flex: 0 0 auto; min-width: 25rem; }
+  .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) .page-actions > :is(.btn:not(.icon-btn), .split-btn) { flex: 1 1 auto; }
+  .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) .page-actions > .split-btn > .btn:first-child { flex: 1 1 auto; }
+  /* In a narrower head (a form without a rail, 880 px, is not one; the right panel is open beside it) the buttons stay beside the title while the head is
+     at least 36 rem wide (576 px: the right panel open at 901 px; a window of 601 px has a head just under it; from 1024 px 32 rem, below): the title takes up to three lines and the state chip keeps a place of 10 rem beside it (its whole words), and Discard and Delete
+     are their icons (their words stay their names and tooltips), so the row of four is about 240 px wide, the same on a new item and a saved one (#1169). */
+  @container item-head ((min-width: 36rem) or ((min-width: 32rem) and style(--short-window: 0))) and (max-width: 53.75rem) {
+    .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) .page-actions { flex: 0 0 auto; min-width: 0; flex-wrap: nowrap; justify-content: flex-end; gap: 0.5rem; }
+    .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) .page-actions > :is(.btn:not(.icon-btn), .split-btn) { flex: none; }
+    .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) .page-actions .btn:not(.icon-btn) { padding-inline: 0.625rem; gap: 0.375rem; }
+    .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) .page-actions > .btn:has(> .bar-word) { width: 2.25rem; padding: 0; justify-content: center; }
+    .page-head.sticky .page-actions .bar-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) .save-state.fits { flex: 1 1 10rem; min-width: 10rem; }
+    .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) .title { -webkit-line-clamp: 3; max-height: 3.6em; }
+  }
+  /* Too narrow for the title and the row of buttons side by side: the title has the whole first row, and the buttons the next, each as wide as its
+     words, from the head's left edge, one beside the other with the panel toggle last. */
+  @container item-head (max-width: 31.9375rem) or ((max-width: 35.9375rem) and style(--short-window: 1)) {
+    .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) .page-actions { flex: 1 1 100%; flex-wrap: wrap; min-width: 0; justify-content: flex-start; gap: 0.5rem; }
+    .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) .page-actions > :is(.btn:not(.icon-btn), .split-btn) { flex: none; }
+    .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) .page-actions .btn:not(.icon-btn) { padding-inline: 0.625rem; gap: 0.375rem; }
+  }
+  /* From a window of 1024 px the buttons stay beside the title down to a head of 32 rem (512 px): with the right panel docked from 1200 px the
+     head of 1200-1239 px is about 536 px (issue #1324). Below 1024 px the head needs 36 rem (a window of 601 px has a head just under it).
+     There the state chip keeps a place of 4.375 rem (its short word) and the title is 1.25 rem and may take four lines. */
+  @container item-head (min-width: 32rem) and (max-width: 35.9375rem) and style(--short-window: 0) {
+    .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) .save-state.fits { flex: 0 0 4.375rem; min-width: 4.375rem; }
+    .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) .save-state.fits:lang(ar) { flex: 0 0 5.5rem; min-width: 5.5rem; } /* their short word needs more (#1324) */
+    .page-head.sticky:has(:is(.discard-changes, [data-testid=cancel-item])) .title { -webkit-line-clamp: 4; max-height: 4.8em; font-size: 1.25rem; line-height: 1.2; }
+  }
+  /* Too narrow for one row of a saved item's buttons with their words: Discard and Delete are their icons (the words stay as their names and
+     tooltips), so the row is one still, and the title has two lines more. */
+  @container item-head (max-width: 20.9375rem) {
+    .page-head.sticky:has(.discard-changes) .page-actions > .btn:has(> .bar-word) { width: 2.25rem; padding: 0; justify-content: center; }
+    .page-head.sticky .page-actions .bar-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .page-head.sticky .title { -webkit-line-clamp: 4; }
+  }
+}

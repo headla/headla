@@ -1,0 +1,31 @@
+/* ---------- badges ---------- */
+.badge {
+  display: inline-flex; align-items: center; gap: 0.3125rem; height: 1.25rem; padding: 0 0.625rem; box-sizing: border-box; border: 1px solid transparent;
+  border-radius: 62.5rem; font-size: 0.75rem; font-weight: 600; /* one chip style: sentence case (issue 341), so 12 px rather than 11 px capitals */
+  background: var(--gray-1); color: var(--gray-7); white-space: nowrap;
+}
+.badge.accent { background: var(--primary-light); color: var(--primary-text); }
+/* An outline badge is in the primary colour unless it names another colour (the colour rules below come later and win): the frame
+   in the primary colour, the words in its darker text shade, which keeps 4.5:1 on a grey ground too. */
+.badge.outline { color: var(--primary-text); }
+.badge.green { background: var(--green-light); color: var(--green); }
+.badge.red { background: var(--red-light); color: var(--red); }
+.badge.orange { background: var(--orange-light); color: var(--orange); }
+.badge.blue { background: var(--blue-light); color: var(--blue); }
+.badge.violet { background: var(--violet-light); color: var(--violet); }
+.badge.outline { background: transparent; border-color: currentColor; }
+.badge.outline:not(.green, .red, .orange, .blue, .violet) { border-color: var(--primary); }
+/* The variants of the common badge (issue #407): filled, dot (a coloured dot on white) and default (white with a grey frame). */
+.badge.filled { background: var(--primary); color: var(--on-primary); }
+.badge.filled.green { background: var(--green); } .badge.filled.red { background: var(--red-filled); }
+.badge.with-dot { background: var(--surface); color: var(--gray-8); border-color: var(--gray-4); }
+/* The default badge is the neutral one: a grey ground, dark words, no frame (the dot badge is the white one with a frame). */
+.badge.default { background: var(--gray-1); color: var(--gray-8); }
+/* Sizes: small 18 px, large 26 px (the default is 20 px). */
+.badge.sm { height: 1.125rem; padding: 0 0.5rem; font-size: 0.6875rem; }
+.badge.lg { height: 1.625rem; padding: 0 0.75rem; font-size: 0.8125rem; }
+.badge.with-dot { gap: 0.375rem; }
+.badge.with-dot::before { content: ""; flex: none; width: 0.375rem; height: 0.375rem; border-radius: 50%; background: var(--primary); }
+.badge.with-dot.green::before { background: var(--dot-green); } .badge.with-dot.red::before { background: var(--red); } .badge.with-dot.orange::before { background: var(--dot-orange); }
+.dot { width: 0.5rem; height: 0.5rem; border-radius: 50%; display: inline-block; background: var(--gray-5); }
+.dot.green { background: var(--dot-green); } .dot.red { background: var(--red); } .dot.orange { background: var(--dot-orange); }

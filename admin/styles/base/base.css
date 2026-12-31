@@ -1,0 +1,24 @@
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+/* The person's system font first (San Francisco, Segoe UI, Roboto); Inter after it, so a system without them gets Inter (issue 268). */
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Inter Fallback", sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--gray-9);
+  background: var(--page);
+  text-rendering: geometricPrecision;
+  -webkit-font-smoothing: antialiased;
+}
+/* Arabic: the bundled Noto face draws the letters the system fonts lack; it is loaded only when such a letter is drawn. */
+body:lang(ar) {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", "Inter Fallback", "Noto Sans Arabic", sans-serif;
+}
+/* A button, a box and a list draw their text as the page does: the browser gives them its own text rendering, and with it uneven letter spacing. */
+button, input, select, textarea { text-rendering: inherit; font-feature-settings: inherit; letter-spacing: inherit; }
+a { color: var(--primary-text); text-decoration: none; }
+code, .mono { font-family: var(--mono); font-size: 0.78125rem; }
+/* Motion is small and purposeful, and off for people who ask for less of it. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}

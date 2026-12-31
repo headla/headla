@@ -1,0 +1,26 @@
+[package]
+name = "headla-net"
+description = "Headla outbound HTTPS: the one client, the plaintext allow-list and HMAC signing of deliveries"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+headla-core.workspace = true
+hyper-util.workspace = true
+hyper-rustls.workspace = true
+http-body-util.workspace = true
+http.workspace = true
+bytes.workspace = true
+sha2.workspace = true
+tokio.workspace = true
+tower.workspace = true
+
+[dev-dependencies]
+headla-testkit.workspace = true
+
+[lints]
+workspace = true

@@ -1,0 +1,32 @@
+[package]
+name = "headla-admin"
+version = "0.1.0"
+edition = "2021"
+description = "Headla web admin (Dioxus, compiled to WebAssembly and embedded in the headla binary)"
+license = "FSL-1.1-ALv2"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Shared types only: default features off, so no server dependencies come along.
+headla-core = { workspace = true }
+headla-wire = { workspace = true }
+dioxus = { version = "=0.7.10", default-features = false, features = ["web", "macro", "html", "signals", "hooks", "launch"] }
+futures-util = { version = "=0.3.34", default-features = false, features = ["std"] }
+gloo-net = { version = "=0.8.0", default-features = false, features = ["http", "json"] }
+gloo-timers = { version = "=0.4.1", features = ["futures"] }
+js-sys = "=0.3.107"
+pulldown-cmark = { workspace = true }
+serde = { version = "=1.0.230", features = ["derive"] }
+serde_json = { version = "=1.0.157", features = ["preserve_order", "float_roundtrip"] }
+wasm-bindgen = "=0.2.130"
+wasm-bindgen-futures = "=0.4.80"
+web-sys = { version = "=0.3.107", features = ["Window", "Storage", "Location", "Document", "HtmlElement", "Element", "EventTarget", "History", "KeyboardEvent", "DomRect", "ScrollIntoViewOptions", "ScrollLogicalPosition", "Event", "MouseEvent", "HtmlAnchorElement", "Blob", "BlobPropertyBag", "Url", "Navigator", "HtmlCollection", "Clipboard", "ClipboardEvent", "Request", "RequestInit", "DataTransfer", "CssStyleDeclaration", "HtmlInputElement", "HtmlTextAreaElement", "FocusEvent", "NodeList", "HtmlDocument", "Node", "Range", "DocumentFragment", "Selection", "AddEventListenerOptions", "MutationObserver", "MutationObserverInit", "ResizeObserver", "FontFaceSet", "FontFaceSetLoadStatus"] }
+
+[build-dependencies]
+headla-registry-build = { workspace = true }
+
+[lints]
+workspace = true

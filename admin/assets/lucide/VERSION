@@ -1,0 +1,7 @@
+lucide: 1.80.0
+source: https://github.com/lucide-icons/lucide/archive/refs/tags/1.80.0.tar.gz
+commit: 164efbaf879fb29f55d88047efd49fc7725f53ab
+icons: 2119
+icons.json sha256: 2db2736b7ce0de204382857ecefed89ee6d82c05175e078acc9b470e856586b6
+packed by: .github/scripts/lucide-pack.py
+how to update: docs/lucide.md

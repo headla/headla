@@ -1,0 +1,73 @@
+# cargo-deny configuration: run `cargo deny check` before every release.
+[graph]
+all-features = false
+
+[licenses]
+# Only permissive licences for dependencies: each is compatible with Headla's licence
+# (FSL-1.1-ALv2) and with the Apache-2.0 licence every release turns into.
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Zlib",
+    "Unicode-3.0",
+    "BSL-1.0",
+    "ISC",
+    # Zero-clause BSD: as permissive as it gets (quoted_printable, used by the email builder).
+    "0BSD",
+]
+confidence-threshold = 0.9
+# casbin's rule engine (rhai) always depends on these two crates. They are used
+# unmodified; MPL-2.0 applies only to smartstring's own files, and CC0 is a
+# public-domain dedication. No other crate may use these licences.
+# ISC is as permissive as MIT: the Lucide icon set the admin ships (see NOTICE and
+# admin/assets/lucide/LICENSE.txt) and libloading, which comes with the UI framework's
+# hot-reload support on desktop targets only, use it.
+exceptions = [
+    { crate = "smartstring", allow = ["MPL-2.0"] },
+    { crate = "tiny-keccak", allow = ["CC0-1.0"] },
+    # Headla's own crates carry Headla's licence (LICENSE.md); no dependency may use it.
+    { crate = "headla", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-access", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-admin", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-api", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-arch", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-cache", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-check", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-core", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-db", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-events", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-jobs", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-mail", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-registry-build", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-net", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-secrets", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-services", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-testkit", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-testroot", allow = ["FSL-1.1-ALv2"] },
+    { crate = "headla-wire", allow = ["FSL-1.1-ALv2"] },
+]
+
+[bans]
+multiple-versions = "allow"
+wildcards = "deny"
+# One TLS crypto provider, aws-lc-rs (issue #951): `ring` has no ML-KEM, so a connection through it would offer only
+# classical key exchange. crates/arch/tests/tls_provider.rs keeps this ban in place. Cargo.lock still names `ring`:
+# rustls, rustls-webpki, quinn-proto and reqwest refer to it through weak `dep?/ring` features, which Cargo writes into
+# the lock file without building them (no crate of the build turns them on, so this ban passes and no `ring` unit is
+# compiled). Turning `ring` on anywhere makes this check fail. The licence expressions of aws-lc-rs 1.20.0 and
+# aws-lc-sys 0.48.0 use only ISC, Apache-2.0, MIT and BSD-3-Clause (MIT-0 only as one choice of an OR), so they need no
+# exception; none of them names OpenSSL.
+deny = [
+    { crate = "ring", reason = "no post-quantum key exchange; rustls uses the aws-lc-rs provider" },
+]
+
+[advisories]
+# A yanked crate fails the check (issue #868): its authors withdrew it, so no release may build on it.
+yanked = "deny"
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

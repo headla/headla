@@ -1,0 +1,131 @@
+# The values a message of a refusal may repeat without `headla_core::items::told` (issues #1705 and #1794, `crates/arch/src/sent_texts.rs`):
+# those in quotes, and in a constructor of `ApiError` or `FieldError` those without. One line for each function:
+# `<file> <function>: <value> | <value> # <why each is short or never sent>`, the value as the message names it, without spaces, and `-` for a
+# message outside every function. A text the client sent never stands here, nor a stored name or title without a limit of its own: write
+# `told(...)` around it. An entry holds for its function only, and a line whose value is gone fails the test.
+
+# Names that were checked before the message, that the data model holds or that the code gives: at most 64 characters; and numbers.
+crates/access/src/areas.rs require_whole: obj # a system area the code names
+crates/access/src/columns.rs column_forbidden: field | coll # a field the collection has, or one the code names
+crates/access/src/known.rs fields_named: f # fields of the collection
+crates/access/src/known.rs without_hidden: e.field | f | c.collection # fields of the collection; a field error cuts its field
+crates/access/src/related.rs way: rel | f.field # names of the data model
+crates/access/src/rules/grants.rs check_columns: privilege # one of the privileges
+crates/access/src/rules/presets.rs check_all: privilege | name # a privilege and an area the code names
+crates/access/src/rules/presets.rs check_now: f.field # a name of the data model
+crates/access/src/rules/presets.rs check_one: c.collection # a name of the data model
+crates/access/src/rules/presets.rs check_variable: f.field # a name of the data model
+crates/api/src/model/body_aliases.rs parts_are_objects: part # a member the code names
+crates/api/src/model/dto.rs named: key # `control` or `format`
+crates/api/src/model/relation_dto.rs conversion_request: k # a member the code names
+crates/api/src/model/relation_dto.rs relation_request: k # a member the code names
+crates/core/src/access/grant.rs check_privilege: rest.join(", ") | last # the privileges
+crates/core/src/error/unseen.rs for_log: e.field # a field error cuts its field
+crates/core/src/error/wording.rs no_item_to_link: collection # a collection that is there
+crates/core/src/items/json_once.rs json_body: e # the JSON library names a place, `Once` a key it cuts
+crates/core/src/items/json_once.rs json_param: name | e # a parameter the code names; the JSON library names a place, `Once` a key it cuts
+crates/core/src/items/max_limit.rs from_text: text # a variable of the server
+crates/core/src/items/max_limit.rs too_many_shown: field # a field that was read
+crates/core/src/items/query.rs bracket_path: prefix # a parameter the code names
+crates/core/src/items/query.rs counts_asked: id | names.join(", ") # the ids of the counts
+crates/core/src/items/query_size.rs check_policy_filter: part # `using` or `check`, a member the code names
+crates/core/src/items/rules/check.rs check_own_value: action.label() # the label of an action of the registry
+crates/core/src/items/sort.rs parse_sort: allowed.join(", ") # the columns the code allows
+crates/core/src/items/unknown.rs filter_key: coll # a collection that is there
+crates/core/src/items/unknown.rs written_field: coll # a collection that is there
+crates/core/src/jobs/mod.rs checked: JOB_STATES.join(", ") # the states of a job, a constant
+crates/core/src/model/id_types/mod.rs check_single: id # the id of an ID type
+crates/core/src/model/id_types/mod.rs chosen: known.join(", ") # the ids of the registry
+crates/core/src/model/import.rs add_index: coll # a collection the project has too, or one the import planned
+crates/core/src/model/import.rs missing_parts: c.collection # a collection the project has too, or one the import planned
+crates/core/src/model/import.rs plan: c.collection # a collection the project has too, or one the import planned
+crates/core/src/model/index.rs check_new: name | m # a field that was found; a sentence of `can_index`
+crates/core/src/model/names.rs check_free: name # `valid_identifier` was asked before
+crates/core/src/model/names.rs check_new_field: f.field # `valid_identifier` was asked before
+crates/core/src/model/names.rs held_by_alias: key | a.new_key # `valid_identifier` was asked before
+crates/core/src/model/nested.rs items_of: name # a member the code names
+crates/core/src/model/nested.rs keys_of: name # a member the code names
+crates/core/src/model/own_options.rs check: new.field | collection | key # a field every file has, and an option the code names
+crates/core/src/model/own_options.rs check_control: new.field # a field every file has
+crates/core/src/model/recipes/m2m.rs junction_id_type: id_type # the id of an ID type
+crates/core/src/model/recipes/mod.rs named: what # words the code gives
+crates/core/src/model/relation_only.rs refuse_on_new: name | key # a property the code names; `name` is cut where it is made
+crates/core/src/model/relation_only.rs refuse_wrong_type: key # a property the code names
+crates/core/src/model/relation_only.rs twice: key # a property the code names
+crates/core/src/model/relation_only.rs why: key | name # a property the code names; `name` is cut where it is made
+crates/core/src/model/rename.rs check_field: new | collection | reader | old # `valid_identifier` was asked before
+crates/core/src/model/system.rs check_collection_may_go: name | done # a system collection; a word the code gives
+crates/core/src/model/system.rs check_field_may_go: field | collection | done # names of a system collection; a word the code gives
+crates/core/src/model/system.rs items_refusal: name | route # a system collection and its route
+crates/core/src/presentation/check.rs check_control: names(controls::for_type(f.field_type).into_iter().map(|c|c.id())) # the ids of the registry
+crates/core/src/presentation/check.rs check_format: names(formats::for_type(f.field_type).into_iter().map(|x|x.id())) # the ids of the registry
+crates/core/src/presentation/formats/link.rs -: p # a prefix the code names
+crates/core/src/users/reading.rs word: field.replace('_'," ") | allowed.join(", ") # a member and the words the code names
+crates/core/src/users/theme/custom.rs check: list.join(" ") # at most three pairs of tokens the code names
+crates/core/src/users/theme/custom.rs parse: name # a colour the code names
+crates/db/src/error.rs duplicate: key | table # names of the database
+crates/db/src/error.rs foreign_key: from | value | field # names of the database; `value` is a UUID that PostgreSQL has read
+crates/db/src/error.rs required: column # names of the database
+crates/db/src/error.rs with_constraint: name # names of the database
+crates/db/src/query/keyset.rs refused: why # a sentence of this file, which cuts what was sent
+crates/db/src/query/mod.rs needs_column: what | f.field # words the code gives; a field of the data model
+crates/db/src/query/operator_support.rs range: id # the id of an operator
+crates/db/src/query/operator_support.rs true_or_false: id # the id of an operator
+crates/db/src/query/to_sql.rs group: key # `_and` or `_or`
+crates/db/src/query/value.rs bad: e # a sentence about a value, which cuts it
+crates/db/src/query/value.rs variable_value: f.field # a field of the data model
+crates/db/src/repositories/items/aggregate.rs expression: func # `Query::parse` refuses any other function
+crates/db/src/repositories/model/collections.rs language: lang # `search::language` refuses any other name
+crates/services/src/access/mod.rs administrator_stays: what # words the code gives
+crates/services/src/access/mod.rs key_for: key # `check_key` was asked before
+crates/services/src/access/names.rs checked: kind # `Role` or `Access policy`
+crates/services/src/auth/engine.rs refused: what # words the code gives
+crates/services/src/auth/providers/engine.rs provider: method.meta().label # the label of a sign-in method of the registry
+crates/services/src/auth/providers/settings.rs short: most # a number
+crates/services/src/auth/twofactor/mod.rs disable: min # a number
+crates/services/src/files/owner.rs check: why # sentences the code gives, with the id of a project that was read as a UUID
+crates/services/src/files/serve.rs resized: e # a sentence of the codec, which repeats nothing of the file
+crates/services/src/files/upload.rs accepted: most # a number
+crates/services/src/items/export/mod.rs export: known.join(", ") # the ids of the registry
+crates/services/src/items/row.rs new_item_key: spec.key_kind().described() # the words of a kind of key
+crates/services/src/items/write/link_reads.rs column: coll | name # names of the data model
+crates/services/src/items/write/link_reads.rs free_to_link: p.who.0 | k | p.target # names of the data model; a key, at most 64 characters
+crates/services/src/items/write/links.rs plan_junction: coll # a name of the data model
+crates/services/src/items/write/many.rs room_for: new # a number
+crates/services/src/jobs/mod.rs cancel: s # the state of a job
+crates/services/src/jobs/mod.rs retry: s # the state of a job
+crates/services/src/model/patch.rs apply_collection: c.collection # a collection that is there
+crates/services/src/model/patch.rs named: what # `control` or `format`
+crates/services/src/model/relations.rs refuse_required_on_items: collection | field.field # names the plan has checked
+crates/services/src/model/relations.rs refuse_shared_targets: coll | field | list.join("; ") | rest # names the plan has checked; at most 20 targets with 20 items each, and a count
+crates/services/src/shared/administrator.rs require_administrator: what # words the code gives; the one with a sent name cuts it
+
+# No refusal of a request: SQL, a file, a header, the log, a key of the cache, a variable of the server.
+crates/access/src/known.rs only_seen: before | reason # the reason of an unseen refusal, which goes to the log only
+crates/api/src/http/middleware/events.rs describe: safe(why) # a line of the log, made safe by `safe`
+crates/core/src/files/form.rs multipart: name # a form that Headla sends
+crates/core/src/files/limits.rs from_text: text | bad # a variable of the server
+crates/core/src/files/name.rs disposition: ascii | encoded # a header
+crates/core/src/files/transform.rs key: self.fit # the key of a stored copy
+crates/core/src/items/csv.rs field: text.replace('"',"\"\"") # a cell of a file
+crates/core/src/model/rename/impact.rs collection_impact: a.old_key | a.new_key # what a rename lists of the project
+crates/core/src/model/rename/impact.rs impact: old # what a rename lists of the project
+crates/core/src/model/rename/impact.rs policy_line: p.name # what a rename lists of the project
+crates/core/src/net/origins.rs parse: entry # a variable of the server
+crates/core/src/net/transport.rs listen_check: host # a variable of the server
+crates/core/src/net/transport.rs refusal: service | host # variables of the server
+crates/db/src/ddl.rs ident: name.replace('"',"\"\"") # SQL
+crates/db/src/query/full_text.rs query: lang # SQL; the name of a search language
+crates/db/src/query/full_text.rs quoted: text.replace('"'," ") # a search of the database
+crates/db/src/query/full_text.rs rank: weight # SQL
+crates/db/src/query/full_text.rs vector: lang # SQL; the name of a search language
+crates/db/src/query/variables/auth_person.rs expression: field # SQL; a field of a fixed list
+crates/db/src/repositories/items/select.rs row_json: key | col # SQL
+crates/db/src/rls/apply.rs lock_readers: table # an error of the server
+crates/db/src/rls/db_roles.rs comment_script: mark # an error of the server
+crates/services/src/activity/export/settings.rs reference_page: o.key # a page of the docs
+crates/services/src/files/choice.rs build: self.driver() # a variable of the server
+crates/services/src/files/s3_endpoint.rs bucket_fault: bucket # a variable of the server
+crates/services/src/files/s3_endpoint.rs split_endpoint: host_of(endpoint) # a variable of the server
+crates/services/src/files/serve.rs etag: hex # a header
+crates/services/src/items/mod.rs cache_key: q | caller.user # a key of the cache

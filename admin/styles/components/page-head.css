@@ -1,0 +1,71 @@
+/* ---------- page header: "+" button, tooltips, menu of secondary actions ---------- */
+.icon-btn.plus { width: 2.25rem; height: 2.25rem; flex: none; }
+/* Every button of the head is as high as the main action and centred on its line (issue #341). */
+.page-actions { align-items: center; }
+.page-actions > .icon-btn { flex: none; width: 2.25rem; height: 2.25rem; }
+
+/* The state of a form ("Not saved yet", "Unsaved changes") is a chip on the row of the title (issue 342). */
+.title-row { display: flex; align-items: center; gap: var(--space-sm); min-width: 0; }
+.title-row > .title { min-width: 0; }
+/* On a phone the state chip has its own line under the title, the same whether the title takes one line or two (issue 267). */
+/* A title of one word (an address) wraps whole at its break points, as its breadcrumb; a word wider than the row breaks last, balanced (issues 568, #762). */
+@media (max-width: 600px) { .title.unbroken { max-width: 100%; white-space: normal; overflow: hidden; max-height: 3.6em; text-overflow: clip; overflow-wrap: anywhere; text-wrap: balance; } }
+@media (max-width: 600px) { .title-row { flex-direction: column; align-items: flex-start; gap: 0.25rem; } }
+/* An empty chip still has a line, so it is as high as a chip with words (a block with no text has no line box). */
+.save-state.empty { visibility: hidden; }
+.save-state.empty > .save-chip::before { content: "\200B"; }
+/* The chip is a place in the row (which a toolbar gives one width, see action-bar.css) and in it the pill, as wide as its text (issue #1023). */
+.save-state { flex: none; display: flex; padding: 0; } /* the common look of an "empty" block has a padding, which would push an empty chip's row apart */
+.save-chip { padding: 2px 0.625rem; border: 1px solid var(--gray-3); border-radius: 0.6875rem; background: var(--gray-1); color: var(--gray-7); font-size: 0.75rem; font-weight: 600; line-height: 1.4; white-space: nowrap; }
+/* A description that wraps breaks in the middle, never before its last word alone. */
+.page-head .subtitle { text-wrap: balance; }
+/* On a phone balanced lines would stay narrower than the room beside the buttons. A head that is no toolbar fills every line up to its right edge (#1802): breaking
+   early to keep the last word company would end the line far before it. */
+@media (max-width: 600px) { .page-head .subtitle { text-wrap: pretty; } .page-head:not(.sticky) .subtitle { text-wrap: wrap; } }
+/* A head with labelled secondary buttons (Export and Import of the data model, issue #459): the title and the buttons share the first
+   row, and the description has the whole width under both, so it is not squeezed onto two lines beside the buttons. */
+/* A button with `head-inline` (Use the API on the tokens page) keeps the head as every list page has it: the description beside the title. */
+@media (min-width: 601px) {
+  .page-head:not(.sticky):has(> .page-actions > .btn-default:not(.icon-btn, .head-inline)) { flex-wrap: wrap; row-gap: 0.375rem; }
+  .page-head:not(.sticky):has(> .page-actions > .btn-default:not(.icon-btn, .head-inline)) > .grow { display: contents; }
+  .page-head:not(.sticky):has(> .page-actions > .btn-default:not(.icon-btn, .head-inline)) .title-row { order: 1; flex: 1 1 12rem; }
+  .page-head:not(.sticky):has(> .page-actions > .btn-default:not(.icon-btn, .head-inline)) > .page-actions { order: 2; display: flex; align-items: center; gap: var(--space-md); margin-inline-start: auto; }
+  .page-head:not(.sticky):has(> .page-actions > .btn-default:not(.icon-btn, .head-inline)) .subtitle { order: 3; flex: 1 1 100%; text-align: start; }
+  /* the description starts under the title text, 58 px in (the tile and its gap), as it does on every other page (review of #95) */
+  .page-head:not(.sticky):has(> .page-actions > .btn-default:not(.icon-btn, .head-inline)):has(> .coll-tile) .subtitle { padding-inline-start: 3.625rem; }
+}
+/* On a phone a `phone-icon` button keeps its name beside its icon (issue #495 review: two bare icons could not be told apart), at the
+   size of the touch target. */
+@media (max-width: 600px) {
+  .page-head .page-actions > .btn.phone-icon { min-width: var(--touch); padding-inline: var(--space-md); justify-content: center; flex: none; }
+}
+/* A head whose labelled button stays beside the description (`head-inline`) wraps its buttons under the title when the room is narrow (the right panel
+   is open): the title keeps 14 rem and never breaks into one word per line (#1169). */
+@media (min-width: 601px) {
+  .page-head:not(.sticky):has(> .page-actions > .head-inline) { flex-wrap: wrap; row-gap: var(--space-sm); }
+  .page-head:not(.sticky):has(> .page-actions > .head-inline) > .grow { flex: 1 1 14rem; min-width: 14rem; }
+  .page-head.page-head:not(.sticky):has(> .page-actions > .head-inline) > .page-actions { display: flex; align-items: center; gap: var(--space-md); flex: none; flex-wrap: nowrap; order: 2; margin: 0; margin-inline-start: auto; }
+}
+/* A head with labelled buttons whose room is narrow (the right panel is open beside a settings menu): the buttons do not wrap loose beside the
+   title but form their own row under the description, at the left edge of the title, so no half-empty row is left (#914). */
+@media (min-width: 601px) {
+  .page-head:not(.sticky) { container: page-head / inline-size; }
+  @container page-head (max-width: 780px) {
+    .page-head:has(> .page-actions > .btn-default:not(.icon-btn)) .title-row { flex: 1 1 calc(100% - 3.625rem); }
+    .page-head:has(> .page-actions > .btn-default:not(.icon-btn)) > .page-actions { order: 4; flex: 1 1 calc(100% - 3.625rem); margin-inline-start: 3.625rem; margin-top: var(--space-xs); justify-content: flex-start; flex-wrap: wrap; }
+    .page-head:has(> .page-actions > .btn-default:not(.icon-btn)):not(:has(> .coll-tile)) > .page-actions { margin-inline-start: 0; flex-basis: 100%; }
+  }
+}
+/* On a phone the four buttons of such a head are an even grid: Export and Import share the first row with the panel button, the main
+   action has the whole second row (#914). */
+@media (max-width: 600px) {
+  .page-head > .page-actions:has(> .btn.phone-icon) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--touch); gap: var(--space-sm); width: 100%; margin-inline-start: 0; }
+  .page-head > .page-actions:has(> .btn.phone-icon) > .btn.phone-icon { grid-row: 1; min-width: 0; width: 100%; }
+  .page-head > .page-actions:has(> .btn.phone-icon) > .btn-filled { grid-column: 1 / -1; grid-row: 2; }
+  .page-head > .page-actions:has(> .btn.phone-icon) > .aside-toggle { grid-column: 3; grid-row: 1; }
+}
+
+/* Status badges of one column are one width: the column is as wide as its longest label (`badge_width`), so the badge fills it. On a
+   phone card the badges of a list share one minimum width. */
+.dt-body-row > .dt-cell > .badge[data-code] { width: 100%; justify-content: center; max-width: 12rem; }
+@media (max-width: 600px) { .dt-body-row > .dt-cell > .badge[data-code] { width: auto; min-width: 7.5rem; } }

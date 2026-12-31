@@ -1,0 +1,78 @@
+Headla
+Copyright (c) 2026 The Headla Authors
+
+Licensed under the Functional Source License, Version 1.1, ALv2 Future
+License (FSL-1.1-ALv2); see LICENSE.md. Each release is also licensed under
+the Apache License, Version 2.0 from the second anniversary of its release.
+
+Headla is an independent project. It contains no code from other content
+management systems and is not affiliated with, endorsed by or sponsored by
+any other CMS vendor. Product names mentioned in the documentation belong
+to their owners and are used only to describe compatibility or alternatives.
+
+Third-party dependencies are listed in Cargo.lock; each keeps its own licence. Each release
+comes with THIRD-PARTY-LICENSES.html, which gives the full licence of every Rust crate it is built
+with and of every file below (see docs/licences.md).
+
+The web admin bundles the Inter typeface (admin/assets/fonts/InterVariable.woff2),
+Copyright (c) 2016 The Inter Project Authors, licensed under the SIL Open Font
+License 1.1 (admin/assets/fonts/OFL.txt). Inter is the fallback after the person's
+system font.
+
+The web admin also bundles Noto Sans Arabic, subsetted to its script
+(admin/assets/fonts/NotoSansArabic-subset.woff2), Copyright 2022 The Noto Project Authors, licensed under the
+SIL Open Font License 1.1 (admin/assets/fonts/OFL-Noto.txt). It is the fallback for
+Arabic text.
+
+The web admin also bundles Atkinson Hyperlegible (admin/assets/fonts/AtkinsonHyperlegible-latin-400.woff2,
+admin/assets/fonts/AtkinsonHyperlegible-latin-700.woff2, admin/assets/fonts/AtkinsonHyperlegible-latin-ext-400.woff2,
+admin/assets/fonts/AtkinsonHyperlegible-latin-ext-700.woff2), Copyright 2020 Braille Institute of America, Inc.,
+licensed under the SIL Open Font License 1.1 (admin/assets/fonts/OFL-Atkinson.txt). A person
+chooses it as the high-legibility font on their account page.
+
+The admin's visual style is inspired by the Mantine UI library (MIT licence,
+https://mantine.dev). No Mantine code is included. The self-test compares the admin with
+pictures of a page drawn with Mantine (crates/check/look/review-403/pictures; Copyright (c) 2021
+Vitaly Rtishchev, MIT licence); they are in the source only, not in the binary.
+
+The admin ships the Lucide icon set, version 1.80.0 (https://lucide.dev), unmodified except
+for how it is packed into one file (admin/assets/lucide/icons.json, SHA-256
+2db2736b7ce0de204382857ecefed89ee6d82c05175e078acc9b470e856586b6; the record and how to update
+it are in admin/assets/lucide/VERSION and docs/lucide.md). Lucide is under the ISC
+licence, and some of its icons derive from Feather (MIT). Both licences are in
+admin/assets/lucide/LICENSE.txt, which is served at /admin/lucide/LICENSE.txt.
+
+The self-test (the headla-check binary, never the server or the admin) injects axe-core 4.14.1
+(https://github.com/dequelabs/axe-core), Copyright (c) 2015 - 2026 Deque Systems, Inc., licensed
+under the Mozilla Public License 2.0, into pages it opens in a headless browser, to look for
+accessibility problems. The file is crates/check/vendor/axe-core/axe.min.js, unmodified; its
+licence is in crates/check/vendor/axe-core/LICENSE and its source is at the address above. axe-core
+includes code of other projects under the MIT and ISC licences (among them core-js-pure, colorjs.io and
+css-selector-parser); their notices are in crates/check/vendor/axe-core/LICENSE-3RD-PARTY.txt, the file of
+the same name in the axe-core 4.14.1 package, unmodified.
+
+The password policy refuses common passwords. Its lists are in crates/core/data:
+- crates/core/data/common-base.txt is the 10k-most-common.txt list of SecLists
+  (https://github.com/danielmiessler/SecLists), MIT licence,
+  Copyright (c) 2018 Daniel Miessler (crates/core/data/LICENSE-SecLists.txt).
+- crates/core/data/common-long.txt holds the entries of 12 or more characters of the
+  100k-most-used-passwords-NCSC.txt list of the same repository, which is the UK National
+  Cyber Security Centre's list of most used passwords. It contains public sector
+  information licensed under the Open Government Licence v3.0
+  (https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/;
+  crates/core/data/LICENSE-OGL.txt).
+
+The time zones people choose (issue #109) are listed in crates/core/data/time-zones.txt: the zone
+and link names of the IANA time zone database, tzdata 2026f (https://www.iana.org/time-zones). The
+database is in the public domain; no licence applies to these names.
+
+No breached-password list is bundled. The optional breach check of the password policy (off by
+default) asks the Pwned Passwords range service (https://haveibeenpwned.com/API/v3#PwnedPasswords,
+api.pwnedpasswords.com/range) at run time, sending only the first five characters of the SHA-1
+digest of a new password; nothing of that service's data is copied into Headla. The context-specific
+words (the project name, the product name, the email address and the person's name) are made from the
+project's own data when a password is checked and come from no list.
+
+The web admin's Markdown preview uses pulldown-cmark (https://github.com/pulldown-cmark/pulldown-cmark),
+Copyright (c) the pulldown-cmark authors, licensed under the MIT licence, compiled into the admin
+(listed in Cargo.lock like every other Rust dependency).

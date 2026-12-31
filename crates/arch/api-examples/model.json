@@ -1,0 +1,15 @@
+{
+  "PUT /collections": {"body": {"collections": [{"collection": "articles"}, {"collection": "authors"}, {"collection": "site_settings"}, {"collection": "files"}]}, "note": "The order names every collection once, `files` too."},
+  "POST /collections": {"body": {"collection": "events", "meta": {"icon": "calendar", "id_type": "uuid7"}, "fields": [{"field": "name", "type": "string"}, {"field": "starts_on", "type": "dateTime"}]}},
+  "PATCH /collections/{collection}": {"body": {"meta": {"description": "Blog posts and news", "title_field": "title"}}},
+  "POST /collections/{collection}/rename": {"body": {"to": "posts", "alias_days": 30}},
+  "PUT /fields/{collection}": {"body": {"fields": ["id", "title", "slug", "status", "author", "body", "views", "featured", "published_on", "tags", "date_created", "date_updated", "cover"]}, "note": "The order names every field of the collection once, `id` too."},
+  "POST /fields/{collection}": {"body": {"field": "subtitle", "type": "string", "meta": {"help_text": "One line under the title"}}},
+  "PATCH /fields/{collection}/{field}": {"body": {"meta": {"required": true, "help_text": "Shown at the top of the page"}}},
+  "POST /fields/{collection}/{field}/rename": {"body": {"to": "headline", "alias_days": 30}},
+  "POST /indexes/{collection}": {"body": {"fields": ["status", "published_on"]}},
+  "DELETE /indexes/{collection}/{name}": {"path": {"name": "articles_status_published_on_45be3a1a"}},
+  "POST /model/import": {"file": "model.json", "note": "`model.json` holds the `data` of `GET /model/export`."},
+  "POST /relations": {"body": {"kind": "m2o", "collection": "articles", "related": "authors", "field": "reviewer"}},
+  "POST /relations/convert": {"body": {"collection": "articles", "field": "author"}}
+}

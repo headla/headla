@@ -1,0 +1,211 @@
+# Release (issue #7): a pushed version tag (v1.2.3, the workspace version) builds the single `headla` binary, with the web admin
+# embedded, for Linux (x86_64, aarch64), macOS (aarch64, x86_64) and Windows (x86_64); publishes the container image to GHCR;
+# and makes the GitHub release: the version's section of CHANGELOG.md, the merged pull requests, the archives, SHA256SUMS and an
+# SBOM. docs/releases.md says how to cut one. Every action is pinned to a full commit SHA (the version is in the comment);
+# `crates/arch/tests/release_workflow.rs` and `release_publish.rs` hold this file to its rules.
+#
+# The release also ships the third-party licence list (issue #9): it writes THIRD-PARTY-LICENSES.html again from the tagged
+# commit, checks that it is the one release-baseline.sh committed in release/ (a release cut without the baseline fails here),
+# and adds it to the release's assets and SHA256SUMS.
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+# One release per tag; a second push of the same tag waits instead of racing the first.
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+
+jobs:
+  check:
+    name: The tag names the workspace version
+    runs-on: ubuntu-24.04
+    outputs:
+      channel: ${{ steps.channel.outputs.channel }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - run: python3 -I .github/scripts/release.py check-tag "$GITHUB_REF_NAME"
+      # latest (no released tag is higher), older (a patch on an older line) or prerelease: it decides the image's
+      # `latest` tag and GitHub's latest release, so a patch on an older line never moves either.
+      - id: channel
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          git tag --list 'v*' > tags.txt
+          echo "channel=$(python3 -I .github/scripts/release.py channel "$v" tags.txt)" >> "$GITHUB_OUTPUT"
+
+  build:
+    name: Binary (${{ matrix.target }})
+    needs: check
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: true
+      matrix:
+        # Linux binaries come from Ubuntu 22.04 (glibc 2.35), so they run on older systems and in the Debian 12 image.
+        include:
+          - target: x86_64-unknown-linux-gnu
+            os: ubuntu-22.04
+          - target: aarch64-unknown-linux-gnu
+            os: ubuntu-22.04-arm
+          - target: aarch64-apple-darwin
+            os: macos-latest
+          - target: x86_64-apple-darwin
+            os: macos-latest
+          - target: x86_64-pc-windows-msvc
+            os: windows-latest
+    env:
+      # aws-lc-sys uses its prebuilt assembly on Windows instead of needing NASM on the runner.
+      AWS_LC_SYS_PREBUILT_NASM: 1
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The toolchain and its wasm32 target (for the admin) come from rust-toolchain.toml; the platform's target is added to it.
+      - name: Toolchain of rust-toolchain.toml, with the target
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          rustup toolchain install
+          rustup target add "$TARGET"
+      - name: Build (the server's build script builds the admin and embeds it)
+        shell: bash
+        run: cargo build --release --locked -p headla --target ${{ matrix.target }}
+      # Two builds of one commit have to give the same SHA256SUMS (docs/releases.md). `cargo clean` empties the target folder, so
+      # everything is built again, in the same place; a difference stops the release before anything is published.
+      - name: Build again from nothing, which has to give the same binary
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          exe=""
+          if [[ "$TARGET" == *windows* ]]; then exe=".exe"; fi
+          binary="target/$TARGET/release/headla$exe"
+          cp "$binary" "$RUNNER_TEMP/first-build"
+          cargo clean
+          cargo build --release --locked -p headla --target ${{ matrix.target }}
+          cmp "$RUNNER_TEMP/first-build" "$binary"
+      - name: Pack the binary with the licence
+        shell: bash
+        env:
+          TARGET: ${{ matrix.target }}
+        run: |
+          exe=""
+          if [[ "$TARGET" == *windows* ]]; then exe=".exe"; fi
+          py=$(command -v python3 || command -v python)
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          "$py" -I .github/scripts/release.py package "target/$TARGET/release/headla$exe" "$TARGET" "${GITHUB_REF_NAME#v}" dist
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist-${{ matrix.target }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+
+  container:
+    name: Container image (GHCR)
+    needs: [check, build]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: dist-*-linux-gnu
+          path: dist
+          merge-multiple: true
+      - name: Unpack the Linux binaries into the build context
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          for pair in amd64:x86_64 arm64:aarch64; do
+            mkdir -p "context/linux-${pair%%:*}"
+            tar -xzf "dist/headla-$v-${pair#*:}-unknown-linux-gnu.tar.gz" -C "context/linux-${pair%%:*}" --strip-components=1
+          done
+          mkdir -p context/headla-files
+      - name: Build and push for linux/amd64 and linux/arm64, with its SBOM and provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANNEL: ${{ needs.check.outputs.channel }}
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}"
+          v="${GITHUB_REF_NAME#v}"
+          tags=(--tag "$image:$v")
+          if [[ "$CHANNEL" == latest ]]; then tags+=(--tag "$image:latest"); fi
+          echo "$GH_TOKEN" | docker login ghcr.io --username "$GITHUB_ACTOR" --password-stdin
+          docker buildx create --use --name release --driver docker-container \
+            --driver-opt image=moby/buildkit:v0.35.1@sha256:baf6138eb8c37644800c7c913fba051e840ebb9ba13eaf92d92ef9a1712d0b4c
+          docker buildx build --platform linux/amd64,linux/arm64 --file deploy/Dockerfile "${tags[@]}" \
+            --label "org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY" \
+            --label "org.opencontainers.image.version=$v" \
+            --label "org.opencontainers.image.revision=$GITHUB_SHA" \
+            --attest type=sbom,generator=docker/buildkit-syft-scanner:1.13.0@sha256:a190379321cf51fba8c284a1834555b55e7bf58d577d574db23370461defc430 \
+            --provenance=mode=max --push context
+
+  release:
+    name: GitHub release
+    needs: [check, build, container]
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: dist-*
+          path: dist
+          merge-multiple: true
+      - name: Toolchain of rust-toolchain.toml
+        run: rustup toolchain install
+      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        with:
+          tool: cargo-cyclonedx@0.5.10
+      # The tool writes one file next to each workspace member's Cargo.toml; the binary is the server crate and the admin it
+      # embeds (built by the server's build script, so not one of its dependencies). Every platform of the release is covered.
+      - name: SBOM of the binary and of the admin it embeds (CycloneDX, from Cargo.lock)
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          # With the commit's time the SBOMs hold no time of the run and no random serial number, so SHA256SUMS stays the same.
+          export SOURCE_DATE_EPOCH="$(git log -1 --format=%ct)"
+          cargo cyclonedx --format json --spec-version 1.5 --target all --override-filename sbom
+          mv crates/server/sbom.json "dist/headla-$v-sbom.cdx.json"
+          mv admin/sbom.json "dist/headla-$v-admin-sbom.cdx.json"
+      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        with:
+          tool: cargo-about@0.9.3
+      - name: Write the third-party licence list from the tagged commit
+        run: sh .github/scripts/third-party-licenses.sh "$RUNNER_TEMP/THIRD-PARTY-LICENSES.html"
+      - name: The list matches the one committed with the release, and is a release asset
+        run: |
+          cmp "$RUNNER_TEMP/THIRD-PARTY-LICENSES.html" release/THIRD-PARTY-LICENSES.html
+          cp "$RUNNER_TEMP/THIRD-PARTY-LICENSES.html" dist/THIRD-PARTY-LICENSES.html
+      - name: Checksums
+        run: python3 -I .github/scripts/release.py checksums dist
+      # A re-run (of this job, or after a second push of the tag) finishes the draft or release a failed run left: it is
+      # reused, every asset is uploaded again over the old one, and it is published.
+      - name: Create the release (or reuse the one a failed run left), upload every asset, then publish it
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHANNEL: ${{ needs.check.outputs.channel }}
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          pre=()
+          if [[ "$CHANNEL" == prerelease ]]; then pre=(--prerelease); fi
+          latest=false
+          if [[ "$CHANNEL" == latest ]]; then latest=true; fi
+          if ! gh release view "$GITHUB_REF_NAME" > /dev/null 2>&1; then
+            python3 -I .github/scripts/release.py notes "$v" > notes.md
+            gh release create "$GITHUB_REF_NAME" --draft --verify-tag "${pre[@]}" --title "Headla $v" \
+              --notes-file notes.md --generate-notes
+          fi
+          gh release upload "$GITHUB_REF_NAME" --clobber dist/*
+          gh release edit "$GITHUB_REF_NAME" --draft=false "${pre[@]}" --latest="$latest"

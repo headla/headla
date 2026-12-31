@@ -1,0 +1,17 @@
+# Who reviews what. The last matching pattern wins, so the first rule covers every path and the
+# rules below it only name what needs more care. Every pull request asks the owners for a review.
+# It is not a condition of merging while there is one maintainer (docs/launch-protections.md).
+* @headla-dev
+
+# What decides who may do what in the repository and in a release.
+/.github/ @headla-dev
+/SECURITY.md @headla-dev
+/deny.toml @headla-dev
+/rust-toolchain.toml @headla-dev
+# What changes data that already exists.
+/migrations/ @headla-dev
+# Mutants excused from the merge gate: each line lets a fault through, so it gets a review.
+/.github/mutants-equivalent.txt @headla-dev
+/.github/mutants-unviable.txt @headla-dev
+# Findings of the attack scan that a release accepts.
+/.github/attack-scan-rules.txt @headla-dev

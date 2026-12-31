@@ -1,0 +1,17 @@
+/* ---------- the diagram of a relation: owner.field -> target.id ---------- */
+.rel-diagram { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-sm); }
+.rel-box { min-width: 7.5rem; border: 1px solid var(--gray-4); border-radius: var(--radius-md); background: var(--surface); overflow: hidden; }
+.rel-name { padding: 0.375rem 0.75rem; font-weight: 600; background: var(--gray-1); border-bottom: 1px solid var(--gray-3); overflow-wrap: anywhere; }
+.rel-field { padding: 0.375rem 0.75rem; color: var(--gray-7); overflow-wrap: anywhere; }
+.rel-sentence { margin: 0; overflow-wrap: anywhere; }
+.rel-arrow { display: inline-flex; flex: none; color: var(--primary-text); }
+.rel-diagrams { display: flex; flex-direction: column; gap: var(--space-md); margin-top: var(--space-md); }
+.rel-demo { display: flex; flex-direction: column; gap: var(--space-md); }
+.sql-preview { display: flex; flex-direction: column; gap: var(--space-xs); }
+.sql-preview .code-block { margin: 0; max-height: 15rem; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+.confirm-losses { margin: 0; padding-inline-start: var(--space-lg); display: flex; flex-direction: column; gap: 0.25rem; }
+/* on a phone the boxes stack, and the arrows turn to point down (or up) the stack */
+@media (max-width: 600px) {
+  .rel-diagram { flex-direction: column; align-items: flex-start; }
+  .rel-arrow { transform: rotate(90deg); margin-inline-start: 1.125rem; }
+}

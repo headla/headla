@@ -1,0 +1,165 @@
+# The ID of another person's object, on every route that takes one (issue #1376; OWASP ASVS 5.0.0 V8.2.2 and V8.2.3). `object_ids.rs` sends
+# each line as a person and as an API token of that person's role.
+#
+#   METHOD /path | who reaches the object | the address asked | the body
+#
+# Each `<name>` stands for three things (`tamper/things.rs`): the caller's own object, another person's, and one that does not exist. The
+# answer for another person's has to be the answer for the missing one, one `<name>` at a time and then all together, and nothing may change.
+# The caller's own has to work, or a route that refuses every ID would pass. `<kept>` is always the caller's own, and
+# `<others>` is every collection but `<collection>`, for the order that has to name them all.
+#
+#   own      the person and the token each reach an object of their own
+#   person   only the person does: a token is no person, so it is refused for every ID alike
+#   area     neither does: they hold no right to the area, so they are refused for every ID alike, and the administrator is the one it works for
+#
+# `, saves <table>, <table>` after the word is a request that is done for both IDs alike and only on what is the caller's own: a draft keeps the
+# ID for later, and a list lets go of an item it does not hold. Those tables change, and no other.
+#
+# `! #<issue>: <fault>, <fault>` after the word is a known fault with its issue and all that is wrong: `told apart` (the two answers differ),
+# `let in`, `quotes the database` or `changed <table>`. The line has to show each of them until the issue is done, and any other fault fails.
+# `docs/asvs.md` (V8.2.2) names the issue too.
+#
+# A route whose path takes an ID needs a line with a `<name>` in the place of each `{id}`, `{key}` or other name; only `{method}`, a way to
+# sign in, is no object. The routes that take an ID in their body are here too.
+
+# The model as the caller may see it: a collection and a field they hold no right to look like missing ones.
+GET /collections/{collection} | own | /collections/<notes>
+GET /fields/{collection} | own | /fields/<notes>
+GET /fields/{collection}/{field} | own | /fields/<notes>/<field>
+
+# Items: a row policy hides the notes of other people.
+GET /items/{collection} | own | /items/<notes>?filter[id][_eq]=<note>
+GET /export/{collection} | own | /export/<notes>?filter[id][_eq]=<note>
+POST /items/{collection} | own | /items/<notes> | {"title": "Mine", "team": "ours"}
+PATCH /items/{collection} | own | /items/<notes> | {"keys": ["<note>"], "data": {"title": "Changed"}}
+PATCH /items/{collection} | own | /items/<notes> | [{"id": "<note>", "title": "Changed"}]
+DELETE /items/{collection} | own | /items/<notes> | {"keys": ["<note>"]}
+PATCH /items/{collection} | own | /items/<notes> | {"keys": [], "data": {"title": "Changed"}}
+DELETE /items/{collection} | own | /items/<notes> | {"keys": []}
+PATCH /items/{collection} | own | /items/<page> | {"site_name": "Changed"}
+GET /items/{collection}/{id} | own | /items/<notes>/<note>
+PATCH /items/{collection}/{id} | own | /items/<notes>/<note> | {"title": "Changed"}
+DELETE /items/{collection}/{id} | own | /items/<notes>/<note>
+
+# The ID of an item in a relation field: linked, or changed through the item that holds the field.
+POST /items/{collection} | own | /items/notes | {"title": "Mine", "team": "ours", "about": "<note>"}
+POST /items/{collection} | own | /items/notes | {"title": "Mine", "team": "ours", "picture": "<file>"}
+PATCH /items/{collection}/{id} | own | /items/notes/<kept> | {"about": "<note>"}
+PATCH /items/{collection}/{id} | own | /items/notes/<kept> | {"replies": {"link": ["<note>"]}}
+PATCH /items/{collection}/{id} | own | /items/notes/<kept> | {"replies": {"update": [{"id": "<note>", "title": "Changed"}]}}
+PATCH /items/{collection}/{id} | own, saves headla_activity, headla_revisions, headla_settings | /items/notes/<kept> | {"replies": {"unlink": ["<reply>"]}}
+PATCH /items/{collection}/{id} | own, saves headla_activity, headla_revisions, headla_settings | /items/notes/<kept> | {"replies": {"unlink": ["<elsewhere>"]}}
+
+# Several items in one request, of which one is another person's.
+PATCH /items/{collection} | own | /items/notes | {"keys": ["<kept>", "<note>"], "data": {"title": "Changed"}}
+DELETE /items/{collection} | own | /items/notes | {"keys": ["<kept>", "<note>"]}
+
+# The ID of an item in a relation field of a draft and of a scheduled change, which only keep it: the write that comes later is refused alike for both
+# (`a_hidden_item_and_a_missing_one_are_refused_alike_on_every_way_to_link_them`).
+PATCH /items/{collection}/{id}/draft | own, saves headla_drafts | /items/notes/<kept>/draft | {"about": "<note>"}
+PATCH /items/{collection}/{id}/draft | own, saves headla_drafts | /items/notes/<kept>/draft | {"picture": "<file>"}
+POST /items/{collection}/{id}/schedules | own, saves headla_schedules | /items/notes/<kept>/schedules | {"run_at": "2030-06-01T09:00:00Z", "action": "change", "changes": {"about": "<note>"}}
+POST /items/{collection}/{id}/schedules | own, saves headla_schedules | /items/notes/<kept>/schedules | {"run_at": "2030-06-01T09:00:00Z", "action": "change", "changes": {"picture": "<file>"}}
+
+# Drafts, versions and scheduled changes of an item.
+GET /items/{collection}/{id}/draft | own | /items/<notes>/<drafted>/draft
+PATCH /items/{collection}/{id}/draft | own | /items/<notes>/<note>/draft | {"title": "Later"}
+DELETE /items/{collection}/{id}/draft | own | /items/<notes>/<drafted>/draft
+POST /items/{collection}/{id}/publish | own | /items/<notes>/<drafted>/publish | {"version": <draft-version>}
+GET /items/{collection}/{id}/revisions | own | /items/<notes>/<note>/revisions
+GET /items/{collection}/{id}/revisions/{version} | own | /items/<notes>/<note>/revisions/<version>
+POST /items/{collection}/{id}/revisions/{version}/restore | own | /items/<notes>/<note>/revisions/<version>/restore
+GET /items/{collection}/{id}/schedules | own | /items/<notes>/<scheduled>/schedules
+POST /items/{collection}/{id}/schedules | own | /items/<notes>/<note>/schedules | {"run_at": "2030-06-01T09:00:00Z", "action": "change", "changes": {"title": "Later"}}
+DELETE /items/{collection}/{id}/schedules/{schedule} | own | /items/<notes>/<note>/schedules/<schedule>
+
+# Files: a row policy hides the files of other people.
+GET /files/export | own | /files/export?filter[id][_eq]=<file>
+GET /files/{id} | own | /files/<file>
+GET /assets/{id} | own | /assets/<file>
+PATCH /files/{id} | own | /files/<file> | {"title": "ours"}
+DELETE /files/{id} | own | /files/<file>
+GET /files/{id}/revisions | own | /files/<file>/revisions
+GET /files/{id}/revisions/{version} | own | /files/<file>/revisions/<version>
+POST /files/{id}/revisions/{version}/restore | own | /files/<file>/revisions/<version>/restore
+
+# The draft and the scheduled changes of a file.
+GET /files/{id}/draft | own | /files/<drafted-file>/draft
+PATCH /files/{id}/draft | own | /files/<file>/draft | {"title": "ours"}
+DELETE /files/{id}/draft | own | /files/<drafted-file>/draft
+POST /files/{id}/publish | own | /files/<drafted-file>/publish | {"version": <draft-version>}
+GET /files/{id}/schedules | own | /files/<scheduled-file>/schedules
+POST /files/{id}/schedules | own | /files/<file>/schedules | {"run_at": "2030-06-01T09:00:00Z", "action": "change", "changes": {"title": "ours"}}
+DELETE /files/{id}/schedules/{schedule} | own | /files/<file>/schedules/<file-schedule>
+
+# The own account: its sessions and linked sign-ins, and the person under their own ID.
+DELETE /auth/sessions/{id} | person | /auth/sessions/<session> | {"password": "<password>"}
+POST /auth/identities/{id}/unlink | person | /auth/identities/<identity>/unlink | {"password": "<password>"}
+GET /users/{id} | person | /users/<me>
+PATCH /users/{id} | person | /users/<me> | {"first_name": "Renamed"}
+GET /users/{id}/sessions | person | /users/<me>/sessions
+DELETE /users/{id}/sessions | person | /users/<me>/sessions | {"password": "<password>"}
+DELETE /users/{id}/sessions/{session} | person | /users/<me>/sessions/<session> | {"password": "<password>"}
+
+# Other people: the administrator.
+GET /users/{id} | area | /users/<person>
+PATCH /users/{id} | area | /users/<person> | {"roles": ["<role>"]}
+DELETE /users/{id} | area | /users/<person>
+POST /users | area | /users | {"email": "<address>", "password": "fixture-key-foxtrot-3390-unused", "roles": ["<role>"]}
+POST /users/invite | area | /users/invite | {"email": "<address>", "roles": ["<role>"]}
+DELETE /users/{id}/2fa | area | /users/<guarded>/2fa | {"password": "<password>"}
+POST /users/{id}/invite | area | /users/<invited>/invite
+POST /users/{id}/unlock | area | /users/<locked>/unlock
+GET /users/{id}/sessions | area | /users/<signed-in>/sessions
+DELETE /users/{id}/sessions | area | /users/<signed-in>/sessions
+DELETE /users/{id}/sessions/{session} | area | /users/<person>/sessions/<session>
+
+# Roles, access policies, grants and row policies: the administrator.
+GET /roles/{id} | area | /roles/<role>
+POST /roles | area | /roles | {"name": "New <n>", "based_on": "<role>"}
+PATCH /roles/{id} | area | /roles/<role> | {"description": "Changed"}
+PATCH /roles/{id} | area | /roles/<role> | {"based_on": "<base>"}
+DELETE /roles/{id} | area | /roles/<role>
+GET /access-policies/{id} | area | /access-policies/<policy>
+PATCH /access-policies/{id} | area | /access-policies/<policy> | {"description": "Changed"}
+DELETE /access-policies/{id} | area | /access-policies/<policy>
+PUT /roles/{id}/access-policies/{policy} | area | /roles/<role>/access-policies/<policy>
+DELETE /roles/{id}/access-policies/{policy} | area | /roles/<role>/access-policies/<policy>
+POST /permissions | area | /permissions | {"role": "<role>", "collection": "<collection>", "privilege": "select", "effect": "allow"}
+DELETE /permissions/{id} | area | /permissions/<grant>
+POST /policies | area | /policies | {"role": "<role>", "collection": "<collection>", "privilege": "select", "name": "first", "using": {"first": {"_eq": "a"}}}
+PATCH /policies/{id} | area | /policies/<rule> | {"name": "renamed"}
+DELETE /policies/{id} | area | /policies/<rule>
+
+# The model: the administrator changes it.
+PUT /collections | area | /collections | {"collections": [{"collection": "<collection>"}, <others>]}
+PATCH /collections/{collection} | area | /collections/<collection> | {"meta": {"description": "Changed"}}
+DELETE /collections/{collection} | area | /collections/<collection>
+POST /collections/{collection}/rename | area | /collections/<collection>/rename | {"to": "renamed_<n>"}
+POST /fields/{collection} | area | /fields/<collection> | {"field": "third", "type": "string"}
+PUT /fields/{collection} | area | /fields/<collection> | {"fields": ["second", "first", "id"]}
+PATCH /fields/{collection}/{field} | area | /fields/<collection>/<column> | {"meta": {"note": "Changed"}}
+DELETE /fields/{collection}/{field} | area | /fields/<collection>/<column>
+POST /fields/{collection}/{field}/rename | area | /fields/<collection>/<column>/rename | {"to": "renamed"}
+GET /indexes/{collection} | area | /indexes/<indexed>
+POST /indexes/{collection} | area | /indexes/<collection> | {"fields": ["first", "second"]}
+DELETE /indexes/{collection}/{name} | area | /indexes/<collection>/<index>
+POST /relations | area | /relations | {"kind": "m2o", "collection": "<collection>", "related": "<related>", "field": "link"}
+POST /relations/convert | area | /relations/convert | {"collection": "<linking>", "field": "link"}
+POST /model/import | area | /model/import | {"collections": [{"collection": "<collection>"}], "fields": [{"collection": "<collection>", "field": "third", "type": "string"}]}
+
+# Sign-in providers, API tokens, jobs and webhooks: the administrator.
+PUT /auth/providers/{id} | area | /auth/providers/<provider> | {"client_id": "changed"}
+POST /tokens | area | /tokens | {"name": "New", "role": "<role>"}
+DELETE /tokens/{id} | area | /tokens/<token>
+GET /jobs/{id} | area | /jobs/<failed-job>
+POST /jobs/{id}/retry | area | /jobs/<failed-job>/retry
+POST /jobs/{id}/cancel | area | /jobs/<waiting-job>/cancel
+POST /webhooks | area | /webhooks | {"name": "New", "url": "https://hooks.example.com/new", "collections": ["<collection>"], "events": ["created"]}
+GET /webhooks/{id} | area | /webhooks/<webhook>
+PATCH /webhooks/{id} | area | /webhooks/<webhook> | {"name": "Changed"}
+PATCH /webhooks/{id} | area | /webhooks/<webhook> | {"collections": ["<collection>"]}
+DELETE /webhooks/{id} | area | /webhooks/<webhook>
+GET /webhooks/{id}/deliveries | area | /webhooks/<delivered>/deliveries
+POST /webhooks/{id}/secret | area | /webhooks/<webhook>/secret
+POST /webhooks/{id}/test | area | /webhooks/<webhook>/test

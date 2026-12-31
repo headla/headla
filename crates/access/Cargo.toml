@@ -1,0 +1,28 @@
+[package]
+name = "headla-access"
+description = "Headla access decisions: casbin grants (deny beats allow), column grants and row policy rules"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+headla-core = { workspace = true, features = ["server"] }
+casbin.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+headla-testroot.workspace = true
+tokio.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "decide"
+harness = false
+
+[lints]
+workspace = true

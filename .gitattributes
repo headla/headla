@@ -1,0 +1,5 @@
+# The duplication baseline is a sorted list that almost every branch edits: a merge keeps the lines of both sides
+# instead of stopping on a conflict (issue #825). A line that comes back stale fails the duplication arch test, and two
+# `total:` lines are refused there too; `cargo run -p headla-arch --bin fix-duplication-baseline` repairs both in one run
+# (issue #842). The other baselines keep the normal merge.
+crates/arch/baselines/duplication.txt merge=union

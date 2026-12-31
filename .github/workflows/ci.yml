@@ -1,0 +1,316 @@
+# Continuous integration: formatting, lints, build (with the WebAssembly admin),
+# the architecture rules and the OpenAPI golden file, unit and integration tests
+# against PostgreSQL and Redis, the browser self-test, licences and advisories,
+# coverage, the merge gate (mutation testing of the changed code), and DCO sign-offs.
+# Every action is pinned to a full commit SHA (the version is in the comment).
+name: CI
+
+# Runs once per change: on pull requests, and on pushes to main after a merge.
+# Documentation-only changes skip CI (NOTICE is not one: the licence checks read it).
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**/*.md", "LICENSE.md", ".github/ISSUE_TEMPLATE/**"]
+  pull_request:
+    paths-ignore: ["**/*.md", "LICENSE.md", ".github/ISSUE_TEMPLATE/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  # The test programs with debug information do not fit on the disk of a runner. A panic names its file and line without it.
+  CARGO_PROFILE_DEV_DEBUG: 0
+  DATABASE_URL: postgres://postgres@localhost:5432/headla
+  REDIS_URL: redis://127.0.0.1:6379
+
+jobs:
+  fmt:
+    name: Format
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master (stable toolchain)
+        with:
+          toolchain: "1.100.0"
+          components: rustfmt
+      - run: cargo fmt --all --check
+
+  clippy:
+    name: Clippy
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master (stable toolchain)
+        with:
+          toolchain: "1.100.0"
+          components: clippy
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Server and admin (host)
+        run: cargo clippy --workspace --all-targets --locked -- -D warnings
+      - name: Admin (wasm32)
+        run: cargo clippy -p headla-admin --target wasm32-unknown-unknown --target-dir target/admin-wasm --locked -- -D warnings
+
+  build:
+    name: Build (with the WebAssembly admin)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master (stable toolchain)
+        with:
+          toolchain: "1.100.0"
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - run: cargo build --workspace --locked
+      - name: Benchmarks compile (they are not run in CI)
+        run: cargo bench --workspace --no-run --locked
+
+  architecture:
+    name: Architecture rules and OpenAPI golden file
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master (stable toolchain)
+        with:
+          toolchain: "1.100.0"
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        with:
+          tool: cargo-mutants@27.1.0
+      - name: File sizes, crate edges, layer imports, test file names (baselines can only shrink)
+        run: cargo test -p headla-arch --locked
+      - name: The generated OpenAPI document equals the checked-in golden file
+        run: cargo test -p headla-api --test openapi_golden --locked
+
+  test:
+    name: Tests (PostgreSQL and Redis)
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16.16@sha256:07abc3f43c9395b0bdbbab36bc25ddb0e8d83cd4fcafb5fb7d6abe14ff156dd8
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: headla
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7.4.12@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - name: Make room on the disk (tools of the runner that nothing here uses)
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup && df -h /
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master (stable toolchain)
+        with:
+          toolchain: "1.100.0"
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        with:
+          tool: cargo-mutants@27.1.0
+      - name: PostgreSQL's own programs, for the tests that start a server (a folder without them fails those tests)
+        run: echo "HEADLA_PG_BIN=$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -n 1)" >> "$GITHUB_ENV"
+      - name: Redis's own program, for the test that starts the Redis of the install page (its service stays off, the port is taken)
+        run: |
+          sudo systemctl mask redis-server
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends redis-server
+          echo "HEADLA_REDIS_SERVER=/usr/bin/redis-server" >> "$GITHUB_ENV"
+      - run: cargo test --workspace --locked
+
+  self-test:
+    name: Self-test (headless browser)
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16.16@sha256:07abc3f43c9395b0bdbbab36bc25ddb0e8d83cd4fcafb5fb7d6abe14ff156dd8
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: headla
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7.4.12@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master (stable toolchain)
+        with:
+          toolchain: "1.100.0"
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Install WebKit for the webkit-session step (its WebDriver server, its small browser and a display in memory)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends webkit2gtk-driver xvfb
+      - name: Fetch the test browser of the self-test
+        run: sh .github/scripts/test-browser.sh "$RUNNER_TEMP/test-browser"
+      - name: Run the self-test (headless browser)
+        run: cargo run -p headla-check --locked -- self-test.json
+      - name: Run the self-test's own tests that start a server and the browser
+        run: |
+          # They are ignored in the plain test run; one at a time, since they share the database.
+          # The run in four shards needs 12 cores, more than this runner has: shards.yml runs it every week.
+          cargo test -p headla-check --locked -- --ignored --test-threads=1 --skip four_shards_and_one_shard_pass_the_same_steps
+      - name: Report
+        if: always()
+        run: |
+          if [ -f self-test.json ]; then
+            jq -r '.steps[] | select(.passed | not) | "FAILED \(.step): \(.detail)"' self-test.json
+            { echo '## Self-test'; echo '```json'; cat self-test.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+  deny:
+    name: cargo deny
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        with:
+          tool: cargo-deny,cargo-about@0.9.3
+      - run: cargo deny check
+      - name: The third-party licence list of a release can be written
+        run: sh .github/scripts/third-party-licenses.sh "$RUNNER_TEMP/THIRD-PARTY-LICENSES.html"
+      - name: Every version is pinned exactly
+        run: .github/scripts/check-pins.sh
+
+  audit:
+    name: cargo audit
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        with:
+          tool: cargo-audit
+      - run: cargo audit
+
+  coverage:
+    name: Coverage
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16.16@sha256:07abc3f43c9395b0bdbbab36bc25ddb0e8d83cd4fcafb5fb7d6abe14ff156dd8
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: headla
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7.4.12@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - name: Make room on the disk (tools of the runner that nothing here uses)
+        run: sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup && df -h /
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master (stable toolchain)
+        with:
+          toolchain: "1.100.0"
+          components: llvm-tools-preview
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        with:
+          tool: cargo-llvm-cov
+      # The merge gate's tests in crates/arch run cargo-mutants; without this step they build it from source.
+      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        with:
+          tool: cargo-mutants@27.1.0
+      - name: Measure
+        run: >-
+          cargo llvm-cov --workspace --exclude headla-admin --exclude headla-check --locked
+          --json --summary-only --output-path coverage.json
+      - name: Report (fails below 80% for headla-core, headla-db and headla-access)
+        run: python3 .github/scripts/coverage.py coverage.json 80 core db access
+
+  merge-gate:
+    name: Merge gate (mutation testing and baselines)
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16.16@sha256:07abc3f43c9395b0bdbbab36bc25ddb0e8d83cd4fcafb5fb7d6abe14ff156dd8
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: headla
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7.4.12@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the gate mutates what changed since the merge base with the base branch
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master (stable toolchain)
+        with:
+          toolchain: "1.100.0"
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        with:
+          tool: cargo-mutants@27.1.0
+      # A surviving or timed-out mutant of a changed function, or a baseline line that grew, fails.
+      - name: Merge gate (mutation testing and baselines)
+        env:
+          HEADLA_GATE_BASE: origin/${{ github.base_ref }}
+        run: .github/scripts/merge-gate.sh
+      - name: Report
+        if: always()
+        run: if [ -f shots/merge-gate/report.md ]; then cat shots/merge-gate/report.md >> "$GITHUB_STEP_SUMMARY"; fi
+
+  # The gate's old check name stays required until the live ruleset asks for the new one (issue #775), so no
+  # pull request waits for a check that never reports. It always runs, because a skipped required check counts
+  # as passed, and it passes only when the gate passed. Remove it, and its line in main.json, once the live
+  # ruleset requires "Merge gate (mutation testing and baselines)" (python3 .github/scripts/apply_rulesets.py).
+  merge-gate-old-name:
+    name: Merge gate (mutation testing)
+    needs: merge-gate
+    if: always() && github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    steps:
+      - name: The merge gate passed
+        run: test "${{ needs.merge-gate.result }}" = success
+
+  dco:
+    name: DCO sign-off
+    # Dependabot's commits are made by GitHub and carry no sign-off; the maintainer who merges one answers for it.
+    if: github.event_name == 'pull_request' && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - name: Every commit in the pull request is signed off
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          missing=0
+          for c in $(git rev-list --no-merges "$BASE..$HEAD"); do
+            if ! git log -1 --format=%B "$c" | grep -qE '^Signed-off-by: .+ <.+@.+>$'; then
+              echo "::error::Commit $c has no Signed-off-by line (use git commit -s)"
+              missing=1
+            fi
+          done
+          exit $missing
+      - name: Every commit subject follows Conventional Commits
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: sh .github/scripts/check-commits.sh "$BASE" "$HEAD"

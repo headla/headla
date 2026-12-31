@@ -1,0 +1,10 @@
+Subject: A sign-in method of your {{project}} account was {{what}}
+
+Hello,
+
+A way to sign in to your {{project}} account was {{what}}: {{provider}}.
+
+  When: {{when}}
+  From: {{ip}}
+
+If this was you, there is nothing to do. If it was not, sign in, remove what you do not know, change your password and tell an administrator.

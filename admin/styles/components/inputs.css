@@ -1,0 +1,67 @@
+/* ---------- inputs ---------- */
+.field { display: flex; flex-direction: column; gap: 0.25rem; min-width: 0; }
+.label { font-size: 0.875rem; font-weight: 500; color: var(--gray-9); }
+.label .req { color: var(--red); margin-inline-start: 0.1875rem; }
+.required-note { margin: 0; }
+.required-note .req { color: var(--red); }
+.description { font-size: 0.75rem; line-height: 1.125rem; color: var(--gray-7); margin-top: -2px; }
+/* A control that is closed to the signed-in person (issue #1193) has a lock in it and says why: a box right under it, a button beside it. */
+.locked-reason { font-size: 0.8125rem; line-height: 1.125rem; color: var(--gray-7); text-wrap: pretty; }
+.locked-box { position: relative; }
+.locked-box :is(.input, .field-input) { padding-inline-end: 2.375rem; }
+.box-lock { position: absolute; inset-inline-end: 0.75rem; top: 50%; transform: translateY(-50%); display: grid; color: var(--gray-7); pointer-events: none; }
+/* A sentence with the button it is about under it, and the reason of a closed button beside that button. */
+.action-note { display: flex; flex-direction: column; gap: var(--space-sm); }
+.lockable-action { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem var(--space-sm); }
+@media (max-width: 600px) {
+  .lockable-action { flex-direction: column; align-items: stretch; }
+  .lockable-action .btn.btn-sm:not(.icon-btn) { border-width: 0; border-radius: var(--radius-md); }
+}
+/* Help of several short sentences stands one a line (issue #419 review): no lone word wraps onto a line of its own. */
+.field > .description { white-space: pre-line; }
+/* A link in help text is underlined, so it does not depend on its colour alone to be seen. */
+.description a { text-decoration: underline; white-space: nowrap; }
+/* A note that says what is missing (issue #245) is drawn in the colour of an error, as the field's own message. */
+.field-note.is-missing { color: var(--red); }
+.error-text { font-size: 0.75rem; color: var(--red); }
+.input, .select, .textarea {
+  width: 100%; font: inherit; font-size: 0.875rem; color: var(--gray-9);
+  background: var(--surface); border: 1px solid var(--gray-5); border-radius: var(--radius-sm);
+  height: 2.25rem; padding: 0 0.75rem; outline: none; transition: border-color .12s;
+}
+.textarea { height: auto; min-height: 6rem; padding: 0.5rem 0.75rem; resize: vertical; line-height: 1.5; }
+.textarea.mono { font-family: var(--mono); font-size: 0.8125rem; }
+/* A one-line text area (a text value the person may only read, review of #555) is as high as a text box while its value fits one line,
+   and grows with the lines its value wraps onto, at every width. */
+.textarea[rows="1"] { min-height: 2.25rem; padding-block: 0.4375rem; line-height: 1.25rem; resize: none; }
+@supports (field-sizing: content) { .textarea[rows="1"] { field-sizing: content; height: auto !important; } }
+.input:hover:not(:read-only):not(:focus):not(.invalid), .textarea:hover:not(:read-only):not(:focus):not(.invalid) { border-color: var(--gray-7); }
+.input:focus, .select:focus, .textarea:focus { border-color: var(--primary); }
+/* The focus ring of a box is drawn inside its edge, so a focused box looks no bigger than its neighbours (review of #555). */
+.input:focus-visible, .select:focus-visible, .textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.input:disabled, .select:disabled, .textarea:disabled { background: var(--gray-1); color: var(--gray-6); cursor: not-allowed; }
+.input.invalid, .textarea.invalid { border-color: var(--red); }
+/* One hint colour for every empty box, lighter than a value and than disabled text, still 4.5:1 on the box (issue #403). */
+.input::placeholder, .textarea::placeholder, .field-input::placeholder, .drop-text.drop-prompt { color: color-mix(in srgb, var(--gray-6), var(--gray-5)); opacity: 1; }
+.select {
+  appearance: none; padding-inline-end: 2rem; cursor: pointer;
+  background-image: var(--select-chevron);
+  background-repeat: no-repeat; background-position: right 0.625rem center;
+}
+.input-icon { position: relative; }
+.input-icon svg { position: absolute; inset-inline-start: 0.625rem; top: 50%; transform: translateY(-50%); color: var(--gray-5); pointer-events: none; }
+.input-icon .input { padding-inline-start: 2.125rem; }
+/* The clear button of a search box sits inside the box at its end, and its icon is not the search icon's absolute place (issue #105). */
+.input-icon.has-clear .input { padding-inline-end: 2.5rem; }
+.input-icon > .search-clear { position: absolute; inset-inline-end: 0.25rem; top: 50%; transform: translateY(-50%); width: 2rem; height: 2rem; padding: 0; display: grid; place-items: center; border: 1px solid var(--gray-4); border-radius: var(--radius-sm); background: var(--surface); color: var(--gray-6); cursor: pointer; }
+.input-icon > .search-clear:hover { background: var(--gray-1); color: var(--gray-9); }
+.input-icon > .search-clear:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.input-icon > .search-clear svg { position: static; transform: none; color: inherit; pointer-events: none; }
+.check { display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; user-select: none; }
+.check input { width: 1.125rem; height: 1.125rem; accent-color: var(--primary); cursor: pointer; margin: 0; }
+.switch { display: inline-flex; align-items: center; gap: 0.625rem; cursor: pointer; user-select: none; }
+/* An off switch is drawn in a grey with 3:1 contrast to the page (WCAG 1.4.11), so it is seen as a control (review of #509). */
+.switch-track { width: 2.375rem; height: 1.375rem; border-radius: 0.6875rem; background: var(--gray-5); position: relative; transition: background .15s; flex: none; }
+.switch-track::after { content: ""; position: absolute; top: 0.1875rem; inset-inline-start: 0.1875rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--switch-thumb); box-shadow: var(--shadow-xs); transition: transform .15s; }
+.switch.on .switch-track { background: var(--primary); }
+.switch.on .switch-track::after { transform: translateX(1rem); }

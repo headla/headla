@@ -1,0 +1,50 @@
+# Self-test repeat for issue #882 (follow-ups from the review of #790)
+# Command: crates/check/repeat-self-test.sh 20, on the build machine after `HEADLA_DEV=1 headla db reset --demo`.
+# One unbroken run of 20 on the branch head 3a8b3c3d: the latest main merged after the fix that makes the user picker step
+# report why its list could not be read (5682b005). Each report held 135 steps, all passed; no menu needed a second press.
+# Earlier history: two attempts on this branch each failed once in control-user (the user picker step) before 91f23ac9 and
+# 1db352ed made the step wait for the author to load and for the typed search; 1db352ed then passed 20 of 20.
+
+commit 3a8b3c3d, started 2026-12-19 13:29 UTC
+run 1 of 20: passed
+    898 s in all; slowest: twofactor 117249 ms, form-pages 84385 ms, phone 56571 ms
+run 2 of 20: passed
+    890 s in all; slowest: twofactor 117141 ms, form-pages 82524 ms, phone 56661 ms
+run 3 of 20: passed
+    888 s in all; slowest: twofactor 114238 ms, form-pages 83106 ms, phone 56541 ms
+run 4 of 20: passed
+    945 s in all; slowest: twofactor 117777 ms, form-pages 84700 ms, phone 58712 ms
+run 5 of 20: passed
+    980 s in all; slowest: twofactor 116943 ms, form-pages 89126 ms, phone 61200 ms
+run 6 of 20: passed
+    940 s in all; slowest: twofactor 117105 ms, form-pages 85981 ms, phone 59991 ms
+run 7 of 20: passed
+    913 s in all; slowest: twofactor 115157 ms, form-pages 84356 ms, phone 60281 ms
+run 8 of 20: passed
+    956 s in all; slowest: twofactor 125010 ms, form-pages 87689 ms, phone 59293 ms
+run 9 of 20: passed
+    930 s in all; slowest: twofactor 121513 ms, form-pages 85604 ms, phone 58796 ms
+run 10 of 20: passed
+    915 s in all; slowest: twofactor 115125 ms, form-pages 85352 ms, phone 61897 ms
+run 11 of 20: passed
+    915 s in all; slowest: twofactor 115439 ms, form-pages 84670 ms, phone 56701 ms
+run 12 of 20: passed
+    900 s in all; slowest: twofactor 114777 ms, form-pages 83789 ms, phone 59687 ms
+run 13 of 20: passed
+    930 s in all; slowest: twofactor 114611 ms, form-pages 96799 ms, phone 57268 ms
+run 14 of 20: passed
+    919 s in all; slowest: twofactor 115862 ms, form-pages 85545 ms, phone 57357 ms
+run 15 of 20: passed
+    894 s in all; slowest: twofactor 117275 ms, form-pages 83119 ms, phone 58908 ms
+run 16 of 20: passed
+    975 s in all; slowest: twofactor 120781 ms, form-pages 88390 ms, phone 57847 ms
+run 17 of 20: passed
+    1051 s in all; slowest: twofactor 130484 ms, form-pages 86161 ms, axe-dark 69146 ms
+run 18 of 20: passed
+    1019 s in all; slowest: twofactor 119180 ms, form-pages 88383 ms, phone 65822 ms
+run 19 of 20: passed
+    974 s in all; slowest: twofactor 117174 ms, form-pages 83743 ms, phone 61494 ms
+run 20 of 20: passed
+    1005 s in all; slowest: twofactor 122046 ms, form-pages 90563 ms, phone 59596 ms
+passed 20 of 20
+menus pressed again: 0

@@ -1,0 +1,38 @@
+/* @fragment states */
+/* ---------- disabled and read-only looks of the on and off controls ---------- */
+button.switch:disabled .switch-track { opacity: .55; }
+.pin-box:disabled, .drop-zone.disabled { color: var(--gray-7); -webkit-text-fill-color: var(--gray-7); }
+/* A box the person may not change (issue #586) looks the same in every control, also when it is filled in automatically: a grey fill
+   and the text in a dark grey that stays readable (it was the strong edge of a box that can be typed in). */
+.input:disabled, .textarea:disabled, .select:disabled, .select-box.disabled, .field-box.disabled, .field-box.disabled.readonly, .select-box.disabled.readonly {
+  background: var(--gray-1); color: var(--gray-7); -webkit-text-fill-color: var(--gray-7); cursor: not-allowed;
+}
+/* In the item form the edge is light too, so a locked box does not look stronger than one that can be typed in; the gallery of the
+   controls keeps the edge of every box (issue #403 checks it). */
+.item-fields :is(.input:disabled, .textarea:disabled, .select:disabled, .select-box.disabled, .field-box.disabled) { border-color: var(--gray-3); }
+.field-box.disabled :is(.field-input, .select-trigger, .select-value), .tags-box.disabled .tag { color: var(--gray-7); -webkit-text-fill-color: var(--gray-7); }
+button.switch[aria-readonly=true] { cursor: default; }
+.rd:disabled .rd-dot { background: var(--gray-1); border-color: var(--gray-4); }
+/* Its words are dimmed, so it is told from one that can be changed, and still have 4.5:1 or more on a card (issue #1155). */
+.rd:disabled .rd-label, .cb:disabled .cb-label, .switch:disabled .switch-label { color: var(--ink-disabled); opacity: 1; }
+.cb[aria-checked=true]:disabled .cb-label { color: var(--gray-7); } /* what is chosen is read first */
+.rd.active:disabled .rd-dot::after { background: var(--gray-5); }
+/* A disabled slider: a pale rail and a muted tint of the accent for its fill, so the value still reads as filled. */
+.slider.disabled .sl-rail { background: var(--gray-3); }
+.slider.disabled .sl-fill { background: color-mix(in srgb, var(--primary) 45%, var(--surface)); }
+.slider.disabled .sl-thumb { cursor: not-allowed; }
+.slider.disabled .sl-thumb::before { border-color: var(--gray-5); }
+
+@media (max-width: 520px) { .range-pop .cal { align-self: center; } }
+.color-preview { order: -1; }
+.range-box { max-width: 22.5rem; }
+.dt-filters .range-box { flex: 0 1 21.25rem; width: auto; }
+
+/* The message under a field that is wrong (issue #256): in words, with the colour as a second sign. */
+.field-error { margin: 0.25rem 0 0; font-size: 0.75rem; line-height: 1.125rem; color: var(--red); }
+/* In a field the field's 4 px gap already sets it apart from the box. */
+.field > .field-error { margin: 0; }
+/* A list of people that could not be read says why, with a button that reads it again (issue #393); a 44 px target on a phone. */
+.user-picker-failed { display: flex; align-items: center; gap: var(--space-sm); margin-top: 0.25rem; }
+.user-picker-failed .field-error { margin: 0; flex: 1; }
+@media (max-width: 600px) { .user-picker-failed .btn { min-height: var(--touch); } }

@@ -1,0 +1,14 @@
+{
+  "POST /access-policies": {"body": {"name": "Blog writers", "description": "Write and change blog posts"}},
+  "PATCH /access-policies/{id}": {"body": {"description": "Write, change and publish blog posts"}},
+  "GET /permissions": {"query": ["role=editor"]},
+  "POST /permissions": {"body": {"role": "editor", "collection": "articles", "privilege": "update", "effect": "allow", "columns": ["title", "body"]}},
+  "GET /policies": {"query": ["role=author"]},
+  "POST /policies": {"body": {"role": "author", "collection": "articles", "privilege": "select", "name": "Published articles", "using": {"status": {"_eq": "published"}}}},
+  "PATCH /policies/{id}": {"body": {"name": "Published and featured articles", "using": {"status": {"_eq": "published"}, "featured": {"_eq": true}}}},
+  "GET /roles": {"query": ["sort=name"]},
+  "POST /roles": {"body": {"name": "Reviewer", "description": "Reads every draft", "admin_access": true, "based_on": "editor"}},
+  "PATCH /roles/{id}": {"body": {"description": "Reads and comments on every draft", "require_two_factor": true}},
+  "PUT /roles/{id}/access-policies/{policy}": {"path": {"policy": "0193f1c2-7b1e-7c3a-9d52-5a1e6b0c4f77"}},
+  "DELETE /roles/{id}/access-policies/{policy}": {"path": {"policy": "0193f1c2-7b1e-7c3a-9d52-5a1e6b0c4f77"}}
+}

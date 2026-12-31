@@ -1,0 +1,64 @@
+/* ---------- Sortable lists (issue #490): the handle, the row or header held, and the drop line ---------- */
+.sort-handle { position: relative; z-index: 2; display: inline-flex; align-items: center; justify-content: center; flex: none; width: 1.875rem; height: 1.875rem; padding: 0;
+  border: 1px solid var(--gray-4); border-radius: var(--radius-sm); background: var(--surface); color: var(--gray-8); cursor: grab;
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.sort-handle:hover:not(:disabled) { background: var(--primary-light); border-color: var(--primary); color: var(--primary-text); }
+.sort-handle:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.sort-handle:disabled { cursor: not-allowed; opacity: 0.45; }
+.sort-handle.held { cursor: grabbing; background: var(--primary-light); border-color: var(--primary); color: var(--primary-text); }
+/* the key field cannot move: a lock in the place of the handle, with no button around it */
+.sort-handle.sort-locked { border-color: transparent; background: transparent; color: var(--gray-6); cursor: default; }
+/* the column of the handles: one narrow column before the first column, so that the names start where their heading starts */
+.dt-cell.dt-handle-cell { justify-content: flex-start; padding: 0; padding-inline-start: 0.875rem; overflow: visible; }
+.dt-cell.dt-handle-head { z-index: 5; }
+
+/* rows */
+.dt-body-row.sortable { position: relative; -webkit-touch-callout: none; }
+/* a long press picks a row up on a touch screen: its text is not selected meanwhile (issue #490) */
+@media (pointer: coarse) { .dt-body-row.sortable { user-select: none; -webkit-user-select: none; } }
+.dt-body-row.sortable .dt-row-link { -webkit-user-drag: none; }
+.dt-body-row.sort-held { z-index: 30; transform: translateY(var(--sort-shift, 0px)); background: var(--surface); border-radius: var(--radius-sm);
+  box-shadow: 0 0.625rem 1.75rem color-mix(in srgb, var(--gray-9) 28%, transparent), 0 0 0 2px var(--primary); cursor: grabbing; user-select: none; -webkit-user-select: none; transition: none; }
+/* the items the held row passes step aside and leave a gap of its size where it would land, so no row is hidden under it and the row
+   it came from is filled again (the gap is its mark) */
+.dt-body-row[style*="--sort-gap"] { transform: translateY(var(--sort-gap)); }
+.dt-body-row.sort-held .dt-cell { background: var(--surface); }
+.dt-body-row.sort-held.sort-keys { transform: none; background: var(--primary-light); box-shadow: inset 0 0 0 2px var(--primary); }
+.dt-body-row.sort-held.sort-keys .dt-cell { background: var(--primary-light); }
+.dt-body-row.sort-drop-before::after, .dt-body-row.sort-drop-after::after { content: ""; position: absolute; inset-inline: 0; height: 0.1875rem;
+  background: var(--primary); border-radius: 2px; z-index: 35; pointer-events: none; }
+.dt-body-row.sort-drop-before::after { top: -2px; }
+.dt-body-row.sort-drop-after::after { bottom: -2px; }
+
+/* a tip over the rows would hide the drop line while a row is held */
+body:has(.sort-held) .tooltip { display: none; }
+
+/* the headers of a table's columns */
+.dt-th { user-select: none; -webkit-user-select: none; }
+.dt-th[style*="--sort-gap"] { transform: translateX(var(--sort-gap)); }
+.dt-th.sort-held { z-index: 40; transform: translateX(var(--sort-shift, 0px)); background: var(--surface); box-shadow: var(--shadow-md); transition: none; }
+.dt-th.sort-drop-before::after, .dt-th.sort-drop-after::after { content: ""; position: absolute; inset-block: 0; width: 0.1875rem; background: var(--primary);
+  border-radius: 2px; z-index: 45; pointer-events: none; }
+.dt-th.sort-drop-before::after { inset-inline-start: -2px; }
+.dt-th.sort-drop-after::after { inset-inline-end: -2px; }
+
+/* on a phone the handle is a 44 px button at the card's edge, in the cell that spans the card */
+@media (max-width: 600px) {
+  /* the box is the drawn button, with no transparent side border, so the box and the drawn edge are one (issue #1168): the grid's 44 px column less the card's padding (28 px at every text size, since --space-md stays 16 px on a phone, and not in rem, which grows with the text) and 44 px
+     high (the room above and below is a transparent border, as a small button has it, and the frame is drawn inside); the 44 px width is
+     a hit area of at least 44 px (a fixed minimum, whatever the text size) centred on the button through ::after */
+  .sort-handle { width: calc(44px - var(--space-md)); min-width: calc(44px - var(--space-md)); height: 44px; box-sizing: border-box; border-style: solid; border-width: 0.25rem 0; border-color: transparent;
+    background-clip: padding-box; border-radius: var(--radius-sm) / calc(var(--radius-sm) + 0.25rem); box-shadow: inset 0 0 0 1px var(--gray-4); }
+  .sort-handle::after { content: ""; position: absolute; inset-block: 0; left: 50%; width: max(100%, var(--touch)); transform: translateX(-50%); }
+    .sort-handle.sort-locked { box-shadow: none; }
+  /* the focus ring is drawn inside the padding box, on the 28 px button itself: an outline would hug the 44 px box and show bars above and below.
+     It is transparent, not gone: with forced colours (high contrast) the system draws it and drops the shadow */
+  .sort-handle:focus-visible { outline: 2px solid transparent; box-shadow: inset 0 0 0 2px var(--focus); }
+  .sort-handle:hover:not(:disabled), .sort-handle.held { box-shadow: inset 0 0 0 1px var(--primary); border-color: transparent; background-clip: padding-box; }
+  /* a focused handle keeps its ring when it is also hovered or held (the rule above is as specific or more, so this one comes after it) */
+  .sort-handle:focus-visible:is(.held, :hover, :not(.held)) { box-shadow: inset 0 0 0 2px var(--focus); }
+  /* the start padding is the card's own (--space-md stays 16 px at every text size on a phone), so padding plus the 28 px button fit the 44 px track */
+  .dt-cell.dt-handle-cell { padding-inline-start: var(--space-md); justify-content: flex-start; }
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-select.dt-handle-cell { height: auto; min-height: 44px; overflow: visible; padding: 0; padding-inline-start: var(--space-md); }
+}
+@media (prefers-reduced-motion: reduce) { .dt-body-row.sort-held, .dt-th.sort-held { transition: none; } }

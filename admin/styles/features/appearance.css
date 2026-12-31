@@ -1,0 +1,24 @@
+/* ---------- appearance: the theme choice and the editor of a custom theme (issue #124) ---------- */
+.colour-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin: var(--space-md) 0; }
+.colour-row { display: flex; flex-direction: column; gap: 0.375rem; min-width: 0; }
+.colour-marks { display: flex; flex-direction: column; gap: 2px; }
+.invalid-text { color: var(--red); }
+.theme-sample { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-md); border: 1px solid var(--gray-3); border-radius: var(--radius-md); background: var(--page); margin-bottom: var(--space-md); }
+.theme-editor .alert { margin-bottom: var(--space-xs); }
+label.btn:focus-within { outline: 2px solid var(--focus); outline-offset: 2px; }
+@media (max-width: 600px) {
+  .colour-rows { grid-template-columns: minmax(0, 1fr); }
+}
+/* The account page says its help in one size: the hints under its fields read as the lines under its card titles (issue #341). */
+[data-testid=account-page] .description { font-size: 0.875rem; color: var(--gray-6); }
+/* The text size and the font are two groups under the theme (issue #269): a heading of its own weight, close over its choices, and a
+   label that wraps keeps the dot at its first line. */
+.reading-section { margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid var(--gray-3); }
+.reading-title { margin: 0; font-size: 1rem; font-weight: 600; }
+.reading-group { display: flex; flex-direction: column; gap: 0.25rem; }
+.reading-heading { font-size: 0.875rem; font-weight: 600; color: var(--gray-9); }
+[data-testid=reading-section] .rd { align-items: flex-start; }
+[data-testid=reading-section] .rd-dot { margin-block-start: 0.125rem; }
+/* The zone select names a zone in words with its city and offset ("Use the project default: New York (UTC-05:00)"), longer than a
+   language: it gets the room to show it whole (review 2 of issue 109), and the language select above it is as wide (review 3). */
+[data-testid=time-zone-card] .field-narrow, [data-testid=language-card] .field-narrow { flex-basis: 30rem; max-width: 30rem; }

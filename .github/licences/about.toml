@@ -1,0 +1,86 @@
+# cargo-about configuration (issue #9): `.github/scripts/third-party-licenses.sh` reads it to write
+# THIRD-PARTY-LICENSES.html, the licence of every Rust crate a release ships, for each release.
+# The licences here are the same as the ones deny.toml allows: crates/arch/tests/third_party.rs keeps them
+# in step, so a licence is allowed in one place only after a pull request changes both.
+accepted = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "Zlib",
+    "Unicode-3.0",
+    "BSL-1.0",
+    "ISC",
+    "0BSD",
+]
+# Only what a release runs: test-only crates are not shipped.
+ignore-dev-dependencies = true
+# Headla's own crates that are never published are left out; the template leaves out the rest of them.
+private = { ignore = true }
+
+# The same exceptions as deny.toml, for the same two crates.
+[smartstring]
+accepted = ["MPL-2.0"]
+
+[tiny-keccak]
+accepted = ["CC0-1.0"]
+
+# Headla's own crates carry Headla's licence (LICENSE.md), as in deny.toml; about.hbs leaves them out of the list.
+
+[headla]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-access]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-admin]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-api]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-arch]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-cache]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-check]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-core]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-db]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-events]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-jobs]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-mail]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-registry-build]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-net]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-secrets]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-services]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-testkit]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-testroot]
+accepted = ["FSL-1.1-ALv2"]
+
+[headla-wire]
+accepted = ["FSL-1.1-ALv2"]

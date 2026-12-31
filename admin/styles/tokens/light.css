@@ -1,0 +1,102 @@
+/* The colours, sizes and shadows of the light theme, the default: the declarations of `:root`. A colour is
+   written here and nowhere else (crates/arch tests the rule); the other files use `var(--name)`. */
+  color-scheme: light;
+  /* The brand: white and near-white surfaces, near-black ink and the cornflower of the pulsar logo. Filled controls
+     with white text use #2f6fe0 (4.7:1); text and links on light surfaces use a darker shade of the same blue,
+     #1c4ca8 (7.3:1 on the page, 7.9:1 on a card), so they reach AAA. (Shifted in lightness from the first brief,
+     #2a63cc, which is 5.2:1 on the page.) */
+  --primary: #2f6fe0;
+  --primary-hover: #2a63cc;
+  --primary-light: #e8effd;
+  --primary-light-hover: #dce7fb;
+  /* The highlight of a search match: a yellow that reads on white, with the ink of the text on it (issue #105). */
+  --mark: #ffe066;
+  --primary-text: #1c4ca8;
+  --focus: #2a63cc;
+  --gray-0: #f7f9fc;
+  --gray-1: #eef1f6;
+  --gray-2: #e4e8f0;
+  --gray-3: #d6dce8;
+  --gray-4: #c3cbda;
+  --gray-5: #7a869b;
+  --gray-6: #445063;
+  --gray-7: #364152;
+  --gray-8: #232c3a;
+  --gray-9: #0b0f17;
+  --red: #c92a2a;
+  --red-filled: #c92a2a;
+  --red-light: #fff0f0;
+  --orange: #b34700;
+  --orange-light: #fff4e6;
+  --blue: #1864ab;
+  --blue-light: #e7f5ff;
+  --green: #237a35;
+  --green-light: #ebfbee;
+  --violet: #6741d9;
+  --violet-light: #f3f0ff;
+  --radius-xs: 2px;
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+  --space-xs: 0.625rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.25rem;
+  --space-xl: 2rem;
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-sm: 0 1px 0.1875rem rgba(0, 0, 0, 0.05), 0 0.25rem 0.625rem -0.375rem rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 0.5rem 1.5rem -0.5rem rgba(0, 0, 0, 0.16), 0 2px 0.375rem rgba(0, 0, 0, 0.06);
+  /* a popover or a menu over the page: the soft lift of the common look (issue #406) */
+  --shadow-dropdown: 0 1px 0.1875rem rgba(0, 0, 0, 0.05), 0 1.25rem 1.5625rem -0.3125rem rgba(0, 0, 0, 0.05), 0 0.625rem 0.625rem -0.3125rem rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 1px 0.1875rem rgba(0, 0, 0, 0.05), 0 2.25rem 1.75rem -0.4375rem rgba(0, 0, 0, 0.05), 0 1.0625rem 1.0625rem -0.4375rem rgba(0, 0, 0, 0.04);
+  --header-h: 3.75rem;
+  --nav-row-h: 2.5rem;
+  --navbar-w: 16.5rem;
+  --navbar-w-collapsed: 4rem;
+  --hub-w: 13.125rem;
+  /* Wide enough for the longest label of a panel beside a moment with its zone on one line (review 2 of issue 109). */
+  --aside-w-open: 22rem;
+  --surface: #ffffff;
+  --page: #f4f6fa;
+  --red-light-hover: #ffe3e3;
+  /* The mark follows the theme (the colour-on-light drawing here, the colour-on-dark one in the dark theme); its ring and
+     star are painted by the loading indicator in the same colours. */
+  --logo: url("/admin/brand/headla-mark-colour-on-light.svg");
+  --logo-on-dark: url("/admin/brand/headla-mark-colour-on-dark.svg");
+  --logo-ring: #2f6fe0;
+  --logo-star: #0b0c0e;
+  /* The space panel of the sign-in page and its logo, the same in both themes. */
+  --navy-0: #030409;
+  --navy-1: #0e131f;
+  --navy-2: #192234;
+  --navy-glow: rgba(90, 155, 252, 0.26);
+  --star: #e9edf3;
+  --scheme: light;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  /* What is drawn on a filled control, and the layers over the page. */
+  --on-primary: #fff;
+  /* The words on a filled red button: white in both themes, as the danger pair of the theme check says (issue #407: the dark
+     theme's near-black ink gave 3.75:1). */
+  --on-danger: #fff;
+  --on-primary-dim: rgba(255, 255, 255, 0.45);
+  --scrim: rgba(0, 0, 0, 0.4);
+  --modal-edge: transparent; /* the line round a dialog: none on light, where the shadow and the dimmed page are enough */
+  --ink-disabled: #4f5b6f; /* the words of a disabled checkbox, radio button or switch: dimmed, 6.9:1 on a card (issue #1155) */
+  --button-edge: var(--gray-4); /* the border of a plain button */
+  --overlay: rgba(0, 0, 0, 0.6); /* the dimmed page under a dialog or a sheet: black at 60 %, the common look (issue #406) */
+  --switch-thumb: #fff;
+  --dot-green: #37b24d;
+  --dot-orange: #f59f00;
+  --preview-bg: #fff;
+  --qr-bg: #fff;
+  --shadow-ink: #000;
+  --row-hover: var(--gray-0);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a869b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --field-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237a869b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  /* The sign-in page: its panel, text, inputs and borders. */
+  --auth-bg: #ffffff;
+  --auth-text: var(--gray-9);
+  --auth-dim: var(--gray-6);
+  --auth-input-bg: #ffffff;
+  --auth-border: var(--gray-5);
+  --auth-placeholder: #5f6b7d;

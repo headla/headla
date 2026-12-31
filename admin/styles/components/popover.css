@@ -1,0 +1,41 @@
+/* ---------- the popover layer: menus, the Columns panel and table tooltips ---------- */
+.popover-scrim { position: fixed; inset: 0; z-index: 90; }
+/* The parts and spacing of a popover and a menu follow the common look of these components (issue #406): 12 px above and
+   16 px beside the content, a light border, 8 px corners and a soft shadow that lifts it off the page; text 14 px on 1.45 lines;
+   a menu has 4 px around its items, each item 14 px text with 12 px before it and the corners of the menu, a disabled item in the
+   light grey and faded to 0.6 (its icon too), a small semibold heading in a dimmed grey (between the two greys of secondary
+   text, so it keeps 4.5:1 in both themes) over a group, and a light line between groups with the same room above and below. */
+.popover {
+  position: fixed; z-index: 91; overflow-y: auto; overscroll-behavior: contain; padding: var(--space-sm) var(--space-md);
+  background: var(--surface); border: 1px solid var(--gray-2); border-radius: var(--radius-md); box-shadow: var(--shadow-dropdown);
+}
+.popover:focus { outline: none; }
+.popover p { font-size: 0.875rem; line-height: 1.45; }
+.popover-menu { min-width: 11.875rem; padding: 0.25rem; }
+/* A menu given the width of its trigger (a cell of a table) is not widened to the usual minimum. */
+.popover-menu[style*="width:"] { min-width: 0; }
+.menu-item { display: block; width: 100%; text-align: start; padding: calc(var(--space-xs) / 1.5) var(--space-sm); min-height: 2rem; border: 0; background: transparent; border-radius: var(--radius-md); font: inherit; font-size: 0.875rem; color: var(--gray-9); cursor: pointer; }
+.menu-item:disabled { color: var(--gray-5); opacity: 0.6; cursor: not-allowed; }
+.menu-item:disabled .menu-item-icon { color: inherit; }
+.menu-item:disabled:hover { background: transparent; }
+.menu-label { padding: calc(var(--space-xs) / 2) var(--space-sm); font-size: 0.75rem; font-weight: 600; color: color-mix(in srgb, var(--gray-6), var(--gray-5)); cursor: default; }
+.menu-sep + .menu-label { padding-top: 0.5rem; }
+.menu-sep { height: 1px; margin: 0.25rem 0; background: var(--gray-2); }
+.menu-item:hover, .menu-item:focus-visible { background: var(--gray-1); outline: 2px solid var(--focus); outline-offset: -2px; }
+.menu-item:hover:not(:focus-visible) { outline: none; }
+.menu-item.danger { color: var(--red); }
+.menu-item-row { display: flex; align-items: center; gap: 0.5rem; white-space: nowrap; }
+.menu-item-icon { display: inline-flex; color: var(--gray-6); }
+.menu-item-check { display: inline-flex; margin-inline-start: auto; padding-inline-start: 0.75rem; color: var(--primary-text); }
+.tooltip {
+  position: fixed; z-index: 120; max-width: min(30rem, calc(100vw - 1rem)); padding: 0.3125rem 0.625rem; border-radius: var(--radius-md);
+  background: var(--gray-8); color: var(--surface); font-size: 0.875rem; line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+/* The second line of a tooltip (issue #1026): how to use the button, under its name. */
+.tooltip .tooltip-hint { display: block; margin-top: 2px; font-size: 0.75rem; line-height: 1.35; opacity: 0.85; }
+/* A menu item that says what it does in a second line (issue #317): the save menu. */
+.menu-item .menu-title { display: block; }
+.menu-item .menu-hint { display: block; margin-top: 2px; font-size: 0.75rem; line-height: 1.35; color: var(--gray-6); white-space: normal; }
+[data-testid=save-menu-list] { min-width: min(17.5rem, calc(100vw - 2rem)); }
+.head-menu-point { position: fixed; width: 1px; height: 1px; pointer-events: none; }

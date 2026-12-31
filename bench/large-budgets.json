@@ -1,0 +1,13 @@
+{
+  "about": "Ceilings for bench/run-large.sh (issue #525, docs/performance.md): two million posts. Every number is lower-is-better; a run more than 10 % over a budget fails. They sit about 1.5 to 2 times above the slowest of three runs on the cloud build machine (20 December 2026), because other jobs share it. `large_count_p95_ms` is the exact count and is kept as a ceiling, not a goal: a large list asks for `count=estimate`. Lower one when the product gets faster; raise one only with a reason in the pull request.",
+  "budgets": {
+    "large_list_p95_ms": 10,
+    "large_count_p95_ms": 1200,
+    "large_estimate_p95_ms": 8,
+    "large_deep_p95_ms": 10,
+    "large_admin_list_p95_ms": 350,
+    "large_admin_page_ms": 600,
+    "large_export_ms": 3000,
+    "large_export_rss_mb": 15
+  }
+}

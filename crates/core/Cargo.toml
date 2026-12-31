@@ -1,0 +1,36 @@
+[package]
+name = "headla-core"
+description = "Headla shared types, errors and validation (no database or network)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[features]
+# `server` adds random token generation (needs an OS random source).
+# The web admin uses this crate with default features off.
+default = ["server"]
+server = ["uuid/v4", "uuid/v7"]
+
+[dependencies]
+async-trait.workspace = true
+cel.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+
+
+[build-dependencies]
+headla-registry-build.workspace = true
+
+[dev-dependencies]
+headla-testkit.workspace = true
+headla-testroot.workspace = true
+proptest.workspace = true
+
+[lints]
+workspace = true

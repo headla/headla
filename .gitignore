@@ -1,0 +1,16 @@
+target/
+/shots
+*.png
+# The mark the emails carry (issue #212), drawn by .github/scripts/mail-mark-png.py.
+!crates/mail/src/brand/headla-mark.png
+# The recorded pictures the file tests read (issue #287).
+!crates/testkit/src/pictures/*.png
+# The reference pictures of the look review of issue #403, made by crates/check/look/review-403/make.sh (issue #520).
+!crates/check/look/review-403/pictures/*.png
+self-test.json
+.env
+MECHANICS.md
+mechanics.json
+/headla-files/
+# the test programs of a crate keep the demo's cover pictures in the folder they run in (issue #1379)
+/crates/*/headla-files/

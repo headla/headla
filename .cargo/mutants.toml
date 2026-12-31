@@ -1,0 +1,4 @@
+# Settings of cargo-mutants, which the merge gate runs (CONTRIBUTING.md, "The merge gate").
+# A function that returns a `Result` is also tried with this error as its answer (issue #1149). Many such functions answer a type
+# without a default value, so no `Ok(...)` body compiles for them. `into` fits `ApiError` of every layer.
+error_values = ["headla_core::ApiError::SetupClosed.into()"]

@@ -1,0 +1,48 @@
+[package]
+name = "headla-services"
+description = "Headla business rules: one service per resource over repository traits"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+headla-core = { workspace = true, features = ["server"] }
+headla-access.workspace = true
+headla-cache.workspace = true
+headla-db.workspace = true
+headla-events.workspace = true
+headla-jobs.workspace = true
+headla-mail.workspace = true
+headla-secrets.workspace = true
+headla-net.workspace = true
+async-trait.workspace = true
+futures.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+sha1.workspace = true
+tokio.workspace = true
+argon2.workspace = true
+jsonwebtoken.workspace = true
+uuid = { workspace = true, features = ["v4"] }
+governor.workspace = true
+totp-rs.workspace = true
+qrcode.workspace = true
+image.workspace = true
+tracing.workspace = true
+
+[build-dependencies]
+headla-registry-build.workspace = true
+
+[dev-dependencies]
+headla-testroot.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+headla-testkit.workspace = true
+sqlx.workspace = true
+proptest.workspace = true
+
+[lints]
+workspace = true

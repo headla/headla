@@ -1,0 +1,972 @@
+_eq status "x" => "articles"."status" = 'x'
+_eq status 5 => "articles"."status" = '5'
+_eq status ["a","b"] => "articles"."status" = '["a","b"]'
+_eq status null => "articles"."status" IS NULL
+_eq status true => "articles"."status" = 'true'
+_eq status false => "articles"."status" = 'false'
+_eq status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_eq status [1,2] => "articles"."status" = '[1,2]'
+_eq status [] => "articles"."status" = '[]'
+_eq views "x" => REFUSED Invalid query: "x" is not a whole number.
+_eq views 5 => "articles"."views" = 5
+_eq views ["a","b"] => REFUSED Invalid query: "["a","b"]" is not a whole number.
+_eq views null => "articles"."views" IS NULL
+_eq views true => "articles"."views" = 1
+_eq views false => "articles"."views" = 0
+_eq views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_eq views [1,2] => REFUSED Invalid query: "[1,2]" is not a whole number.
+_eq views [] => REFUSED Invalid query: "[]" is not a whole number.
+_eq tags "x" => "articles"."tags" = CAST('"x"' AS jsonb)
+_eq tags 5 => "articles"."tags" = CAST('5' AS jsonb)
+_eq tags ["a","b"] => "articles"."tags" = CAST('["a","b"]' AS jsonb)
+_eq tags null => "articles"."tags" IS NULL
+_eq tags true => "articles"."tags" = CAST('true' AS jsonb)
+_eq tags false => "articles"."tags" = CAST('false' AS jsonb)
+_eq tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_eq tags [1,2] => "articles"."tags" = CAST('[1,2]' AS jsonb)
+_eq tags [] => "articles"."tags" = CAST('[]' AS jsonb)
+_eq live "x" => REFUSED Invalid query: "x" is not true or false.
+_eq live 5 => "articles"."live" = TRUE
+_eq live ["a","b"] => REFUSED Invalid query: "["a","b"]" is not true or false.
+_eq live null => "articles"."live" IS NULL
+_eq live true => "articles"."live" = TRUE
+_eq live false => "articles"."live" = FALSE
+_eq live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_eq live [1,2] => REFUSED Invalid query: "[1,2]" is not true or false.
+_eq live [] => REFUSED Invalid query: "[]" is not true or false.
+_neq status "x" => "articles"."status" IS DISTINCT FROM 'x'
+_neq status 5 => "articles"."status" IS DISTINCT FROM '5'
+_neq status ["a","b"] => "articles"."status" IS DISTINCT FROM '["a","b"]'
+_neq status null => "articles"."status" IS NOT NULL
+_neq status true => "articles"."status" IS DISTINCT FROM 'true'
+_neq status false => "articles"."status" IS DISTINCT FROM 'false'
+_neq status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_neq status [1,2] => "articles"."status" IS DISTINCT FROM '[1,2]'
+_neq status [] => "articles"."status" IS DISTINCT FROM '[]'
+_neq views "x" => REFUSED Invalid query: "x" is not a whole number.
+_neq views 5 => "articles"."views" IS DISTINCT FROM 5
+_neq views ["a","b"] => REFUSED Invalid query: "["a","b"]" is not a whole number.
+_neq views null => "articles"."views" IS NOT NULL
+_neq views true => "articles"."views" IS DISTINCT FROM 1
+_neq views false => "articles"."views" IS DISTINCT FROM 0
+_neq views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_neq views [1,2] => REFUSED Invalid query: "[1,2]" is not a whole number.
+_neq views [] => REFUSED Invalid query: "[]" is not a whole number.
+_neq tags "x" => "articles"."tags" IS DISTINCT FROM CAST('"x"' AS jsonb)
+_neq tags 5 => "articles"."tags" IS DISTINCT FROM CAST('5' AS jsonb)
+_neq tags ["a","b"] => "articles"."tags" IS DISTINCT FROM CAST('["a","b"]' AS jsonb)
+_neq tags null => "articles"."tags" IS NOT NULL
+_neq tags true => "articles"."tags" IS DISTINCT FROM CAST('true' AS jsonb)
+_neq tags false => "articles"."tags" IS DISTINCT FROM CAST('false' AS jsonb)
+_neq tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_neq tags [1,2] => "articles"."tags" IS DISTINCT FROM CAST('[1,2]' AS jsonb)
+_neq tags [] => "articles"."tags" IS DISTINCT FROM CAST('[]' AS jsonb)
+_neq live "x" => REFUSED Invalid query: "x" is not true or false.
+_neq live 5 => "articles"."live" IS DISTINCT FROM TRUE
+_neq live ["a","b"] => REFUSED Invalid query: "["a","b"]" is not true or false.
+_neq live null => "articles"."live" IS NOT NULL
+_neq live true => "articles"."live" IS DISTINCT FROM TRUE
+_neq live false => "articles"."live" IS DISTINCT FROM FALSE
+_neq live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_neq live [1,2] => REFUSED Invalid query: "[1,2]" is not true or false.
+_neq live [] => REFUSED Invalid query: "[]" is not true or false.
+_lt status "x" => "articles"."status" < 'x'
+_lt status 5 => "articles"."status" < '5'
+_lt status ["a","b"] => "articles"."status" < '["a","b"]'
+_lt status null => FALSE
+_lt status true => "articles"."status" < 'true'
+_lt status false => "articles"."status" < 'false'
+_lt status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_lt status [1,2] => "articles"."status" < '[1,2]'
+_lt status [] => "articles"."status" < '[]'
+_lt views "x" => REFUSED Invalid query: "x" is not a whole number.
+_lt views 5 => "articles"."views" < 5
+_lt views ["a","b"] => REFUSED Invalid query: "["a","b"]" is not a whole number.
+_lt views null => FALSE
+_lt views true => "articles"."views" < 1
+_lt views false => "articles"."views" < 0
+_lt views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_lt views [1,2] => REFUSED Invalid query: "[1,2]" is not a whole number.
+_lt views [] => REFUSED Invalid query: "[]" is not a whole number.
+_lt tags "x" => "articles"."tags" < CAST('"x"' AS jsonb)
+_lt tags 5 => "articles"."tags" < CAST('5' AS jsonb)
+_lt tags ["a","b"] => "articles"."tags" < CAST('["a","b"]' AS jsonb)
+_lt tags null => FALSE
+_lt tags true => "articles"."tags" < CAST('true' AS jsonb)
+_lt tags false => "articles"."tags" < CAST('false' AS jsonb)
+_lt tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_lt tags [1,2] => "articles"."tags" < CAST('[1,2]' AS jsonb)
+_lt tags [] => "articles"."tags" < CAST('[]' AS jsonb)
+_lt live "x" => REFUSED Invalid query: "x" is not true or false.
+_lt live 5 => "articles"."live" < TRUE
+_lt live ["a","b"] => REFUSED Invalid query: "["a","b"]" is not true or false.
+_lt live null => FALSE
+_lt live true => "articles"."live" < TRUE
+_lt live false => "articles"."live" < FALSE
+_lt live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_lt live [1,2] => REFUSED Invalid query: "[1,2]" is not true or false.
+_lt live [] => REFUSED Invalid query: "[]" is not true or false.
+_lte status "x" => "articles"."status" <= 'x'
+_lte status 5 => "articles"."status" <= '5'
+_lte status ["a","b"] => "articles"."status" <= '["a","b"]'
+_lte status null => FALSE
+_lte status true => "articles"."status" <= 'true'
+_lte status false => "articles"."status" <= 'false'
+_lte status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_lte status [1,2] => "articles"."status" <= '[1,2]'
+_lte status [] => "articles"."status" <= '[]'
+_lte views "x" => REFUSED Invalid query: "x" is not a whole number.
+_lte views 5 => "articles"."views" <= 5
+_lte views ["a","b"] => REFUSED Invalid query: "["a","b"]" is not a whole number.
+_lte views null => FALSE
+_lte views true => "articles"."views" <= 1
+_lte views false => "articles"."views" <= 0
+_lte views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_lte views [1,2] => REFUSED Invalid query: "[1,2]" is not a whole number.
+_lte views [] => REFUSED Invalid query: "[]" is not a whole number.
+_lte tags "x" => "articles"."tags" <= CAST('"x"' AS jsonb)
+_lte tags 5 => "articles"."tags" <= CAST('5' AS jsonb)
+_lte tags ["a","b"] => "articles"."tags" <= CAST('["a","b"]' AS jsonb)
+_lte tags null => FALSE
+_lte tags true => "articles"."tags" <= CAST('true' AS jsonb)
+_lte tags false => "articles"."tags" <= CAST('false' AS jsonb)
+_lte tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_lte tags [1,2] => "articles"."tags" <= CAST('[1,2]' AS jsonb)
+_lte tags [] => "articles"."tags" <= CAST('[]' AS jsonb)
+_lte live "x" => REFUSED Invalid query: "x" is not true or false.
+_lte live 5 => "articles"."live" <= TRUE
+_lte live ["a","b"] => REFUSED Invalid query: "["a","b"]" is not true or false.
+_lte live null => FALSE
+_lte live true => "articles"."live" <= TRUE
+_lte live false => "articles"."live" <= FALSE
+_lte live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_lte live [1,2] => REFUSED Invalid query: "[1,2]" is not true or false.
+_lte live [] => REFUSED Invalid query: "[]" is not true or false.
+_gt status "x" => "articles"."status" > 'x'
+_gt status 5 => "articles"."status" > '5'
+_gt status ["a","b"] => "articles"."status" > '["a","b"]'
+_gt status null => FALSE
+_gt status true => "articles"."status" > 'true'
+_gt status false => "articles"."status" > 'false'
+_gt status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_gt status [1,2] => "articles"."status" > '[1,2]'
+_gt status [] => "articles"."status" > '[]'
+_gt views "x" => REFUSED Invalid query: "x" is not a whole number.
+_gt views 5 => "articles"."views" > 5
+_gt views ["a","b"] => REFUSED Invalid query: "["a","b"]" is not a whole number.
+_gt views null => FALSE
+_gt views true => "articles"."views" > 1
+_gt views false => "articles"."views" > 0
+_gt views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_gt views [1,2] => REFUSED Invalid query: "[1,2]" is not a whole number.
+_gt views [] => REFUSED Invalid query: "[]" is not a whole number.
+_gt tags "x" => "articles"."tags" > CAST('"x"' AS jsonb)
+_gt tags 5 => "articles"."tags" > CAST('5' AS jsonb)
+_gt tags ["a","b"] => "articles"."tags" > CAST('["a","b"]' AS jsonb)
+_gt tags null => FALSE
+_gt tags true => "articles"."tags" > CAST('true' AS jsonb)
+_gt tags false => "articles"."tags" > CAST('false' AS jsonb)
+_gt tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_gt tags [1,2] => "articles"."tags" > CAST('[1,2]' AS jsonb)
+_gt tags [] => "articles"."tags" > CAST('[]' AS jsonb)
+_gt live "x" => REFUSED Invalid query: "x" is not true or false.
+_gt live 5 => "articles"."live" > TRUE
+_gt live ["a","b"] => REFUSED Invalid query: "["a","b"]" is not true or false.
+_gt live null => FALSE
+_gt live true => "articles"."live" > TRUE
+_gt live false => "articles"."live" > FALSE
+_gt live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_gt live [1,2] => REFUSED Invalid query: "[1,2]" is not true or false.
+_gt live [] => REFUSED Invalid query: "[]" is not true or false.
+_gte status "x" => "articles"."status" >= 'x'
+_gte status 5 => "articles"."status" >= '5'
+_gte status ["a","b"] => "articles"."status" >= '["a","b"]'
+_gte status null => FALSE
+_gte status true => "articles"."status" >= 'true'
+_gte status false => "articles"."status" >= 'false'
+_gte status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_gte status [1,2] => "articles"."status" >= '[1,2]'
+_gte status [] => "articles"."status" >= '[]'
+_gte views "x" => REFUSED Invalid query: "x" is not a whole number.
+_gte views 5 => "articles"."views" >= 5
+_gte views ["a","b"] => REFUSED Invalid query: "["a","b"]" is not a whole number.
+_gte views null => FALSE
+_gte views true => "articles"."views" >= 1
+_gte views false => "articles"."views" >= 0
+_gte views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_gte views [1,2] => REFUSED Invalid query: "[1,2]" is not a whole number.
+_gte views [] => REFUSED Invalid query: "[]" is not a whole number.
+_gte tags "x" => "articles"."tags" >= CAST('"x"' AS jsonb)
+_gte tags 5 => "articles"."tags" >= CAST('5' AS jsonb)
+_gte tags ["a","b"] => "articles"."tags" >= CAST('["a","b"]' AS jsonb)
+_gte tags null => FALSE
+_gte tags true => "articles"."tags" >= CAST('true' AS jsonb)
+_gte tags false => "articles"."tags" >= CAST('false' AS jsonb)
+_gte tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_gte tags [1,2] => "articles"."tags" >= CAST('[1,2]' AS jsonb)
+_gte tags [] => "articles"."tags" >= CAST('[]' AS jsonb)
+_gte live "x" => REFUSED Invalid query: "x" is not true or false.
+_gte live 5 => "articles"."live" >= TRUE
+_gte live ["a","b"] => REFUSED Invalid query: "["a","b"]" is not true or false.
+_gte live null => FALSE
+_gte live true => "articles"."live" >= TRUE
+_gte live false => "articles"."live" >= FALSE
+_gte live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_gte live [1,2] => REFUSED Invalid query: "[1,2]" is not true or false.
+_gte live [] => REFUSED Invalid query: "[]" is not true or false.
+_in status "x" => "articles"."status" IN ('x')
+_in status 5 => "articles"."status" IN ('5')
+_in status ["a","b"] => "articles"."status" IN ('a', 'b')
+_in status null => FALSE
+_in status true => "articles"."status" IN ('true')
+_in status false => "articles"."status" IN ('false')
+_in status {"_fn":"auth.roles"} => "articles"."status"::text = ANY(auth.roles())
+_in status [1,2] => "articles"."status" IN ('1', '2')
+_in status [] => FALSE
+_in views "x" => REFUSED Invalid query: "x" is not a whole number.
+_in views 5 => "articles"."views" IN (5)
+_in views ["a","b"] => REFUSED Invalid query: "a" is not a whole number.
+_in views null => FALSE
+_in views true => "articles"."views" IN (1)
+_in views false => "articles"."views" IN (0)
+_in views {"_fn":"auth.roles"} => "articles"."views"::text = ANY(auth.roles())
+_in views [1,2] => "articles"."views" IN (1, 2)
+_in views [] => FALSE
+_in tags "x" => "articles"."tags" IN (CAST('"x"' AS jsonb))
+_in tags 5 => "articles"."tags" IN (CAST('5' AS jsonb))
+_in tags ["a","b"] => "articles"."tags" IN (CAST('"a"' AS jsonb), CAST('"b"' AS jsonb))
+_in tags null => FALSE
+_in tags true => "articles"."tags" IN (CAST('true' AS jsonb))
+_in tags false => "articles"."tags" IN (CAST('false' AS jsonb))
+_in tags {"_fn":"auth.roles"} => "articles"."tags"::text = ANY(auth.roles())
+_in tags [1,2] => "articles"."tags" IN (CAST('1' AS jsonb), CAST('2' AS jsonb))
+_in tags [] => FALSE
+_in live "x" => REFUSED Invalid query: "x" is not true or false.
+_in live 5 => "articles"."live" IN (TRUE)
+_in live ["a","b"] => REFUSED Invalid query: "a" is not true or false.
+_in live null => FALSE
+_in live true => "articles"."live" IN (TRUE)
+_in live false => "articles"."live" IN (FALSE)
+_in live {"_fn":"auth.roles"} => "articles"."live"::text = ANY(auth.roles())
+_in live [1,2] => "articles"."live" IN (TRUE, TRUE)
+_in live [] => FALSE
+_not_in status "x" => "articles"."status" IS NULL OR (NOT "articles"."status" IN ('x'))
+_not_in status 5 => "articles"."status" IS NULL OR (NOT "articles"."status" IN ('5'))
+_not_in status ["a","b"] => "articles"."status" IS NULL OR (NOT "articles"."status" IN ('a', 'b'))
+_not_in status null => "articles"."status" IS NULL OR (NOT FALSE)
+_not_in status true => "articles"."status" IS NULL OR (NOT "articles"."status" IN ('true'))
+_not_in status false => "articles"."status" IS NULL OR (NOT "articles"."status" IN ('false'))
+_not_in status {"_fn":"auth.roles"} => "articles"."status" IS NULL OR (NOT ("articles"."status"::text = ANY(auth.roles())))
+_not_in status [1,2] => "articles"."status" IS NULL OR (NOT "articles"."status" IN ('1', '2'))
+_not_in status [] => "articles"."status" IS NULL OR (NOT FALSE)
+_not_in views "x" => REFUSED Invalid query: "x" is not a whole number.
+_not_in views 5 => "articles"."views" IS NULL OR (NOT "articles"."views" IN (5))
+_not_in views ["a","b"] => REFUSED Invalid query: "a" is not a whole number.
+_not_in views null => "articles"."views" IS NULL OR (NOT FALSE)
+_not_in views true => "articles"."views" IS NULL OR (NOT "articles"."views" IN (1))
+_not_in views false => "articles"."views" IS NULL OR (NOT "articles"."views" IN (0))
+_not_in views {"_fn":"auth.roles"} => "articles"."views" IS NULL OR (NOT ("articles"."views"::text = ANY(auth.roles())))
+_not_in views [1,2] => "articles"."views" IS NULL OR (NOT "articles"."views" IN (1, 2))
+_not_in views [] => "articles"."views" IS NULL OR (NOT FALSE)
+_not_in tags "x" => "articles"."tags" IS NULL OR (NOT "articles"."tags" IN (CAST('"x"' AS jsonb)))
+_not_in tags 5 => "articles"."tags" IS NULL OR (NOT "articles"."tags" IN (CAST('5' AS jsonb)))
+_not_in tags ["a","b"] => "articles"."tags" IS NULL OR (NOT "articles"."tags" IN (CAST('"a"' AS jsonb), CAST('"b"' AS jsonb)))
+_not_in tags null => "articles"."tags" IS NULL OR (NOT FALSE)
+_not_in tags true => "articles"."tags" IS NULL OR (NOT "articles"."tags" IN (CAST('true' AS jsonb)))
+_not_in tags false => "articles"."tags" IS NULL OR (NOT "articles"."tags" IN (CAST('false' AS jsonb)))
+_not_in tags {"_fn":"auth.roles"} => "articles"."tags" IS NULL OR (NOT ("articles"."tags"::text = ANY(auth.roles())))
+_not_in tags [1,2] => "articles"."tags" IS NULL OR (NOT "articles"."tags" IN (CAST('1' AS jsonb), CAST('2' AS jsonb)))
+_not_in tags [] => "articles"."tags" IS NULL OR (NOT FALSE)
+_not_in live "x" => REFUSED Invalid query: "x" is not true or false.
+_not_in live 5 => "articles"."live" IS NULL OR (NOT "articles"."live" IN (TRUE))
+_not_in live ["a","b"] => REFUSED Invalid query: "a" is not true or false.
+_not_in live null => "articles"."live" IS NULL OR (NOT FALSE)
+_not_in live true => "articles"."live" IS NULL OR (NOT "articles"."live" IN (TRUE))
+_not_in live false => "articles"."live" IS NULL OR (NOT "articles"."live" IN (FALSE))
+_not_in live {"_fn":"auth.roles"} => "articles"."live" IS NULL OR (NOT ("articles"."live"::text = ANY(auth.roles())))
+_not_in live [1,2] => "articles"."live" IS NULL OR (NOT "articles"."live" IN (TRUE, TRUE))
+_not_in live [] => "articles"."live" IS NULL OR (NOT FALSE)
+_between status "x" => REFUSED "_between" needs two values.
+_between status 5 => REFUSED "_between" needs two values.
+_between status ["a","b"] => "articles"."status" BETWEEN 'a' AND 'b'
+_between status null => REFUSED "_between" needs two values.
+_between status true => REFUSED "_between" needs two values.
+_between status false => REFUSED "_between" needs two values.
+_between status {"_fn":"auth.roles"} => REFUSED "_between" needs two values.
+_between status [1,2] => "articles"."status" BETWEEN '1' AND '2'
+_between status [] => REFUSED "_between" needs two values.
+_between views "x" => REFUSED "_between" needs two values.
+_between views 5 => REFUSED "_between" needs two values.
+_between views ["a","b"] => REFUSED Invalid query: "a" is not a whole number.
+_between views null => REFUSED "_between" needs two values.
+_between views true => REFUSED "_between" needs two values.
+_between views false => REFUSED "_between" needs two values.
+_between views {"_fn":"auth.roles"} => REFUSED "_between" needs two values.
+_between views [1,2] => "articles"."views" BETWEEN 1 AND 2
+_between views [] => REFUSED "_between" needs two values.
+_between tags "x" => REFUSED "_between" needs two values.
+_between tags 5 => REFUSED "_between" needs two values.
+_between tags ["a","b"] => "articles"."tags" BETWEEN CAST('"a"' AS jsonb) AND CAST('"b"' AS jsonb)
+_between tags null => REFUSED "_between" needs two values.
+_between tags true => REFUSED "_between" needs two values.
+_between tags false => REFUSED "_between" needs two values.
+_between tags {"_fn":"auth.roles"} => REFUSED "_between" needs two values.
+_between tags [1,2] => "articles"."tags" BETWEEN CAST('1' AS jsonb) AND CAST('2' AS jsonb)
+_between tags [] => REFUSED "_between" needs two values.
+_between live "x" => REFUSED "_between" needs two values.
+_between live 5 => REFUSED "_between" needs two values.
+_between live ["a","b"] => REFUSED Invalid query: "a" is not true or false.
+_between live null => REFUSED "_between" needs two values.
+_between live true => REFUSED "_between" needs two values.
+_between live false => REFUSED "_between" needs two values.
+_between live {"_fn":"auth.roles"} => REFUSED "_between" needs two values.
+_between live [1,2] => "articles"."live" BETWEEN TRUE AND TRUE
+_between live [] => REFUSED "_between" needs two values.
+_not_between status "x" => REFUSED "_not_between" needs two values.
+_not_between status 5 => REFUSED "_not_between" needs two values.
+_not_between status ["a","b"] => "articles"."status" NOT BETWEEN 'a' AND 'b'
+_not_between status null => REFUSED "_not_between" needs two values.
+_not_between status true => REFUSED "_not_between" needs two values.
+_not_between status false => REFUSED "_not_between" needs two values.
+_not_between status {"_fn":"auth.roles"} => REFUSED "_not_between" needs two values.
+_not_between status [1,2] => "articles"."status" NOT BETWEEN '1' AND '2'
+_not_between status [] => REFUSED "_not_between" needs two values.
+_not_between views "x" => REFUSED "_not_between" needs two values.
+_not_between views 5 => REFUSED "_not_between" needs two values.
+_not_between views ["a","b"] => REFUSED Invalid query: "a" is not a whole number.
+_not_between views null => REFUSED "_not_between" needs two values.
+_not_between views true => REFUSED "_not_between" needs two values.
+_not_between views false => REFUSED "_not_between" needs two values.
+_not_between views {"_fn":"auth.roles"} => REFUSED "_not_between" needs two values.
+_not_between views [1,2] => "articles"."views" NOT BETWEEN 1 AND 2
+_not_between views [] => REFUSED "_not_between" needs two values.
+_not_between tags "x" => REFUSED "_not_between" needs two values.
+_not_between tags 5 => REFUSED "_not_between" needs two values.
+_not_between tags ["a","b"] => "articles"."tags" NOT BETWEEN CAST('"a"' AS jsonb) AND CAST('"b"' AS jsonb)
+_not_between tags null => REFUSED "_not_between" needs two values.
+_not_between tags true => REFUSED "_not_between" needs two values.
+_not_between tags false => REFUSED "_not_between" needs two values.
+_not_between tags {"_fn":"auth.roles"} => REFUSED "_not_between" needs two values.
+_not_between tags [1,2] => "articles"."tags" NOT BETWEEN CAST('1' AS jsonb) AND CAST('2' AS jsonb)
+_not_between tags [] => REFUSED "_not_between" needs two values.
+_not_between live "x" => REFUSED "_not_between" needs two values.
+_not_between live 5 => REFUSED "_not_between" needs two values.
+_not_between live ["a","b"] => REFUSED Invalid query: "a" is not true or false.
+_not_between live null => REFUSED "_not_between" needs two values.
+_not_between live true => REFUSED "_not_between" needs two values.
+_not_between live false => REFUSED "_not_between" needs two values.
+_not_between live {"_fn":"auth.roles"} => REFUSED "_not_between" needs two values.
+_not_between live [1,2] => "articles"."live" NOT BETWEEN TRUE AND TRUE
+_not_between live [] => REFUSED "_not_between" needs two values.
+_is_null status "x" => REFUSED "_is_null" needs true or false.
+_is_null status 5 => "articles"."status" IS NULL
+_is_null status ["a","b"] => REFUSED "_is_null" needs true or false.
+_is_null status null => REFUSED "_is_null" needs true or false.
+_is_null status true => "articles"."status" IS NULL
+_is_null status false => "articles"."status" IS NOT NULL
+_is_null status {"_fn":"auth.roles"} => REFUSED "_is_null" needs true or false.
+_is_null status [1,2] => REFUSED "_is_null" needs true or false.
+_is_null status [] => REFUSED "_is_null" needs true or false.
+_is_null views "x" => REFUSED "_is_null" needs true or false.
+_is_null views 5 => "articles"."views" IS NULL
+_is_null views ["a","b"] => REFUSED "_is_null" needs true or false.
+_is_null views null => REFUSED "_is_null" needs true or false.
+_is_null views true => "articles"."views" IS NULL
+_is_null views false => "articles"."views" IS NOT NULL
+_is_null views {"_fn":"auth.roles"} => REFUSED "_is_null" needs true or false.
+_is_null views [1,2] => REFUSED "_is_null" needs true or false.
+_is_null views [] => REFUSED "_is_null" needs true or false.
+_is_null tags "x" => REFUSED "_is_null" needs true or false.
+_is_null tags 5 => "articles"."tags" IS NULL
+_is_null tags ["a","b"] => REFUSED "_is_null" needs true or false.
+_is_null tags null => REFUSED "_is_null" needs true or false.
+_is_null tags true => "articles"."tags" IS NULL
+_is_null tags false => "articles"."tags" IS NOT NULL
+_is_null tags {"_fn":"auth.roles"} => REFUSED "_is_null" needs true or false.
+_is_null tags [1,2] => REFUSED "_is_null" needs true or false.
+_is_null tags [] => REFUSED "_is_null" needs true or false.
+_is_null live "x" => REFUSED "_is_null" needs true or false.
+_is_null live 5 => "articles"."live" IS NULL
+_is_null live ["a","b"] => REFUSED "_is_null" needs true or false.
+_is_null live null => REFUSED "_is_null" needs true or false.
+_is_null live true => "articles"."live" IS NULL
+_is_null live false => "articles"."live" IS NOT NULL
+_is_null live {"_fn":"auth.roles"} => REFUSED "_is_null" needs true or false.
+_is_null live [1,2] => REFUSED "_is_null" needs true or false.
+_is_null live [] => REFUSED "_is_null" needs true or false.
+_not_null status "x" => REFUSED "_not_null" needs true or false.
+_not_null status 5 => "articles"."status" IS NOT NULL
+_not_null status ["a","b"] => REFUSED "_not_null" needs true or false.
+_not_null status null => REFUSED "_not_null" needs true or false.
+_not_null status true => "articles"."status" IS NOT NULL
+_not_null status false => "articles"."status" IS NULL
+_not_null status {"_fn":"auth.roles"} => REFUSED "_not_null" needs true or false.
+_not_null status [1,2] => REFUSED "_not_null" needs true or false.
+_not_null status [] => REFUSED "_not_null" needs true or false.
+_not_null views "x" => REFUSED "_not_null" needs true or false.
+_not_null views 5 => "articles"."views" IS NOT NULL
+_not_null views ["a","b"] => REFUSED "_not_null" needs true or false.
+_not_null views null => REFUSED "_not_null" needs true or false.
+_not_null views true => "articles"."views" IS NOT NULL
+_not_null views false => "articles"."views" IS NULL
+_not_null views {"_fn":"auth.roles"} => REFUSED "_not_null" needs true or false.
+_not_null views [1,2] => REFUSED "_not_null" needs true or false.
+_not_null views [] => REFUSED "_not_null" needs true or false.
+_not_null tags "x" => REFUSED "_not_null" needs true or false.
+_not_null tags 5 => "articles"."tags" IS NOT NULL
+_not_null tags ["a","b"] => REFUSED "_not_null" needs true or false.
+_not_null tags null => REFUSED "_not_null" needs true or false.
+_not_null tags true => "articles"."tags" IS NOT NULL
+_not_null tags false => "articles"."tags" IS NULL
+_not_null tags {"_fn":"auth.roles"} => REFUSED "_not_null" needs true or false.
+_not_null tags [1,2] => REFUSED "_not_null" needs true or false.
+_not_null tags [] => REFUSED "_not_null" needs true or false.
+_not_null live "x" => REFUSED "_not_null" needs true or false.
+_not_null live 5 => "articles"."live" IS NOT NULL
+_not_null live ["a","b"] => REFUSED "_not_null" needs true or false.
+_not_null live null => REFUSED "_not_null" needs true or false.
+_not_null live true => "articles"."live" IS NOT NULL
+_not_null live false => "articles"."live" IS NULL
+_not_null live {"_fn":"auth.roles"} => REFUSED "_not_null" needs true or false.
+_not_null live [1,2] => REFUSED "_not_null" needs true or false.
+_not_null live [] => REFUSED "_not_null" needs true or false.
+_is_empty status "x" => REFUSED "_is_empty" needs true or false.
+_is_empty status 5 => ("articles"."status" IS NULL OR "articles"."status"::text IN ('', '[]', '{}'))
+_is_empty status ["a","b"] => REFUSED "_is_empty" needs true or false.
+_is_empty status null => REFUSED "_is_empty" needs true or false.
+_is_empty status true => ("articles"."status" IS NULL OR "articles"."status"::text IN ('', '[]', '{}'))
+_is_empty status false => NOT (("articles"."status" IS NULL OR "articles"."status"::text IN ('', '[]', '{}')))
+_is_empty status {"_fn":"auth.roles"} => REFUSED "_is_empty" needs true or false.
+_is_empty status [1,2] => REFUSED "_is_empty" needs true or false.
+_is_empty status [] => REFUSED "_is_empty" needs true or false.
+_is_empty views "x" => REFUSED "_is_empty" needs true or false.
+_is_empty views 5 => ("articles"."views" IS NULL OR "articles"."views"::text IN ('', '[]', '{}'))
+_is_empty views ["a","b"] => REFUSED "_is_empty" needs true or false.
+_is_empty views null => REFUSED "_is_empty" needs true or false.
+_is_empty views true => ("articles"."views" IS NULL OR "articles"."views"::text IN ('', '[]', '{}'))
+_is_empty views false => NOT (("articles"."views" IS NULL OR "articles"."views"::text IN ('', '[]', '{}')))
+_is_empty views {"_fn":"auth.roles"} => REFUSED "_is_empty" needs true or false.
+_is_empty views [1,2] => REFUSED "_is_empty" needs true or false.
+_is_empty views [] => REFUSED "_is_empty" needs true or false.
+_is_empty tags "x" => REFUSED "_is_empty" needs true or false.
+_is_empty tags 5 => ("articles"."tags" IS NULL OR "articles"."tags"::text IN ('', '[]', '{}'))
+_is_empty tags ["a","b"] => REFUSED "_is_empty" needs true or false.
+_is_empty tags null => REFUSED "_is_empty" needs true or false.
+_is_empty tags true => ("articles"."tags" IS NULL OR "articles"."tags"::text IN ('', '[]', '{}'))
+_is_empty tags false => NOT (("articles"."tags" IS NULL OR "articles"."tags"::text IN ('', '[]', '{}')))
+_is_empty tags {"_fn":"auth.roles"} => REFUSED "_is_empty" needs true or false.
+_is_empty tags [1,2] => REFUSED "_is_empty" needs true or false.
+_is_empty tags [] => REFUSED "_is_empty" needs true or false.
+_is_empty live "x" => REFUSED "_is_empty" needs true or false.
+_is_empty live 5 => ("articles"."live" IS NULL OR "articles"."live"::text IN ('', '[]', '{}'))
+_is_empty live ["a","b"] => REFUSED "_is_empty" needs true or false.
+_is_empty live null => REFUSED "_is_empty" needs true or false.
+_is_empty live true => ("articles"."live" IS NULL OR "articles"."live"::text IN ('', '[]', '{}'))
+_is_empty live false => NOT (("articles"."live" IS NULL OR "articles"."live"::text IN ('', '[]', '{}')))
+_is_empty live {"_fn":"auth.roles"} => REFUSED "_is_empty" needs true or false.
+_is_empty live [1,2] => REFUSED "_is_empty" needs true or false.
+_is_empty live [] => REFUSED "_is_empty" needs true or false.
+_not_empty status "x" => REFUSED "_not_empty" needs true or false.
+_not_empty status 5 => NOT (("articles"."status" IS NULL OR "articles"."status"::text IN ('', '[]', '{}')))
+_not_empty status ["a","b"] => REFUSED "_not_empty" needs true or false.
+_not_empty status null => REFUSED "_not_empty" needs true or false.
+_not_empty status true => NOT (("articles"."status" IS NULL OR "articles"."status"::text IN ('', '[]', '{}')))
+_not_empty status false => ("articles"."status" IS NULL OR "articles"."status"::text IN ('', '[]', '{}'))
+_not_empty status {"_fn":"auth.roles"} => REFUSED "_not_empty" needs true or false.
+_not_empty status [1,2] => REFUSED "_not_empty" needs true or false.
+_not_empty status [] => REFUSED "_not_empty" needs true or false.
+_not_empty views "x" => REFUSED "_not_empty" needs true or false.
+_not_empty views 5 => NOT (("articles"."views" IS NULL OR "articles"."views"::text IN ('', '[]', '{}')))
+_not_empty views ["a","b"] => REFUSED "_not_empty" needs true or false.
+_not_empty views null => REFUSED "_not_empty" needs true or false.
+_not_empty views true => NOT (("articles"."views" IS NULL OR "articles"."views"::text IN ('', '[]', '{}')))
+_not_empty views false => ("articles"."views" IS NULL OR "articles"."views"::text IN ('', '[]', '{}'))
+_not_empty views {"_fn":"auth.roles"} => REFUSED "_not_empty" needs true or false.
+_not_empty views [1,2] => REFUSED "_not_empty" needs true or false.
+_not_empty views [] => REFUSED "_not_empty" needs true or false.
+_not_empty tags "x" => REFUSED "_not_empty" needs true or false.
+_not_empty tags 5 => NOT (("articles"."tags" IS NULL OR "articles"."tags"::text IN ('', '[]', '{}')))
+_not_empty tags ["a","b"] => REFUSED "_not_empty" needs true or false.
+_not_empty tags null => REFUSED "_not_empty" needs true or false.
+_not_empty tags true => NOT (("articles"."tags" IS NULL OR "articles"."tags"::text IN ('', '[]', '{}')))
+_not_empty tags false => ("articles"."tags" IS NULL OR "articles"."tags"::text IN ('', '[]', '{}'))
+_not_empty tags {"_fn":"auth.roles"} => REFUSED "_not_empty" needs true or false.
+_not_empty tags [1,2] => REFUSED "_not_empty" needs true or false.
+_not_empty tags [] => REFUSED "_not_empty" needs true or false.
+_not_empty live "x" => REFUSED "_not_empty" needs true or false.
+_not_empty live 5 => NOT (("articles"."live" IS NULL OR "articles"."live"::text IN ('', '[]', '{}')))
+_not_empty live ["a","b"] => REFUSED "_not_empty" needs true or false.
+_not_empty live null => REFUSED "_not_empty" needs true or false.
+_not_empty live true => NOT (("articles"."live" IS NULL OR "articles"."live"::text IN ('', '[]', '{}')))
+_not_empty live false => ("articles"."live" IS NULL OR "articles"."live"::text IN ('', '[]', '{}'))
+_not_empty live {"_fn":"auth.roles"} => REFUSED "_not_empty" needs true or false.
+_not_empty live [1,2] => REFUSED "_not_empty" needs true or false.
+_not_empty live [] => REFUSED "_not_empty" needs true or false.
+_contains status "x" => strpos("articles"."status"::text, 'x') > 0
+_contains status 5 => strpos("articles"."status"::text, '5') > 0
+_contains status ["a","b"] => strpos("articles"."status"::text, '["a","b"]') > 0
+_contains status null => strpos("articles"."status"::text, '') > 0
+_contains status true => strpos("articles"."status"::text, 'true') > 0
+_contains status false => strpos("articles"."status"::text, 'false') > 0
+_contains status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_contains status [1,2] => strpos("articles"."status"::text, '[1,2]') > 0
+_contains status [] => strpos("articles"."status"::text, '[]') > 0
+_contains views "x" => strpos("articles"."views"::text, 'x') > 0
+_contains views 5 => strpos("articles"."views"::text, '5') > 0
+_contains views ["a","b"] => strpos("articles"."views"::text, '["a","b"]') > 0
+_contains views null => strpos("articles"."views"::text, '') > 0
+_contains views true => strpos("articles"."views"::text, 'true') > 0
+_contains views false => strpos("articles"."views"::text, 'false') > 0
+_contains views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_contains views [1,2] => strpos("articles"."views"::text, '[1,2]') > 0
+_contains views [] => strpos("articles"."views"::text, '[]') > 0
+_contains tags "x" => ("articles"."tags" @> jsonb_build_array('x'::text) OR strpos("articles"."tags"::text, 'x') > 0)
+_contains tags 5 => ("articles"."tags" @> jsonb_build_array('5'::text) OR strpos("articles"."tags"::text, '5') > 0)
+_contains tags ["a","b"] => ("articles"."tags" @> jsonb_build_array('["a","b"]'::text) OR strpos("articles"."tags"::text, '["a","b"]') > 0)
+_contains tags null => ("articles"."tags" @> jsonb_build_array(''::text) OR strpos("articles"."tags"::text, '') > 0)
+_contains tags true => ("articles"."tags" @> jsonb_build_array('true'::text) OR strpos("articles"."tags"::text, 'true') > 0)
+_contains tags false => ("articles"."tags" @> jsonb_build_array('false'::text) OR strpos("articles"."tags"::text, 'false') > 0)
+_contains tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_contains tags [1,2] => ("articles"."tags" @> jsonb_build_array('[1,2]'::text) OR strpos("articles"."tags"::text, '[1,2]') > 0)
+_contains tags [] => ("articles"."tags" @> jsonb_build_array('[]'::text) OR strpos("articles"."tags"::text, '[]') > 0)
+_contains live "x" => strpos("articles"."live"::text, 'x') > 0
+_contains live 5 => strpos("articles"."live"::text, '5') > 0
+_contains live ["a","b"] => strpos("articles"."live"::text, '["a","b"]') > 0
+_contains live null => strpos("articles"."live"::text, '') > 0
+_contains live true => strpos("articles"."live"::text, 'true') > 0
+_contains live false => strpos("articles"."live"::text, 'false') > 0
+_contains live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_contains live [1,2] => strpos("articles"."live"::text, '[1,2]') > 0
+_contains live [] => strpos("articles"."live"::text, '[]') > 0
+_not_contains status "x" => "articles"."status" IS NULL OR (NOT (strpos("articles"."status"::text, 'x') > 0))
+_not_contains status 5 => "articles"."status" IS NULL OR (NOT (strpos("articles"."status"::text, '5') > 0))
+_not_contains status ["a","b"] => "articles"."status" IS NULL OR (NOT (strpos("articles"."status"::text, '["a","b"]') > 0))
+_not_contains status null => "articles"."status" IS NULL OR (NOT (strpos("articles"."status"::text, '') > 0))
+_not_contains status true => "articles"."status" IS NULL OR (NOT (strpos("articles"."status"::text, 'true') > 0))
+_not_contains status false => "articles"."status" IS NULL OR (NOT (strpos("articles"."status"::text, 'false') > 0))
+_not_contains status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_not_contains status [1,2] => "articles"."status" IS NULL OR (NOT (strpos("articles"."status"::text, '[1,2]') > 0))
+_not_contains status [] => "articles"."status" IS NULL OR (NOT (strpos("articles"."status"::text, '[]') > 0))
+_not_contains views "x" => "articles"."views" IS NULL OR (NOT (strpos("articles"."views"::text, 'x') > 0))
+_not_contains views 5 => "articles"."views" IS NULL OR (NOT (strpos("articles"."views"::text, '5') > 0))
+_not_contains views ["a","b"] => "articles"."views" IS NULL OR (NOT (strpos("articles"."views"::text, '["a","b"]') > 0))
+_not_contains views null => "articles"."views" IS NULL OR (NOT (strpos("articles"."views"::text, '') > 0))
+_not_contains views true => "articles"."views" IS NULL OR (NOT (strpos("articles"."views"::text, 'true') > 0))
+_not_contains views false => "articles"."views" IS NULL OR (NOT (strpos("articles"."views"::text, 'false') > 0))
+_not_contains views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_not_contains views [1,2] => "articles"."views" IS NULL OR (NOT (strpos("articles"."views"::text, '[1,2]') > 0))
+_not_contains views [] => "articles"."views" IS NULL OR (NOT (strpos("articles"."views"::text, '[]') > 0))
+_not_contains tags "x" => "articles"."tags" IS NULL OR (NOT (("articles"."tags" @> jsonb_build_array('x'::text) OR strpos("articles"."tags"::text, 'x') > 0)))
+_not_contains tags 5 => "articles"."tags" IS NULL OR (NOT (("articles"."tags" @> jsonb_build_array('5'::text) OR strpos("articles"."tags"::text, '5') > 0)))
+_not_contains tags ["a","b"] => "articles"."tags" IS NULL OR (NOT (("articles"."tags" @> jsonb_build_array('["a","b"]'::text) OR strpos("articles"."tags"::text, '["a","b"]') > 0)))
+_not_contains tags null => "articles"."tags" IS NULL OR (NOT (("articles"."tags" @> jsonb_build_array(''::text) OR strpos("articles"."tags"::text, '') > 0)))
+_not_contains tags true => "articles"."tags" IS NULL OR (NOT (("articles"."tags" @> jsonb_build_array('true'::text) OR strpos("articles"."tags"::text, 'true') > 0)))
+_not_contains tags false => "articles"."tags" IS NULL OR (NOT (("articles"."tags" @> jsonb_build_array('false'::text) OR strpos("articles"."tags"::text, 'false') > 0)))
+_not_contains tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_not_contains tags [1,2] => "articles"."tags" IS NULL OR (NOT (("articles"."tags" @> jsonb_build_array('[1,2]'::text) OR strpos("articles"."tags"::text, '[1,2]') > 0)))
+_not_contains tags [] => "articles"."tags" IS NULL OR (NOT (("articles"."tags" @> jsonb_build_array('[]'::text) OR strpos("articles"."tags"::text, '[]') > 0)))
+_not_contains live "x" => "articles"."live" IS NULL OR (NOT (strpos("articles"."live"::text, 'x') > 0))
+_not_contains live 5 => "articles"."live" IS NULL OR (NOT (strpos("articles"."live"::text, '5') > 0))
+_not_contains live ["a","b"] => "articles"."live" IS NULL OR (NOT (strpos("articles"."live"::text, '["a","b"]') > 0))
+_not_contains live null => "articles"."live" IS NULL OR (NOT (strpos("articles"."live"::text, '') > 0))
+_not_contains live true => "articles"."live" IS NULL OR (NOT (strpos("articles"."live"::text, 'true') > 0))
+_not_contains live false => "articles"."live" IS NULL OR (NOT (strpos("articles"."live"::text, 'false') > 0))
+_not_contains live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_not_contains live [1,2] => "articles"."live" IS NULL OR (NOT (strpos("articles"."live"::text, '[1,2]') > 0))
+_not_contains live [] => "articles"."live" IS NULL OR (NOT (strpos("articles"."live"::text, '[]') > 0))
+_contains_any_case status "x" => strpos(lower("articles"."status"::text), lower('x')) > 0
+_contains_any_case status 5 => strpos(lower("articles"."status"::text), lower('5')) > 0
+_contains_any_case status ["a","b"] => strpos(lower("articles"."status"::text), lower('["a","b"]')) > 0
+_contains_any_case status null => strpos(lower("articles"."status"::text), lower('')) > 0
+_contains_any_case status true => strpos(lower("articles"."status"::text), lower('true')) > 0
+_contains_any_case status false => strpos(lower("articles"."status"::text), lower('false')) > 0
+_contains_any_case status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_contains_any_case status [1,2] => strpos(lower("articles"."status"::text), lower('[1,2]')) > 0
+_contains_any_case status [] => strpos(lower("articles"."status"::text), lower('[]')) > 0
+_contains_any_case views "x" => strpos(lower("articles"."views"::text), lower('x')) > 0
+_contains_any_case views 5 => strpos(lower("articles"."views"::text), lower('5')) > 0
+_contains_any_case views ["a","b"] => strpos(lower("articles"."views"::text), lower('["a","b"]')) > 0
+_contains_any_case views null => strpos(lower("articles"."views"::text), lower('')) > 0
+_contains_any_case views true => strpos(lower("articles"."views"::text), lower('true')) > 0
+_contains_any_case views false => strpos(lower("articles"."views"::text), lower('false')) > 0
+_contains_any_case views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_contains_any_case views [1,2] => strpos(lower("articles"."views"::text), lower('[1,2]')) > 0
+_contains_any_case views [] => strpos(lower("articles"."views"::text), lower('[]')) > 0
+_contains_any_case tags "x" => strpos(lower("articles"."tags"::text), lower('x')) > 0
+_contains_any_case tags 5 => strpos(lower("articles"."tags"::text), lower('5')) > 0
+_contains_any_case tags ["a","b"] => strpos(lower("articles"."tags"::text), lower('["a","b"]')) > 0
+_contains_any_case tags null => strpos(lower("articles"."tags"::text), lower('')) > 0
+_contains_any_case tags true => strpos(lower("articles"."tags"::text), lower('true')) > 0
+_contains_any_case tags false => strpos(lower("articles"."tags"::text), lower('false')) > 0
+_contains_any_case tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_contains_any_case tags [1,2] => strpos(lower("articles"."tags"::text), lower('[1,2]')) > 0
+_contains_any_case tags [] => strpos(lower("articles"."tags"::text), lower('[]')) > 0
+_contains_any_case live "x" => strpos(lower("articles"."live"::text), lower('x')) > 0
+_contains_any_case live 5 => strpos(lower("articles"."live"::text), lower('5')) > 0
+_contains_any_case live ["a","b"] => strpos(lower("articles"."live"::text), lower('["a","b"]')) > 0
+_contains_any_case live null => strpos(lower("articles"."live"::text), lower('')) > 0
+_contains_any_case live true => strpos(lower("articles"."live"::text), lower('true')) > 0
+_contains_any_case live false => strpos(lower("articles"."live"::text), lower('false')) > 0
+_contains_any_case live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_contains_any_case live [1,2] => strpos(lower("articles"."live"::text), lower('[1,2]')) > 0
+_contains_any_case live [] => strpos(lower("articles"."live"::text), lower('[]')) > 0
+_not_contains_any_case status "x" => "articles"."status" IS NULL OR (NOT (strpos(lower("articles"."status"::text), lower('x')) > 0))
+_not_contains_any_case status 5 => "articles"."status" IS NULL OR (NOT (strpos(lower("articles"."status"::text), lower('5')) > 0))
+_not_contains_any_case status ["a","b"] => "articles"."status" IS NULL OR (NOT (strpos(lower("articles"."status"::text), lower('["a","b"]')) > 0))
+_not_contains_any_case status null => "articles"."status" IS NULL OR (NOT (strpos(lower("articles"."status"::text), lower('')) > 0))
+_not_contains_any_case status true => "articles"."status" IS NULL OR (NOT (strpos(lower("articles"."status"::text), lower('true')) > 0))
+_not_contains_any_case status false => "articles"."status" IS NULL OR (NOT (strpos(lower("articles"."status"::text), lower('false')) > 0))
+_not_contains_any_case status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_not_contains_any_case status [1,2] => "articles"."status" IS NULL OR (NOT (strpos(lower("articles"."status"::text), lower('[1,2]')) > 0))
+_not_contains_any_case status [] => "articles"."status" IS NULL OR (NOT (strpos(lower("articles"."status"::text), lower('[]')) > 0))
+_not_contains_any_case views "x" => "articles"."views" IS NULL OR (NOT (strpos(lower("articles"."views"::text), lower('x')) > 0))
+_not_contains_any_case views 5 => "articles"."views" IS NULL OR (NOT (strpos(lower("articles"."views"::text), lower('5')) > 0))
+_not_contains_any_case views ["a","b"] => "articles"."views" IS NULL OR (NOT (strpos(lower("articles"."views"::text), lower('["a","b"]')) > 0))
+_not_contains_any_case views null => "articles"."views" IS NULL OR (NOT (strpos(lower("articles"."views"::text), lower('')) > 0))
+_not_contains_any_case views true => "articles"."views" IS NULL OR (NOT (strpos(lower("articles"."views"::text), lower('true')) > 0))
+_not_contains_any_case views false => "articles"."views" IS NULL OR (NOT (strpos(lower("articles"."views"::text), lower('false')) > 0))
+_not_contains_any_case views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_not_contains_any_case views [1,2] => "articles"."views" IS NULL OR (NOT (strpos(lower("articles"."views"::text), lower('[1,2]')) > 0))
+_not_contains_any_case views [] => "articles"."views" IS NULL OR (NOT (strpos(lower("articles"."views"::text), lower('[]')) > 0))
+_not_contains_any_case tags "x" => "articles"."tags" IS NULL OR (NOT (strpos(lower("articles"."tags"::text), lower('x')) > 0))
+_not_contains_any_case tags 5 => "articles"."tags" IS NULL OR (NOT (strpos(lower("articles"."tags"::text), lower('5')) > 0))
+_not_contains_any_case tags ["a","b"] => "articles"."tags" IS NULL OR (NOT (strpos(lower("articles"."tags"::text), lower('["a","b"]')) > 0))
+_not_contains_any_case tags null => "articles"."tags" IS NULL OR (NOT (strpos(lower("articles"."tags"::text), lower('')) > 0))
+_not_contains_any_case tags true => "articles"."tags" IS NULL OR (NOT (strpos(lower("articles"."tags"::text), lower('true')) > 0))
+_not_contains_any_case tags false => "articles"."tags" IS NULL OR (NOT (strpos(lower("articles"."tags"::text), lower('false')) > 0))
+_not_contains_any_case tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_not_contains_any_case tags [1,2] => "articles"."tags" IS NULL OR (NOT (strpos(lower("articles"."tags"::text), lower('[1,2]')) > 0))
+_not_contains_any_case tags [] => "articles"."tags" IS NULL OR (NOT (strpos(lower("articles"."tags"::text), lower('[]')) > 0))
+_not_contains_any_case live "x" => "articles"."live" IS NULL OR (NOT (strpos(lower("articles"."live"::text), lower('x')) > 0))
+_not_contains_any_case live 5 => "articles"."live" IS NULL OR (NOT (strpos(lower("articles"."live"::text), lower('5')) > 0))
+_not_contains_any_case live ["a","b"] => "articles"."live" IS NULL OR (NOT (strpos(lower("articles"."live"::text), lower('["a","b"]')) > 0))
+_not_contains_any_case live null => "articles"."live" IS NULL OR (NOT (strpos(lower("articles"."live"::text), lower('')) > 0))
+_not_contains_any_case live true => "articles"."live" IS NULL OR (NOT (strpos(lower("articles"."live"::text), lower('true')) > 0))
+_not_contains_any_case live false => "articles"."live" IS NULL OR (NOT (strpos(lower("articles"."live"::text), lower('false')) > 0))
+_not_contains_any_case live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_not_contains_any_case live [1,2] => "articles"."live" IS NULL OR (NOT (strpos(lower("articles"."live"::text), lower('[1,2]')) > 0))
+_not_contains_any_case live [] => "articles"."live" IS NULL OR (NOT (strpos(lower("articles"."live"::text), lower('[]')) > 0))
+_starts_with status "x" => left("articles"."status"::text, length('x')) = 'x'
+_starts_with status 5 => left("articles"."status"::text, length('5')) = '5'
+_starts_with status ["a","b"] => left("articles"."status"::text, length('["a","b"]')) = '["a","b"]'
+_starts_with status null => left("articles"."status"::text, length('')) = ''
+_starts_with status true => left("articles"."status"::text, length('true')) = 'true'
+_starts_with status false => left("articles"."status"::text, length('false')) = 'false'
+_starts_with status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_starts_with status [1,2] => left("articles"."status"::text, length('[1,2]')) = '[1,2]'
+_starts_with status [] => left("articles"."status"::text, length('[]')) = '[]'
+_starts_with views "x" => left("articles"."views"::text, length('x')) = 'x'
+_starts_with views 5 => left("articles"."views"::text, length('5')) = '5'
+_starts_with views ["a","b"] => left("articles"."views"::text, length('["a","b"]')) = '["a","b"]'
+_starts_with views null => left("articles"."views"::text, length('')) = ''
+_starts_with views true => left("articles"."views"::text, length('true')) = 'true'
+_starts_with views false => left("articles"."views"::text, length('false')) = 'false'
+_starts_with views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_starts_with views [1,2] => left("articles"."views"::text, length('[1,2]')) = '[1,2]'
+_starts_with views [] => left("articles"."views"::text, length('[]')) = '[]'
+_starts_with tags "x" => left("articles"."tags"::text, length('x')) = 'x'
+_starts_with tags 5 => left("articles"."tags"::text, length('5')) = '5'
+_starts_with tags ["a","b"] => left("articles"."tags"::text, length('["a","b"]')) = '["a","b"]'
+_starts_with tags null => left("articles"."tags"::text, length('')) = ''
+_starts_with tags true => left("articles"."tags"::text, length('true')) = 'true'
+_starts_with tags false => left("articles"."tags"::text, length('false')) = 'false'
+_starts_with tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_starts_with tags [1,2] => left("articles"."tags"::text, length('[1,2]')) = '[1,2]'
+_starts_with tags [] => left("articles"."tags"::text, length('[]')) = '[]'
+_starts_with live "x" => left("articles"."live"::text, length('x')) = 'x'
+_starts_with live 5 => left("articles"."live"::text, length('5')) = '5'
+_starts_with live ["a","b"] => left("articles"."live"::text, length('["a","b"]')) = '["a","b"]'
+_starts_with live null => left("articles"."live"::text, length('')) = ''
+_starts_with live true => left("articles"."live"::text, length('true')) = 'true'
+_starts_with live false => left("articles"."live"::text, length('false')) = 'false'
+_starts_with live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_starts_with live [1,2] => left("articles"."live"::text, length('[1,2]')) = '[1,2]'
+_starts_with live [] => left("articles"."live"::text, length('[]')) = '[]'
+_not_starts_with status "x" => "articles"."status" IS NULL OR (NOT (left("articles"."status"::text, length('x')) = 'x'))
+_not_starts_with status 5 => "articles"."status" IS NULL OR (NOT (left("articles"."status"::text, length('5')) = '5'))
+_not_starts_with status ["a","b"] => "articles"."status" IS NULL OR (NOT (left("articles"."status"::text, length('["a","b"]')) = '["a","b"]'))
+_not_starts_with status null => "articles"."status" IS NULL OR (NOT (left("articles"."status"::text, length('')) = ''))
+_not_starts_with status true => "articles"."status" IS NULL OR (NOT (left("articles"."status"::text, length('true')) = 'true'))
+_not_starts_with status false => "articles"."status" IS NULL OR (NOT (left("articles"."status"::text, length('false')) = 'false'))
+_not_starts_with status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_not_starts_with status [1,2] => "articles"."status" IS NULL OR (NOT (left("articles"."status"::text, length('[1,2]')) = '[1,2]'))
+_not_starts_with status [] => "articles"."status" IS NULL OR (NOT (left("articles"."status"::text, length('[]')) = '[]'))
+_not_starts_with views "x" => "articles"."views" IS NULL OR (NOT (left("articles"."views"::text, length('x')) = 'x'))
+_not_starts_with views 5 => "articles"."views" IS NULL OR (NOT (left("articles"."views"::text, length('5')) = '5'))
+_not_starts_with views ["a","b"] => "articles"."views" IS NULL OR (NOT (left("articles"."views"::text, length('["a","b"]')) = '["a","b"]'))
+_not_starts_with views null => "articles"."views" IS NULL OR (NOT (left("articles"."views"::text, length('')) = ''))
+_not_starts_with views true => "articles"."views" IS NULL OR (NOT (left("articles"."views"::text, length('true')) = 'true'))
+_not_starts_with views false => "articles"."views" IS NULL OR (NOT (left("articles"."views"::text, length('false')) = 'false'))
+_not_starts_with views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_not_starts_with views [1,2] => "articles"."views" IS NULL OR (NOT (left("articles"."views"::text, length('[1,2]')) = '[1,2]'))
+_not_starts_with views [] => "articles"."views" IS NULL OR (NOT (left("articles"."views"::text, length('[]')) = '[]'))
+_not_starts_with tags "x" => "articles"."tags" IS NULL OR (NOT (left("articles"."tags"::text, length('x')) = 'x'))
+_not_starts_with tags 5 => "articles"."tags" IS NULL OR (NOT (left("articles"."tags"::text, length('5')) = '5'))
+_not_starts_with tags ["a","b"] => "articles"."tags" IS NULL OR (NOT (left("articles"."tags"::text, length('["a","b"]')) = '["a","b"]'))
+_not_starts_with tags null => "articles"."tags" IS NULL OR (NOT (left("articles"."tags"::text, length('')) = ''))
+_not_starts_with tags true => "articles"."tags" IS NULL OR (NOT (left("articles"."tags"::text, length('true')) = 'true'))
+_not_starts_with tags false => "articles"."tags" IS NULL OR (NOT (left("articles"."tags"::text, length('false')) = 'false'))
+_not_starts_with tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_not_starts_with tags [1,2] => "articles"."tags" IS NULL OR (NOT (left("articles"."tags"::text, length('[1,2]')) = '[1,2]'))
+_not_starts_with tags [] => "articles"."tags" IS NULL OR (NOT (left("articles"."tags"::text, length('[]')) = '[]'))
+_not_starts_with live "x" => "articles"."live" IS NULL OR (NOT (left("articles"."live"::text, length('x')) = 'x'))
+_not_starts_with live 5 => "articles"."live" IS NULL OR (NOT (left("articles"."live"::text, length('5')) = '5'))
+_not_starts_with live ["a","b"] => "articles"."live" IS NULL OR (NOT (left("articles"."live"::text, length('["a","b"]')) = '["a","b"]'))
+_not_starts_with live null => "articles"."live" IS NULL OR (NOT (left("articles"."live"::text, length('')) = ''))
+_not_starts_with live true => "articles"."live" IS NULL OR (NOT (left("articles"."live"::text, length('true')) = 'true'))
+_not_starts_with live false => "articles"."live" IS NULL OR (NOT (left("articles"."live"::text, length('false')) = 'false'))
+_not_starts_with live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_not_starts_with live [1,2] => "articles"."live" IS NULL OR (NOT (left("articles"."live"::text, length('[1,2]')) = '[1,2]'))
+_not_starts_with live [] => "articles"."live" IS NULL OR (NOT (left("articles"."live"::text, length('[]')) = '[]'))
+_starts_with_any_case status "x" => left(lower("articles"."status"::text), length('x')) = lower('x')
+_starts_with_any_case status 5 => left(lower("articles"."status"::text), length('5')) = lower('5')
+_starts_with_any_case status ["a","b"] => left(lower("articles"."status"::text), length('["a","b"]')) = lower('["a","b"]')
+_starts_with_any_case status null => left(lower("articles"."status"::text), length('')) = lower('')
+_starts_with_any_case status true => left(lower("articles"."status"::text), length('true')) = lower('true')
+_starts_with_any_case status false => left(lower("articles"."status"::text), length('false')) = lower('false')
+_starts_with_any_case status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_starts_with_any_case status [1,2] => left(lower("articles"."status"::text), length('[1,2]')) = lower('[1,2]')
+_starts_with_any_case status [] => left(lower("articles"."status"::text), length('[]')) = lower('[]')
+_starts_with_any_case views "x" => left(lower("articles"."views"::text), length('x')) = lower('x')
+_starts_with_any_case views 5 => left(lower("articles"."views"::text), length('5')) = lower('5')
+_starts_with_any_case views ["a","b"] => left(lower("articles"."views"::text), length('["a","b"]')) = lower('["a","b"]')
+_starts_with_any_case views null => left(lower("articles"."views"::text), length('')) = lower('')
+_starts_with_any_case views true => left(lower("articles"."views"::text), length('true')) = lower('true')
+_starts_with_any_case views false => left(lower("articles"."views"::text), length('false')) = lower('false')
+_starts_with_any_case views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_starts_with_any_case views [1,2] => left(lower("articles"."views"::text), length('[1,2]')) = lower('[1,2]')
+_starts_with_any_case views [] => left(lower("articles"."views"::text), length('[]')) = lower('[]')
+_starts_with_any_case tags "x" => left(lower("articles"."tags"::text), length('x')) = lower('x')
+_starts_with_any_case tags 5 => left(lower("articles"."tags"::text), length('5')) = lower('5')
+_starts_with_any_case tags ["a","b"] => left(lower("articles"."tags"::text), length('["a","b"]')) = lower('["a","b"]')
+_starts_with_any_case tags null => left(lower("articles"."tags"::text), length('')) = lower('')
+_starts_with_any_case tags true => left(lower("articles"."tags"::text), length('true')) = lower('true')
+_starts_with_any_case tags false => left(lower("articles"."tags"::text), length('false')) = lower('false')
+_starts_with_any_case tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_starts_with_any_case tags [1,2] => left(lower("articles"."tags"::text), length('[1,2]')) = lower('[1,2]')
+_starts_with_any_case tags [] => left(lower("articles"."tags"::text), length('[]')) = lower('[]')
+_starts_with_any_case live "x" => left(lower("articles"."live"::text), length('x')) = lower('x')
+_starts_with_any_case live 5 => left(lower("articles"."live"::text), length('5')) = lower('5')
+_starts_with_any_case live ["a","b"] => left(lower("articles"."live"::text), length('["a","b"]')) = lower('["a","b"]')
+_starts_with_any_case live null => left(lower("articles"."live"::text), length('')) = lower('')
+_starts_with_any_case live true => left(lower("articles"."live"::text), length('true')) = lower('true')
+_starts_with_any_case live false => left(lower("articles"."live"::text), length('false')) = lower('false')
+_starts_with_any_case live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_starts_with_any_case live [1,2] => left(lower("articles"."live"::text), length('[1,2]')) = lower('[1,2]')
+_starts_with_any_case live [] => left(lower("articles"."live"::text), length('[]')) = lower('[]')
+_ends_with status "x" => right("articles"."status"::text, length('x')) = 'x'
+_ends_with status 5 => right("articles"."status"::text, length('5')) = '5'
+_ends_with status ["a","b"] => right("articles"."status"::text, length('["a","b"]')) = '["a","b"]'
+_ends_with status null => right("articles"."status"::text, length('')) = ''
+_ends_with status true => right("articles"."status"::text, length('true')) = 'true'
+_ends_with status false => right("articles"."status"::text, length('false')) = 'false'
+_ends_with status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_ends_with status [1,2] => right("articles"."status"::text, length('[1,2]')) = '[1,2]'
+_ends_with status [] => right("articles"."status"::text, length('[]')) = '[]'
+_ends_with views "x" => right("articles"."views"::text, length('x')) = 'x'
+_ends_with views 5 => right("articles"."views"::text, length('5')) = '5'
+_ends_with views ["a","b"] => right("articles"."views"::text, length('["a","b"]')) = '["a","b"]'
+_ends_with views null => right("articles"."views"::text, length('')) = ''
+_ends_with views true => right("articles"."views"::text, length('true')) = 'true'
+_ends_with views false => right("articles"."views"::text, length('false')) = 'false'
+_ends_with views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_ends_with views [1,2] => right("articles"."views"::text, length('[1,2]')) = '[1,2]'
+_ends_with views [] => right("articles"."views"::text, length('[]')) = '[]'
+_ends_with tags "x" => right("articles"."tags"::text, length('x')) = 'x'
+_ends_with tags 5 => right("articles"."tags"::text, length('5')) = '5'
+_ends_with tags ["a","b"] => right("articles"."tags"::text, length('["a","b"]')) = '["a","b"]'
+_ends_with tags null => right("articles"."tags"::text, length('')) = ''
+_ends_with tags true => right("articles"."tags"::text, length('true')) = 'true'
+_ends_with tags false => right("articles"."tags"::text, length('false')) = 'false'
+_ends_with tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_ends_with tags [1,2] => right("articles"."tags"::text, length('[1,2]')) = '[1,2]'
+_ends_with tags [] => right("articles"."tags"::text, length('[]')) = '[]'
+_ends_with live "x" => right("articles"."live"::text, length('x')) = 'x'
+_ends_with live 5 => right("articles"."live"::text, length('5')) = '5'
+_ends_with live ["a","b"] => right("articles"."live"::text, length('["a","b"]')) = '["a","b"]'
+_ends_with live null => right("articles"."live"::text, length('')) = ''
+_ends_with live true => right("articles"."live"::text, length('true')) = 'true'
+_ends_with live false => right("articles"."live"::text, length('false')) = 'false'
+_ends_with live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_ends_with live [1,2] => right("articles"."live"::text, length('[1,2]')) = '[1,2]'
+_ends_with live [] => right("articles"."live"::text, length('[]')) = '[]'
+_not_ends_with status "x" => "articles"."status" IS NULL OR (NOT (right("articles"."status"::text, length('x')) = 'x'))
+_not_ends_with status 5 => "articles"."status" IS NULL OR (NOT (right("articles"."status"::text, length('5')) = '5'))
+_not_ends_with status ["a","b"] => "articles"."status" IS NULL OR (NOT (right("articles"."status"::text, length('["a","b"]')) = '["a","b"]'))
+_not_ends_with status null => "articles"."status" IS NULL OR (NOT (right("articles"."status"::text, length('')) = ''))
+_not_ends_with status true => "articles"."status" IS NULL OR (NOT (right("articles"."status"::text, length('true')) = 'true'))
+_not_ends_with status false => "articles"."status" IS NULL OR (NOT (right("articles"."status"::text, length('false')) = 'false'))
+_not_ends_with status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_not_ends_with status [1,2] => "articles"."status" IS NULL OR (NOT (right("articles"."status"::text, length('[1,2]')) = '[1,2]'))
+_not_ends_with status [] => "articles"."status" IS NULL OR (NOT (right("articles"."status"::text, length('[]')) = '[]'))
+_not_ends_with views "x" => "articles"."views" IS NULL OR (NOT (right("articles"."views"::text, length('x')) = 'x'))
+_not_ends_with views 5 => "articles"."views" IS NULL OR (NOT (right("articles"."views"::text, length('5')) = '5'))
+_not_ends_with views ["a","b"] => "articles"."views" IS NULL OR (NOT (right("articles"."views"::text, length('["a","b"]')) = '["a","b"]'))
+_not_ends_with views null => "articles"."views" IS NULL OR (NOT (right("articles"."views"::text, length('')) = ''))
+_not_ends_with views true => "articles"."views" IS NULL OR (NOT (right("articles"."views"::text, length('true')) = 'true'))
+_not_ends_with views false => "articles"."views" IS NULL OR (NOT (right("articles"."views"::text, length('false')) = 'false'))
+_not_ends_with views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_not_ends_with views [1,2] => "articles"."views" IS NULL OR (NOT (right("articles"."views"::text, length('[1,2]')) = '[1,2]'))
+_not_ends_with views [] => "articles"."views" IS NULL OR (NOT (right("articles"."views"::text, length('[]')) = '[]'))
+_not_ends_with tags "x" => "articles"."tags" IS NULL OR (NOT (right("articles"."tags"::text, length('x')) = 'x'))
+_not_ends_with tags 5 => "articles"."tags" IS NULL OR (NOT (right("articles"."tags"::text, length('5')) = '5'))
+_not_ends_with tags ["a","b"] => "articles"."tags" IS NULL OR (NOT (right("articles"."tags"::text, length('["a","b"]')) = '["a","b"]'))
+_not_ends_with tags null => "articles"."tags" IS NULL OR (NOT (right("articles"."tags"::text, length('')) = ''))
+_not_ends_with tags true => "articles"."tags" IS NULL OR (NOT (right("articles"."tags"::text, length('true')) = 'true'))
+_not_ends_with tags false => "articles"."tags" IS NULL OR (NOT (right("articles"."tags"::text, length('false')) = 'false'))
+_not_ends_with tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_not_ends_with tags [1,2] => "articles"."tags" IS NULL OR (NOT (right("articles"."tags"::text, length('[1,2]')) = '[1,2]'))
+_not_ends_with tags [] => "articles"."tags" IS NULL OR (NOT (right("articles"."tags"::text, length('[]')) = '[]'))
+_not_ends_with live "x" => "articles"."live" IS NULL OR (NOT (right("articles"."live"::text, length('x')) = 'x'))
+_not_ends_with live 5 => "articles"."live" IS NULL OR (NOT (right("articles"."live"::text, length('5')) = '5'))
+_not_ends_with live ["a","b"] => "articles"."live" IS NULL OR (NOT (right("articles"."live"::text, length('["a","b"]')) = '["a","b"]'))
+_not_ends_with live null => "articles"."live" IS NULL OR (NOT (right("articles"."live"::text, length('')) = ''))
+_not_ends_with live true => "articles"."live" IS NULL OR (NOT (right("articles"."live"::text, length('true')) = 'true'))
+_not_ends_with live false => "articles"."live" IS NULL OR (NOT (right("articles"."live"::text, length('false')) = 'false'))
+_not_ends_with live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_not_ends_with live [1,2] => "articles"."live" IS NULL OR (NOT (right("articles"."live"::text, length('[1,2]')) = '[1,2]'))
+_not_ends_with live [] => "articles"."live" IS NULL OR (NOT (right("articles"."live"::text, length('[]')) = '[]'))
+_ends_with_any_case status "x" => right(lower("articles"."status"::text), length('x')) = lower('x')
+_ends_with_any_case status 5 => right(lower("articles"."status"::text), length('5')) = lower('5')
+_ends_with_any_case status ["a","b"] => right(lower("articles"."status"::text), length('["a","b"]')) = lower('["a","b"]')
+_ends_with_any_case status null => right(lower("articles"."status"::text), length('')) = lower('')
+_ends_with_any_case status true => right(lower("articles"."status"::text), length('true')) = lower('true')
+_ends_with_any_case status false => right(lower("articles"."status"::text), length('false')) = lower('false')
+_ends_with_any_case status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_ends_with_any_case status [1,2] => right(lower("articles"."status"::text), length('[1,2]')) = lower('[1,2]')
+_ends_with_any_case status [] => right(lower("articles"."status"::text), length('[]')) = lower('[]')
+_ends_with_any_case views "x" => right(lower("articles"."views"::text), length('x')) = lower('x')
+_ends_with_any_case views 5 => right(lower("articles"."views"::text), length('5')) = lower('5')
+_ends_with_any_case views ["a","b"] => right(lower("articles"."views"::text), length('["a","b"]')) = lower('["a","b"]')
+_ends_with_any_case views null => right(lower("articles"."views"::text), length('')) = lower('')
+_ends_with_any_case views true => right(lower("articles"."views"::text), length('true')) = lower('true')
+_ends_with_any_case views false => right(lower("articles"."views"::text), length('false')) = lower('false')
+_ends_with_any_case views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_ends_with_any_case views [1,2] => right(lower("articles"."views"::text), length('[1,2]')) = lower('[1,2]')
+_ends_with_any_case views [] => right(lower("articles"."views"::text), length('[]')) = lower('[]')
+_ends_with_any_case tags "x" => right(lower("articles"."tags"::text), length('x')) = lower('x')
+_ends_with_any_case tags 5 => right(lower("articles"."tags"::text), length('5')) = lower('5')
+_ends_with_any_case tags ["a","b"] => right(lower("articles"."tags"::text), length('["a","b"]')) = lower('["a","b"]')
+_ends_with_any_case tags null => right(lower("articles"."tags"::text), length('')) = lower('')
+_ends_with_any_case tags true => right(lower("articles"."tags"::text), length('true')) = lower('true')
+_ends_with_any_case tags false => right(lower("articles"."tags"::text), length('false')) = lower('false')
+_ends_with_any_case tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_ends_with_any_case tags [1,2] => right(lower("articles"."tags"::text), length('[1,2]')) = lower('[1,2]')
+_ends_with_any_case tags [] => right(lower("articles"."tags"::text), length('[]')) = lower('[]')
+_ends_with_any_case live "x" => right(lower("articles"."live"::text), length('x')) = lower('x')
+_ends_with_any_case live 5 => right(lower("articles"."live"::text), length('5')) = lower('5')
+_ends_with_any_case live ["a","b"] => right(lower("articles"."live"::text), length('["a","b"]')) = lower('["a","b"]')
+_ends_with_any_case live null => right(lower("articles"."live"::text), length('')) = lower('')
+_ends_with_any_case live true => right(lower("articles"."live"::text), length('true')) = lower('true')
+_ends_with_any_case live false => right(lower("articles"."live"::text), length('false')) = lower('false')
+_ends_with_any_case live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_ends_with_any_case live [1,2] => right(lower("articles"."live"::text), length('[1,2]')) = lower('[1,2]')
+_ends_with_any_case live [] => right(lower("articles"."live"::text), length('[]')) = lower('[]')
+_eq_any_case status "x" => lower("articles"."status"::text) = lower('x')
+_eq_any_case status 5 => lower("articles"."status"::text) = lower('5')
+_eq_any_case status ["a","b"] => lower("articles"."status"::text) = lower('["a","b"]')
+_eq_any_case status null => lower("articles"."status"::text) = lower('')
+_eq_any_case status true => lower("articles"."status"::text) = lower('true')
+_eq_any_case status false => lower("articles"."status"::text) = lower('false')
+_eq_any_case status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_eq_any_case status [1,2] => lower("articles"."status"::text) = lower('[1,2]')
+_eq_any_case status [] => lower("articles"."status"::text) = lower('[]')
+_eq_any_case views "x" => lower("articles"."views"::text) = lower('x')
+_eq_any_case views 5 => lower("articles"."views"::text) = lower('5')
+_eq_any_case views ["a","b"] => lower("articles"."views"::text) = lower('["a","b"]')
+_eq_any_case views null => lower("articles"."views"::text) = lower('')
+_eq_any_case views true => lower("articles"."views"::text) = lower('true')
+_eq_any_case views false => lower("articles"."views"::text) = lower('false')
+_eq_any_case views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_eq_any_case views [1,2] => lower("articles"."views"::text) = lower('[1,2]')
+_eq_any_case views [] => lower("articles"."views"::text) = lower('[]')
+_eq_any_case tags "x" => lower("articles"."tags"::text) = lower('x')
+_eq_any_case tags 5 => lower("articles"."tags"::text) = lower('5')
+_eq_any_case tags ["a","b"] => lower("articles"."tags"::text) = lower('["a","b"]')
+_eq_any_case tags null => lower("articles"."tags"::text) = lower('')
+_eq_any_case tags true => lower("articles"."tags"::text) = lower('true')
+_eq_any_case tags false => lower("articles"."tags"::text) = lower('false')
+_eq_any_case tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_eq_any_case tags [1,2] => lower("articles"."tags"::text) = lower('[1,2]')
+_eq_any_case tags [] => lower("articles"."tags"::text) = lower('[]')
+_eq_any_case live "x" => lower("articles"."live"::text) = lower('x')
+_eq_any_case live 5 => lower("articles"."live"::text) = lower('5')
+_eq_any_case live ["a","b"] => lower("articles"."live"::text) = lower('["a","b"]')
+_eq_any_case live null => lower("articles"."live"::text) = lower('')
+_eq_any_case live true => lower("articles"."live"::text) = lower('true')
+_eq_any_case live false => lower("articles"."live"::text) = lower('false')
+_eq_any_case live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_eq_any_case live [1,2] => lower("articles"."live"::text) = lower('[1,2]')
+_eq_any_case live [] => lower("articles"."live"::text) = lower('[]')
+_neq_any_case status "x" => "articles"."status" IS NULL OR (NOT (lower("articles"."status"::text) = lower('x')))
+_neq_any_case status 5 => "articles"."status" IS NULL OR (NOT (lower("articles"."status"::text) = lower('5')))
+_neq_any_case status ["a","b"] => "articles"."status" IS NULL OR (NOT (lower("articles"."status"::text) = lower('["a","b"]')))
+_neq_any_case status null => "articles"."status" IS NULL OR (NOT (lower("articles"."status"::text) = lower('')))
+_neq_any_case status true => "articles"."status" IS NULL OR (NOT (lower("articles"."status"::text) = lower('true')))
+_neq_any_case status false => "articles"."status" IS NULL OR (NOT (lower("articles"."status"::text) = lower('false')))
+_neq_any_case status {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_neq_any_case status [1,2] => "articles"."status" IS NULL OR (NOT (lower("articles"."status"::text) = lower('[1,2]')))
+_neq_any_case status [] => "articles"."status" IS NULL OR (NOT (lower("articles"."status"::text) = lower('[]')))
+_neq_any_case views "x" => "articles"."views" IS NULL OR (NOT (lower("articles"."views"::text) = lower('x')))
+_neq_any_case views 5 => "articles"."views" IS NULL OR (NOT (lower("articles"."views"::text) = lower('5')))
+_neq_any_case views ["a","b"] => "articles"."views" IS NULL OR (NOT (lower("articles"."views"::text) = lower('["a","b"]')))
+_neq_any_case views null => "articles"."views" IS NULL OR (NOT (lower("articles"."views"::text) = lower('')))
+_neq_any_case views true => "articles"."views" IS NULL OR (NOT (lower("articles"."views"::text) = lower('true')))
+_neq_any_case views false => "articles"."views" IS NULL OR (NOT (lower("articles"."views"::text) = lower('false')))
+_neq_any_case views {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_neq_any_case views [1,2] => "articles"."views" IS NULL OR (NOT (lower("articles"."views"::text) = lower('[1,2]')))
+_neq_any_case views [] => "articles"."views" IS NULL OR (NOT (lower("articles"."views"::text) = lower('[]')))
+_neq_any_case tags "x" => "articles"."tags" IS NULL OR (NOT (lower("articles"."tags"::text) = lower('x')))
+_neq_any_case tags 5 => "articles"."tags" IS NULL OR (NOT (lower("articles"."tags"::text) = lower('5')))
+_neq_any_case tags ["a","b"] => "articles"."tags" IS NULL OR (NOT (lower("articles"."tags"::text) = lower('["a","b"]')))
+_neq_any_case tags null => "articles"."tags" IS NULL OR (NOT (lower("articles"."tags"::text) = lower('')))
+_neq_any_case tags true => "articles"."tags" IS NULL OR (NOT (lower("articles"."tags"::text) = lower('true')))
+_neq_any_case tags false => "articles"."tags" IS NULL OR (NOT (lower("articles"."tags"::text) = lower('false')))
+_neq_any_case tags {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_neq_any_case tags [1,2] => "articles"."tags" IS NULL OR (NOT (lower("articles"."tags"::text) = lower('[1,2]')))
+_neq_any_case tags [] => "articles"."tags" IS NULL OR (NOT (lower("articles"."tags"::text) = lower('[]')))
+_neq_any_case live "x" => "articles"."live" IS NULL OR (NOT (lower("articles"."live"::text) = lower('x')))
+_neq_any_case live 5 => "articles"."live" IS NULL OR (NOT (lower("articles"."live"::text) = lower('5')))
+_neq_any_case live ["a","b"] => "articles"."live" IS NULL OR (NOT (lower("articles"."live"::text) = lower('["a","b"]')))
+_neq_any_case live null => "articles"."live" IS NULL OR (NOT (lower("articles"."live"::text) = lower('')))
+_neq_any_case live true => "articles"."live" IS NULL OR (NOT (lower("articles"."live"::text) = lower('true')))
+_neq_any_case live false => "articles"."live" IS NULL OR (NOT (lower("articles"."live"::text) = lower('false')))
+_neq_any_case live {"_fn":"auth.roles"} => REFUSED auth.roles() is a list; use it with _in or _not_in.
+_neq_any_case live [1,2] => "articles"."live" IS NULL OR (NOT (lower("articles"."live"::text) = lower('[1,2]')))
+_neq_any_case live [] => "articles"."live" IS NULL OR (NOT (lower("articles"."live"::text) = lower('[]')))
+_bogus status "x" => REFUSED Unknown filter operator "_bogus".
+_bogus status 5 => REFUSED Unknown filter operator "_bogus".
+_bogus status ["a","b"] => REFUSED Unknown filter operator "_bogus".
+_bogus status null => REFUSED Unknown filter operator "_bogus".
+_bogus status true => REFUSED Unknown filter operator "_bogus".
+_bogus status false => REFUSED Unknown filter operator "_bogus".
+_bogus status {"_fn":"auth.roles"} => REFUSED Unknown filter operator "_bogus".
+_bogus status [1,2] => REFUSED Unknown filter operator "_bogus".
+_bogus status [] => REFUSED Unknown filter operator "_bogus".
+_bogus views "x" => REFUSED Unknown filter operator "_bogus".
+_bogus views 5 => REFUSED Unknown filter operator "_bogus".
+_bogus views ["a","b"] => REFUSED Unknown filter operator "_bogus".
+_bogus views null => REFUSED Unknown filter operator "_bogus".
+_bogus views true => REFUSED Unknown filter operator "_bogus".
+_bogus views false => REFUSED Unknown filter operator "_bogus".
+_bogus views {"_fn":"auth.roles"} => REFUSED Unknown filter operator "_bogus".
+_bogus views [1,2] => REFUSED Unknown filter operator "_bogus".
+_bogus views [] => REFUSED Unknown filter operator "_bogus".
+_bogus tags "x" => REFUSED Unknown filter operator "_bogus".
+_bogus tags 5 => REFUSED Unknown filter operator "_bogus".
+_bogus tags ["a","b"] => REFUSED Unknown filter operator "_bogus".
+_bogus tags null => REFUSED Unknown filter operator "_bogus".
+_bogus tags true => REFUSED Unknown filter operator "_bogus".
+_bogus tags false => REFUSED Unknown filter operator "_bogus".
+_bogus tags {"_fn":"auth.roles"} => REFUSED Unknown filter operator "_bogus".
+_bogus tags [1,2] => REFUSED Unknown filter operator "_bogus".
+_bogus tags [] => REFUSED Unknown filter operator "_bogus".
+_bogus live "x" => REFUSED Unknown filter operator "_bogus".
+_bogus live 5 => REFUSED Unknown filter operator "_bogus".
+_bogus live ["a","b"] => REFUSED Unknown filter operator "_bogus".
+_bogus live null => REFUSED Unknown filter operator "_bogus".
+_bogus live true => REFUSED Unknown filter operator "_bogus".
+_bogus live false => REFUSED Unknown filter operator "_bogus".
+_bogus live {"_fn":"auth.roles"} => REFUSED Unknown filter operator "_bogus".
+_bogus live [1,2] => REFUSED Unknown filter operator "_bogus".
+_bogus live [] => REFUSED Unknown filter operator "_bogus".

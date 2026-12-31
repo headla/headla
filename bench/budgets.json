@@ -1,0 +1,21 @@
+{
+  "about": "Ceilings for bench/run.sh (docs/performance.md). Every number is lower-is-better; a run more than 10 % over a budget fails. They sit about 1.5 times above the first measurements, because the laptop they were measured on slows when hot; lower one when the product gets faster, raise one only with a reason in the pull request. `list_p95_ms` is the list with the index on `status` and `views` (issue #222) and `list_index_ratio` says it must take at most a tenth of the time of `list_scan_p95_ms`, the same list without one.",
+  "budgets": {
+    "binary_mb": 45,
+    "startup_ms": 2000,
+    "idle_rss_mb": 60,
+    "load_rss_mb": 70,
+    "list_scan_p95_ms": 1200,
+    "list_p95_ms": 12,
+    "list_index_ratio": 0.1,
+    "read_p95_ms": 5,
+    "deep_p95_ms": 12,
+    "create_p95_ms": 18,
+    "update_p95_ms": 18,
+    "search_p95_ms": 200,
+    "admin_wasm_gz_kb": 2000,
+    "admin_css_gz_kb": 40,
+    "admin_total_gz_kb": 2400,
+    "first_paint_ms": 150
+  }
+}

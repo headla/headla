@@ -1,0 +1,91 @@
+/* The global search (issue #29): the button of the header, the dialog of the search and the page of all results. The look of a command
+   palette: a wide box on top of the dialog, the hits under it in groups, the keys at the foot. */
+
+/* The header's button looks like a search box: one fixed width, the word in the colour of a field's text (4.5:1), the shortcut in one cap
+   at its end, in the admin's own font, centred on the line of the word (review round 1 of #29). */
+.search-launcher { flex: none; width: 15rem; gap: 0.5rem; justify-content: flex-start; color: var(--gray-7); font-weight: 400; }
+.search-launcher .search-launcher-text { flex: 1; text-align: start; }
+.search-launcher-keys { display: inline-flex; align-items: center; }
+/* Between a phone and a tablet the box gives its room to the buttons after it, which left the window (issue #1023): the word stays, the key caps go. */
+@media (min-width: 601px) and (max-width: 767px) {
+  .header-user { min-width: 0; }
+  .header .search-launcher { flex: 0 1 15rem; min-width: var(--touch, 44px); overflow: hidden; }
+  .header .search-launcher-keys { display: none; }
+}
+/* Every key cap of the search (the header's and the dialog's foot) is one size: 22 px high, the admin's font, the text centred (review round 2). */
+.search-launcher-keys .kbd, .search-dialog-foot .kbd {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; height: 1.375rem; min-width: 1.375rem; padding: 0 0.375rem;
+  border-width: 1px; font-family: inherit; font-size: 0.75rem; font-weight: 600; line-height: 1; color: var(--gray-8); background: var(--gray-1);
+  border-color: var(--gray-4); vertical-align: middle;
+}
+/* A wide window has room for the box in the middle of the bar, where a longer name or e-mail beside it never moves it. */
+@media (min-width: 1280px) {
+  .header .search-launcher { position: absolute; top: 50%; inset-inline-start: 50%; transform: translate(-50%, -50%); }
+  [dir=rtl] .header .search-launcher { transform: translate(50%, -50%); }
+  /* The account keeps to the half of the bar beyond the box (half the bar, less half the box and a gap), so a long address ends in dots and never lies under it (issue #1967). */
+  .header-user { max-width: calc(50% - 8rem); }
+}
+
+.search-overlay { padding-top: 12dvh; }
+.search-dialog { max-width: 38.75rem; display: flex; flex-direction: column; overflow: hidden; }
+.search-dialog-box { display: flex; align-items: center; border-bottom: 1px solid var(--gray-2); }
+.search-dialog-box > svg { inset-inline-start: var(--space-md); }
+.search-dialog-box .input { flex: 1; height: 3.25rem; border: 0; border-radius: 0; padding-inline-start: 2.875rem; font-size: 1rem; background: transparent; }
+.search-dialog-box .input:focus { box-shadow: none; outline: none; }
+/* The close button is for a phone, where there is no Escape key. */
+.search-dialog-box .search-close { display: none; flex: none; margin-inline-end: 0.25rem; }
+/* Its icon sits in the button, not where the box's search icon is drawn. */
+.search-dialog-box .search-close svg { position: static; transform: none; color: inherit; }
+.search-dialog-box .search-close { color: var(--gray-6); }
+.search-dialog-box .search-close:hover { color: var(--gray-9); }
+.search-dialog-body { padding: 0.375rem; }
+.search-dialog .search-hits { position: relative; max-height: min(56dvh, 28.75rem); overflow-y: auto; }
+.search-note { margin: 0; padding: var(--space-md); text-align: center; }
+.search-dialog-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem var(--space-md); padding: 0.5rem var(--space-md); border-top: 1px solid var(--gray-2); }
+.search-dialog-foot > span { display: inline-flex; align-items: center; gap: 0.25rem; }
+/* "All results" is a light button at the end of the foot; on a phone, where the keys are hidden, it takes the whole row. */
+.search-dialog-all { margin-inline-start: auto; }
+
+.search-group + .search-group { margin-top: 0.375rem; }
+.search-group-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-sm); padding: 0.5rem 0.75rem 0.25rem; }
+.search-group-name { font-size: 0.75rem; font-weight: 600; color: var(--gray-7); text-transform: uppercase; letter-spacing: .03em; }
+.search-group-count { font-variant-numeric: tabular-nums; }
+/* A hit is a link row: the collection's icon, the title (and the matching line) and an arrow at the end. */
+.search-hit {
+  display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.75rem; border-radius: var(--radius-sm); color: inherit; text-decoration: none;
+  min-height: 44px; box-sizing: border-box; cursor: pointer;
+}
+.search-hit > .coll-icon { flex: none; display: inline-flex; }
+.search-hit-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.search-hit-go { flex: none; display: inline-flex; color: var(--gray-5); }
+.search-hit:hover { background: var(--row-hover); }
+.search-hit:hover .search-hit-title { color: var(--primary-text); }
+.search-hit.active { background: var(--primary-light); }
+.search-hit.active .search-hit-go { color: var(--primary-text); }
+.search-hit:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.search-hit-title { font-weight: 500; overflow-wrap: anywhere; }
+.search-hit-line { overflow-wrap: anywhere; }
+.search-hit mark { background: var(--mark); color: inherit; padding: 0; }
+
+/* The page of all results takes the width of the page, as its head does. */
+.search-page-box { margin-bottom: var(--space-md); }
+.search-page-box .input { width: 100%; }
+.search-page-card { padding: 0.375rem; }
+
+@media (max-width: 600px) {
+  /* The header's button is the search icon alone, a 44 px square of the row; its word stays as its name. */
+  .header .search-launcher { width: var(--touch); min-width: var(--touch); justify-content: center; padding: 0; }
+  .header .search-launcher .search-launcher-text { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .header .search-launcher-keys { display: none; }
+  /* The dialog is a sheet from the top edge that ends under its hits; the page stays dimmed below it. */
+  .overlay.search-overlay { padding: 0; align-items: flex-start; }
+  .search-dialog { max-width: none; width: 100%; max-height: 100dvh; border-radius: 0 0 var(--radius-md) var(--radius-md); border: 0; }
+  .search-dialog .search-hits { max-height: none; }
+  .search-dialog-body { flex: 0 1 auto; overflow-y: auto; }
+  .search-dialog-box .search-close { display: inline-flex; align-items: center; justify-content: center; width: var(--touch); height: var(--touch); }
+  .search-dialog-foot > span { display: none; }
+  .search-dialog-foot:not(:has(.search-dialog-all)) { display: none; }
+  .search-dialog-all { flex: 1; margin-inline-start: 0; min-height: var(--touch); }
+  .search-page-box > .search-clear { width: var(--touch); height: var(--touch); inset-inline-end: 0; }
+  .search-page-box.has-clear .input { padding-inline-end: calc(var(--touch) + 0.25rem); }
+}

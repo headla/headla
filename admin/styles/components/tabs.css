@@ -1,0 +1,43 @@
+/* ---------- the shared row of tabs (issue #341): one look for the tabs of a role, of Users and of Jobs and the sections of Settings ----------
+   The common look of tabs (issue #406): a 2 px line under the row, each tab 14 px text in the regular weight with 10 px above and below and
+   16 px on both sides, so every word is centred over its mark; the chosen one keeps the colour of the text and is marked by a 2 px line in
+   the primary colour over the row's line (the review of issue #406 replaced the flush first word and the blue word of issue #341); a
+   hovered one has a light background and a grey line; a disabled one is drawn in a dimmed grey that still reads at 4.5:1. The row's line
+   is an inset shadow, not a border: the row scrolls sideways, which would clip a mark drawn over a border. */
+.tab-row { display: flex; flex-wrap: nowrap; box-shadow: inset 0 -2px 0 var(--gray-3); overflow-x: auto; scrollbar-width: none; }
+.tab-btn { position: relative; flex: none; display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.25rem; padding: var(--space-xs) var(--space-md);
+  border: 0; border-radius: var(--radius-md) var(--radius-md) 0 0; background: transparent; font: inherit; font-size: 0.875rem; line-height: 1; font-weight: 400;
+  white-space: nowrap; color: var(--gray-9); cursor: pointer; }
+.tab-btn::after { content: ""; position: absolute; inset-inline: 0; bottom: 0; height: 2px; background: transparent; }
+@media (hover: hover) {
+  .tab-btn:hover:not(:disabled) { background: var(--gray-0); }
+  .tab-btn:hover:not(:disabled):not(.active)::after { background: var(--gray-3); }
+}
+.tab-btn.active::after { background: var(--primary); }
+.tab-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; border-radius: var(--radius-sm); }
+.tab-btn:disabled { cursor: not-allowed; color: color-mix(in srgb, var(--gray-6), var(--gray-5)); }
+/* On a phone the tabs share the row: 12 px on both sides of each word, so the four tabs of a role still fit 390 px (issue 342: "Details"
+   was cut). */
+@media (max-width: 600px) {
+  .tab-btn { min-height: var(--touch); padding-inline: var(--space-sm); }
+}
+/* On the narrowest phones 8 px, so they fit 360 px too (issue #1334). */
+@media (max-width: 389px) {
+  .tab-btn { padding-inline: 0.5rem; }
+}
+
+/* A row wider than its room scrolls sideways; an edge fades out only while there is more of the row past it, so nothing is faded when the
+   row fits and the first and the last tab show whole once scrolled to (the scroll position drives the fades). */
+@property --tab-fade-start { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --tab-fade-end { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes tab-fades {
+  0% { --tab-fade-start: 0px; --tab-fade-end: 1.5rem; }
+  8% { --tab-fade-start: 1.5rem; }
+  92% { --tab-fade-end: 1.5rem; }
+  100% { --tab-fade-start: 1.5rem; --tab-fade-end: 0px; }
+}
+.tab-row, .settings-nav, .hub-nav {
+  animation: tab-fades linear both; animation-timeline: scroll(self inline);
+  -webkit-mask-image: linear-gradient(to right, transparent, var(--surface) var(--tab-fade-start), var(--surface) calc(100% - var(--tab-fade-end)), transparent);
+  mask-image: linear-gradient(to right, transparent, var(--surface) var(--tab-fade-start), var(--surface) calc(100% - var(--tab-fade-end)), transparent);
+}

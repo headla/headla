@@ -1,0 +1,4 @@
+//! Self-test steps of the activity domain: The activity list.
+//! The modules and the lists of steps are written from the files of this folder at build time (`headla-registry-build`): a new step is a new file here.
+
+include!(concat!(env!("OUT_DIR"), "/steps_activity.rs"));

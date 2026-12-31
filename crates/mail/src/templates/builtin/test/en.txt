@@ -1,0 +1,5 @@
+Subject: {{project}}: test email
+
+Hello,
+
+This is a test email from {{project}}. If you can read it, your email settings work.

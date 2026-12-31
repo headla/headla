@@ -1,0 +1,41 @@
+# Literals the hard-coded text rule finds that are not words for a reader: keyboard key names, header names, CSS class lists and
+# inline styles, example identifiers in placeholders, proper nouns, the sample values of the component gallery, the English fallback of
+# month and weekday names (used only when the browser has no Intl), and diagnostics for developers (the theme contrast check).
+# This list can only shrink: a new text is a `t!("key")`, never an entry here.
+admin/src/api/client.rs: Accept
+admin/src/api/client.rs: Authorization
+admin/src/api/client.rs: Bearer {t}
+admin/src/app/shell/header.rs: Headla
+admin/src/app/title.rs: Headla
+admin/src/components/data/data_table/mod.rs: card flush dt density-{density}{}
+admin/src/components/data/data_table/skeleton.rs: width:{bar_width(row, n)}%
+admin/src/components/data/data_table/tip.rs: Escape
+admin/src/components/inputs/color_input/parse.rs: rgb({r}, {g}, {b})
+admin/src/components/inputs/date_input/grid.rs: PageDown
+admin/src/components/inputs/date_input/grid.rs: PageUp
+admin/src/components/inputs/radio/mod.rs: ArrowLeft
+admin/src/components/inputs/radio/mod.rs: ArrowRight
+admin/src/components/inputs/select/mod.rs: ArrowDown
+admin/src/components/inputs/select/mod.rs: ArrowUp
+admin/src/components/inputs/select/mod.rs: Enter
+admin/src/components/inputs/select/mod.rs: select-box {}
+admin/src/components/inputs/slider/math.rs: ArrowLeft
+admin/src/components/inputs/slider/math.rs: ArrowRight
+admin/src/components/inputs/typed_input/mod.rs: field-box {}
+admin/src/features/auth/pages/recovery/mod.rs: Headla
+admin/src/features/auth/pages/setup/mod.rs: Headla
+admin/src/features/auth/pages/tokens/create.rs: curl -H 'Authorization: Bearer {secret}' {origin}/items/articles
+admin/src/features/model/pages/model/convert.rs: profile
+admin/src/features/model/pages/model/new_collection.rs: products
+admin/src/features/settings/api.rs: Headla
+admin/src/features/settings/pages/server/status.rs: badge {color}
+admin/src/presentation/controls/color.rs: background: {p}
+admin/src/presentation/controls/long_text.rs: Two lines\nof text
+admin/src/presentation/controls/text.rs: Type here
+admin/src/presentation/controls/toggle.rs: No
+admin/src/presentation/controls/toggle.rs: Yes
+admin/src/presentation/relations/m2m.rs: tags
+admin/src/presentation/relations/o2m.rs: author
+admin/src/presentation/relations/o2m.rs: comments
+admin/src/presentation/relations/o2o.rs: member
+admin/src/presentation/relations/o2o.rs: profile

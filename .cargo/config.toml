@@ -1,0 +1,5 @@
+# The job queue library (apalis-postgres) checks its SQL at build time against the
+# query data it ships. Never let it try a live database, even when DATABASE_URL is
+# set for the tests.
+[env]
+SQLX_OFFLINE = "true"

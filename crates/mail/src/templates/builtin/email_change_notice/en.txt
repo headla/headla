@@ -1,0 +1,7 @@
+Subject: A change of your {{project}} email address was asked for
+
+Hello,
+
+On {{when}} someone, signed in to your {{project}} account and knowing its password, asked to change the email address of the account to {{new_email}}.
+
+Nothing has changed yet: the new address has to confirm the change first. If this was you, there is nothing to do. If it was not, change your password now and ask an administrator to end your sessions.

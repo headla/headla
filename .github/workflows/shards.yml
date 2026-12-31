@@ -1,0 +1,64 @@
+# The whole self-test in four shards and in one, once a week (issue #1104): both runs must pass the same steps. CI leaves this one
+# test out of every change, because four shards need twelve cores and the runners of CI have fewer. `SHARDS_RUNNER`, a variable of
+# the repository, names a runner that has them (docs/launch-protections.md); on a smaller one the job fails and says so, so
+# the test is never left out silently. Every action is pinned to a full commit SHA (the version is in the comment);
+# `crates/arch/tests/self_test_jobs.rs` holds this file and CI to each other.
+name: Self-test in shards
+
+on:
+  schedule:
+    - cron: "17 3 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: shards
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  DATABASE_URL: postgres://postgres@localhost:5432/headla
+  REDIS_URL: redis://127.0.0.1:6379
+
+jobs:
+  shards:
+    name: Self-test in four shards and in one
+    runs-on: ${{ vars.SHARDS_RUNNER || 'ubuntu-24.04' }}
+    timeout-minutes: 180
+    services:
+      postgres:
+        image: postgres:16.16@sha256:07abc3f43c9395b0bdbbab36bc25ddb0e8d83cd4fcafb5fb7d6abe14ff156dd8
+        env:
+          POSTGRES_HOST_AUTH_METHOD: trust
+          POSTGRES_DB: headla
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postgres" --health-interval 5s --health-timeout 5s --health-retries 20
+      redis:
+        image: redis:7.4.12@sha256:6b645a37f49b0546582468706b32e71a8b7fbb5ba4583d0f9e27a8004716b738
+        ports: ["6379:6379"]
+        options: >-
+          --health-cmd "redis-cli ping" --health-interval 5s --health-timeout 5s --health-retries 20
+    steps:
+      - name: The runner has the cores of four shards
+        run: |
+          if [ "$(nproc)" -lt 12 ]; then
+            echo "::error::Four shards need 12 cores, this runner has $(nproc). Set the repository variable SHARDS_RUNNER to the label of a larger runner (docs/launch-protections.md)."
+            exit 1
+          fi
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master (stable toolchain)
+        with:
+          toolchain: "1.100.0"
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - name: Install WebKit for the webkit-session step (its WebDriver server, its small browser and a display in memory)
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends webkit2gtk-driver xvfb
+      - name: Fetch the test browser of the self-test
+        run: sh .github/scripts/test-browser.sh "$RUNNER_TEMP/test-browser"
+      - name: Four shards and one shard pass the same steps
+        run: |
+          cargo test -p headla-check --locked --test shards -- --ignored --nocapture --exact four_shards_and_one_shard_pass_the_same_steps

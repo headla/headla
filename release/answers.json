@@ -1,0 +1,7344 @@
+{
+  "GET /": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "name": {
+            "types": [
+              "string"
+            ]
+          },
+          "project": {
+            "types": [
+              "string"
+            ]
+          },
+          "links": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "info": {
+                "types": [
+                  "string"
+                ]
+              },
+              "openapi": {
+                "types": [
+                  "string"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /server/ping": {
+    "types": [
+      "string"
+    ]
+  },
+  "GET /server/health": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "status": {
+        "types": [
+          "string"
+        ]
+      },
+      "checks": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "postgres": {
+            "types": [
+              "string"
+            ]
+          },
+          "redis": {
+            "types": [
+              "string"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /server/info": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "project": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "project_name": {
+                "types": [
+                  "string"
+                ]
+              }
+            }
+          },
+          "demo": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "version": {
+            "types": [
+              "string"
+            ]
+          },
+          "storage": {
+            "types": [
+              "string"
+            ]
+          },
+          "cache": {
+            "types": [
+              "string"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /setup": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "needed": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "password_min_length": {
+            "types": [
+              "number"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /settings": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "project_name": {
+            "types": [
+              "string"
+            ]
+          },
+          "default_language": {
+            "types": [
+              "string"
+            ]
+          },
+          "default_time_zone": {
+            "types": [
+              "null"
+            ]
+          },
+          "signin_image_url": {
+            "types": [
+              "null"
+            ]
+          },
+          "signin_image_side": {
+            "types": [
+              "string"
+            ]
+          },
+          "password_min_length": {
+            "types": [
+              "number"
+            ]
+          },
+          "check_breached_passwords": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "two_factor_offer_closed": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "session_idle_hours": {
+            "types": [
+              "number"
+            ]
+          },
+          "session_absolute_days": {
+            "types": [
+              "number"
+            ]
+          },
+          "session_unremembered_hours": {
+            "types": [
+              "number"
+            ]
+          },
+          "account_lock_failures": {
+            "types": [
+              "number"
+            ]
+          },
+          "account_lock_minutes": {
+            "types": [
+              "number"
+            ]
+          },
+          "smtp_host": {
+            "types": [
+              "string"
+            ]
+          },
+          "smtp_port": {
+            "types": [
+              "number"
+            ]
+          },
+          "smtp_security": {
+            "types": [
+              "string"
+            ]
+          },
+          "smtp_username": {
+            "types": [
+              "string"
+            ]
+          },
+          "smtp_password_set": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "mail_from": {
+            "types": [
+              "string"
+            ]
+          },
+          "keep_camera_data": {
+            "types": [
+              "boolean"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /collections": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "collection": {
+              "types": [
+                "string"
+              ]
+            },
+            "system": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "meta": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "collection": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "icon": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "color": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "description": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "is_single": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "id_type": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "title_field": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "label": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "sort": {
+                  "types": [
+                    "number"
+                  ]
+                },
+                "singular": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "plural": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "search_language": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "hidden": {
+                  "types": [
+                    "boolean"
+                  ]
+                }
+              }
+            },
+            "schema": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "name": {
+                  "types": [
+                    "string"
+                  ]
+                }
+              }
+            },
+            "indexes": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "object"
+                ],
+                "fields": {
+                  "name": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "fields": {
+                    "types": [
+                      "array"
+                    ],
+                    "items": {
+                      "types": [
+                        "string"
+                      ]
+                    }
+                  },
+                  "unique": {
+                    "types": [
+                      "boolean"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /fields": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "collection": {
+              "types": [
+                "string"
+              ]
+            },
+            "field": {
+              "types": [
+                "string"
+              ]
+            },
+            "type": {
+              "types": [
+                "string"
+              ]
+            },
+            "meta": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "required": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "readonly": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "hidden": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "searchable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "full_text": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "help_text": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "label": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "place": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "width": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "section": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "collapsible": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "kind": {
+                  "types": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "types": [
+                      "string"
+                    ]
+                  }
+                },
+                "options": {
+                  "types": [
+                    "null",
+                    "object"
+                  ],
+                  "fields": {
+                    "choices": {
+                      "types": [
+                        "array"
+                      ],
+                      "items": {
+                        "types": [
+                          "object"
+                        ],
+                        "fields": {
+                          "text": {
+                            "types": [
+                              "string"
+                            ]
+                          },
+                          "value": {
+                            "types": [
+                              "string"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "control": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "control_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "min": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "max": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "step": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "placeholder": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "follows": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "colors": {
+                      "types": [
+                        "object"
+                      ],
+                      "fields": {
+                        "archived": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "draft": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "published": {
+                          "types": [
+                            "string"
+                          ]
+                        }
+                      }
+                    },
+                    "limit": {
+                      "types": [
+                        "number"
+                      ]
+                    },
+                    "default_to_me": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "rows": {
+                      "types": [
+                        "number"
+                      ]
+                    },
+                    "preview": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "label_on": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "label_off": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "set_when_field": {
+                      "types": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "set_when_value": {
+                      "types": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "suggestions": {
+                      "types": [
+                        "array"
+                      ],
+                      "items": {
+                        "types": [
+                          "string"
+                        ]
+                      }
+                    },
+                    "lowercase": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "max_tags": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "offer": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "language": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "line_numbers": {
+                      "types": [
+                        "boolean"
+                      ]
+                    }
+                  }
+                },
+                "format": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "format_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "colors": {
+                      "types": [
+                        "object"
+                      ],
+                      "fields": {
+                        "archived": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "draft": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "published": {
+                          "types": [
+                            "string"
+                          ]
+                        }
+                      }
+                    },
+                    "show_id": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "yes": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "no": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "display": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "date_after_days": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "style": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "show_email": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "shown": {
+                      "types": [
+                        "number"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "schema": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "name": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "is_primary_key": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "has_auto_increment": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_nullable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_unique": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_indexed": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "default_value": {
+                  "types": [
+                    "boolean",
+                    "null",
+                    "number",
+                    "string"
+                  ]
+                },
+                "foreign_key_table": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "foreign_key_column": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "on_delete": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "related_field": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "junction_collection": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "junction_field": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "related_key": {
+                  "types": [
+                    "string"
+                  ]
+                }
+              }
+            },
+            "can_read": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_create": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_update": {
+              "types": [
+                "boolean"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /relations": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "collection": {
+              "types": [
+                "string"
+              ]
+            },
+            "field": {
+              "types": [
+                "string"
+              ]
+            },
+            "related_collection": {
+              "types": [
+                "string"
+              ]
+            },
+            "schema": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "on_delete": {
+                  "types": [
+                    "string"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /roles": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "string"
+              ]
+            },
+            "key": {
+              "types": [
+                "string"
+              ]
+            },
+            "name": {
+              "types": [
+                "string"
+              ]
+            },
+            "description": {
+              "types": [
+                "string"
+              ]
+            },
+            "is_superuser": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "built_in": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "users": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              }
+            },
+            "require_two_factor": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "admin_access": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "ip_allow": {
+              "types": [
+                "array"
+              ]
+            },
+            "access_policies": {
+              "types": [
+                "array"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /permissions": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "role": {
+              "types": [
+                "string"
+              ]
+            },
+            "collection": {
+              "types": [
+                "string"
+              ]
+            },
+            "privilege": {
+              "types": [
+                "string"
+              ]
+            },
+            "effect": {
+              "types": [
+                "string"
+              ]
+            },
+            "columns": {
+              "types": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /policies": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "role": {
+              "types": [
+                "string"
+              ]
+            },
+            "collection": {
+              "types": [
+                "string"
+              ]
+            },
+            "privilege": {
+              "types": [
+                "string"
+              ]
+            },
+            "name": {
+              "types": [
+                "string"
+              ]
+            },
+            "using": {
+              "types": [
+                "null",
+                "object"
+              ],
+              "fields": {
+                "status": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "_eq": {
+                      "types": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "_or": {
+                  "types": [
+                    "array"
+                  ],
+                  "items": {
+                    "types": [
+                      "object"
+                    ],
+                    "fields": {
+                      "status": {
+                        "types": [
+                          "object"
+                        ],
+                        "fields": {
+                          "_eq": {
+                            "types": [
+                              "string"
+                            ]
+                          }
+                        }
+                      },
+                      "author": {
+                        "types": [
+                          "object"
+                        ],
+                        "fields": {
+                          "user_id": {
+                            "types": [
+                              "object"
+                            ],
+                            "fields": {
+                              "_eq": {
+                                "types": [
+                                  "object"
+                                ],
+                                "fields": {
+                                  "_fn": {
+                                    "types": [
+                                      "string"
+                                    ]
+                                  }
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "author": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "user_id": {
+                      "types": [
+                        "object"
+                      ],
+                      "fields": {
+                        "_eq": {
+                          "types": [
+                            "object"
+                          ],
+                          "fields": {
+                            "_fn": {
+                              "types": [
+                                "string"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "uploaded_by": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "_eq": {
+                      "types": [
+                        "object"
+                      ],
+                      "fields": {
+                        "_fn": {
+                          "types": [
+                            "string"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "check": {
+              "types": [
+                "null",
+                "object"
+              ],
+              "fields": {
+                "author": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "user_id": {
+                      "types": [
+                        "object"
+                      ],
+                      "fields": {
+                        "_eq": {
+                          "types": [
+                            "object"
+                          ],
+                          "fields": {
+                            "_fn": {
+                              "types": [
+                                "string"
+                              ]
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "uploaded_by": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "_eq": {
+                      "types": [
+                        "object"
+                      ],
+                      "fields": {
+                        "_fn": {
+                          "types": [
+                            "string"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /users": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "string"
+              ]
+            },
+            "email": {
+              "types": [
+                "string"
+              ]
+            },
+            "first_name": {
+              "types": [
+                "string"
+              ]
+            },
+            "last_name": {
+              "types": [
+                "string"
+              ]
+            },
+            "roles": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              }
+            },
+            "status": {
+              "types": [
+                "string"
+              ]
+            },
+            "last_access": {
+              "types": [
+                "null",
+                "string"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /users/me": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "id": {
+            "types": [
+              "string"
+            ]
+          },
+          "email": {
+            "types": [
+              "string"
+            ]
+          },
+          "first_name": {
+            "types": [
+              "string"
+            ]
+          },
+          "last_name": {
+            "types": [
+              "string"
+            ]
+          },
+          "roles": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "string"
+              ]
+            }
+          },
+          "status": {
+            "types": [
+              "string"
+            ]
+          },
+          "last_access": {
+            "types": [
+              "string"
+            ]
+          },
+          "superuser": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "mail_ready": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "two_factor": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "two_factor_required": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "two_factor_setup_required": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "admin_access": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "password_min_length": {
+            "types": [
+              "number"
+            ]
+          },
+          "can_manage": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "schema": {
+                "types": [
+                  "boolean"
+                ]
+              },
+              "users": {
+                "types": [
+                  "boolean"
+                ]
+              },
+              "roles": {
+                "types": [
+                  "boolean"
+                ]
+              },
+              "activity": {
+                "types": [
+                  "boolean"
+                ]
+              },
+              "settings": {
+                "types": [
+                  "boolean"
+                ]
+              },
+              "tokens": {
+                "types": [
+                  "boolean"
+                ]
+              },
+              "jobs": {
+                "types": [
+                  "boolean"
+                ]
+              },
+              "webhooks": {
+                "types": [
+                  "boolean"
+                ]
+              }
+            }
+          },
+          "preferences": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "theme": {
+                "types": [
+                  "string"
+                ]
+              },
+              "custom_theme": {
+                "types": [
+                  "null"
+                ]
+              },
+              "text_size": {
+                "types": [
+                  "string"
+                ]
+              },
+              "font": {
+                "types": [
+                  "string"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /users/me/preferences": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "theme": {
+            "types": [
+              "string"
+            ]
+          },
+          "custom_theme": {
+            "types": [
+              "null"
+            ]
+          },
+          "text_size": {
+            "types": [
+              "string"
+            ]
+          },
+          "font": {
+            "types": [
+              "string"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /tokens": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ]
+      }
+    }
+  },
+  "GET /jobs": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ]
+      },
+      "count": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "matching": {
+            "types": [
+              "number"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /jobs/stats": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "queued": {
+            "types": [
+              "number"
+            ]
+          },
+          "running": {
+            "types": [
+              "number"
+            ]
+          },
+          "failed": {
+            "types": [
+              "number"
+            ]
+          },
+          "cancelled": {
+            "types": [
+              "number"
+            ]
+          },
+          "done_24h": {
+            "types": [
+              "number"
+            ]
+          },
+          "failed_24h": {
+            "types": [
+              "number"
+            ]
+          },
+          "failure_percent": {
+            "types": [
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /auth/methods": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "string"
+              ]
+            },
+            "label": {
+              "types": [
+                "string"
+              ]
+            },
+            "description": {
+              "types": [
+                "string"
+              ]
+            },
+            "icon": {
+              "types": [
+                "string"
+              ]
+            },
+            "flow": {
+              "types": [
+                "string"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /auth/providers": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "string"
+              ]
+            },
+            "label": {
+              "types": [
+                "string"
+              ]
+            },
+            "kind": {
+              "types": [
+                "string"
+              ]
+            },
+            "enabled": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "client_id": {
+              "types": [
+                "string"
+              ]
+            },
+            "secret_saved": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "issuer": {
+              "types": [
+                "string"
+              ]
+            },
+            "default_issuer": {
+              "types": [
+                "string"
+              ]
+            },
+            "signup_enabled": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "signup_role": {
+              "types": [
+                "string"
+              ]
+            },
+            "allowed_domains": {
+              "types": [
+                "array"
+              ]
+            },
+            "trust_mfa": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "redirect_uri": {
+              "types": [
+                "string"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /auth/sessions": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "string"
+              ]
+            },
+            "device": {
+              "types": [
+                "string"
+              ]
+            },
+            "ip_address": {
+              "types": [
+                "null"
+              ]
+            },
+            "created": {
+              "types": [
+                "string"
+              ]
+            },
+            "last_active": {
+              "types": [
+                "string"
+              ]
+            },
+            "current": {
+              "types": [
+                "boolean"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /auth/identities": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "has_password": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "providers": {
+            "types": [
+              "array"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /model/export": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "version": {
+            "types": [
+              "number"
+            ]
+          },
+          "collections": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "collection": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "system": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "meta": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "collection": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "icon": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "color": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "description": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "is_single": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "id_type": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "title_field": {
+                      "types": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "label": {
+                      "types": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "sort": {
+                      "types": [
+                        "number"
+                      ]
+                    },
+                    "singular": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "plural": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "search_language": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "hidden": {
+                      "types": [
+                        "boolean"
+                      ]
+                    }
+                  }
+                },
+                "schema": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "name": {
+                      "types": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "indexes": {
+                  "types": [
+                    "array"
+                  ],
+                  "items": {
+                    "types": [
+                      "object"
+                    ],
+                    "fields": {
+                      "name": {
+                        "types": [
+                          "string"
+                        ]
+                      },
+                      "fields": {
+                        "types": [
+                          "array"
+                        ],
+                        "items": {
+                          "types": [
+                            "string"
+                          ]
+                        }
+                      },
+                      "unique": {
+                        "types": [
+                          "boolean"
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "fields": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "collection": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "field": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "type": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "meta": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "required": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "readonly": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "hidden": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "searchable": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "full_text": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "help_text": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "label": {
+                      "types": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "place": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "width": {
+                      "types": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "section": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "collapsible": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "kind": {
+                      "types": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "types": [
+                          "string"
+                        ]
+                      }
+                    },
+                    "options": {
+                      "types": [
+                        "null",
+                        "object"
+                      ],
+                      "fields": {
+                        "choices": {
+                          "types": [
+                            "array"
+                          ],
+                          "items": {
+                            "types": [
+                              "object"
+                            ],
+                            "fields": {
+                              "text": {
+                                "types": [
+                                  "string"
+                                ]
+                              },
+                              "value": {
+                                "types": [
+                                  "string"
+                                ]
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "control": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "control_options": {
+                      "types": [
+                        "object"
+                      ],
+                      "fields": {
+                        "min": {
+                          "types": [
+                            "null"
+                          ]
+                        },
+                        "max": {
+                          "types": [
+                            "null"
+                          ]
+                        },
+                        "step": {
+                          "types": [
+                            "null"
+                          ]
+                        },
+                        "placeholder": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "max_length": {
+                          "types": [
+                            "null"
+                          ]
+                        },
+                        "follows": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "colors": {
+                          "types": [
+                            "object"
+                          ],
+                          "fields": {
+                            "archived": {
+                              "types": [
+                                "string"
+                              ]
+                            },
+                            "draft": {
+                              "types": [
+                                "string"
+                              ]
+                            },
+                            "published": {
+                              "types": [
+                                "string"
+                              ]
+                            }
+                          }
+                        },
+                        "limit": {
+                          "types": [
+                            "number"
+                          ]
+                        },
+                        "default_to_me": {
+                          "types": [
+                            "boolean"
+                          ]
+                        },
+                        "rows": {
+                          "types": [
+                            "number"
+                          ]
+                        },
+                        "preview": {
+                          "types": [
+                            "boolean"
+                          ]
+                        },
+                        "label_on": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "label_off": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "set_when_field": {
+                          "types": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "set_when_value": {
+                          "types": [
+                            "null",
+                            "string"
+                          ]
+                        },
+                        "suggestions": {
+                          "types": [
+                            "array"
+                          ],
+                          "items": {
+                            "types": [
+                              "string"
+                            ]
+                          }
+                        },
+                        "lowercase": {
+                          "types": [
+                            "boolean"
+                          ]
+                        },
+                        "max_tags": {
+                          "types": [
+                            "null"
+                          ]
+                        },
+                        "offer": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "language": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "line_numbers": {
+                          "types": [
+                            "boolean"
+                          ]
+                        }
+                      }
+                    },
+                    "format": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "format_options": {
+                      "types": [
+                        "object"
+                      ],
+                      "fields": {
+                        "max_length": {
+                          "types": [
+                            "null"
+                          ]
+                        },
+                        "colors": {
+                          "types": [
+                            "object"
+                          ],
+                          "fields": {
+                            "archived": {
+                              "types": [
+                                "string"
+                              ]
+                            },
+                            "draft": {
+                              "types": [
+                                "string"
+                              ]
+                            },
+                            "published": {
+                              "types": [
+                                "string"
+                              ]
+                            }
+                          }
+                        },
+                        "show_id": {
+                          "types": [
+                            "boolean"
+                          ]
+                        },
+                        "yes": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "no": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "display": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "date_after_days": {
+                          "types": [
+                            "null"
+                          ]
+                        },
+                        "style": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "show_email": {
+                          "types": [
+                            "boolean"
+                          ]
+                        },
+                        "shown": {
+                          "types": [
+                            "number"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "schema": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "name": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "is_primary_key": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "has_auto_increment": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "is_nullable": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "is_unique": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "is_indexed": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "default_value": {
+                      "types": [
+                        "boolean",
+                        "null",
+                        "number",
+                        "string"
+                      ]
+                    },
+                    "foreign_key_table": {
+                      "types": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "foreign_key_column": {
+                      "types": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "on_delete": {
+                      "types": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "related_field": {
+                      "types": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "junction_collection": {
+                      "types": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "junction_field": {
+                      "types": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "related_key": {
+                      "types": [
+                        "string"
+                      ]
+                    }
+                  }
+                },
+                "can_read": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "can_create": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "can_update": {
+                  "types": [
+                    "boolean"
+                  ]
+                }
+              }
+            }
+          },
+          "indexes": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "collection": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "name": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "fields": {
+                  "types": [
+                    "array"
+                  ],
+                  "items": {
+                    "types": [
+                      "string"
+                    ]
+                  }
+                }
+              }
+            }
+          },
+          "roles": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "id": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "key": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "name": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "description": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "is_superuser": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "built_in": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "users": {
+                  "types": [
+                    "array"
+                  ],
+                  "items": {
+                    "types": [
+                      "string"
+                    ]
+                  }
+                },
+                "require_two_factor": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "admin_access": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "ip_allow": {
+                  "types": [
+                    "array"
+                  ]
+                },
+                "access_policies": {
+                  "types": [
+                    "array"
+                  ]
+                }
+              }
+            }
+          },
+          "access_policies": {
+            "types": [
+              "array"
+            ]
+          },
+          "grants": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "id": {
+                  "types": [
+                    "number"
+                  ]
+                },
+                "role": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "collection": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "privilege": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "effect": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "columns": {
+                  "types": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "types": [
+                      "string"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /items/articles?limit=3": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "title": {
+              "types": [
+                "string"
+              ]
+            },
+            "slug": {
+              "types": [
+                "string"
+              ]
+            },
+            "status": {
+              "types": [
+                "string"
+              ]
+            },
+            "author": {
+              "types": [
+                "number"
+              ]
+            },
+            "body": {
+              "types": [
+                "string"
+              ]
+            },
+            "views": {
+              "types": [
+                "number"
+              ]
+            },
+            "featured": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "published_on": {
+              "types": [
+                "null",
+                "string"
+              ]
+            },
+            "tags": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              }
+            },
+            "date_created": {
+              "types": [
+                "string"
+              ]
+            },
+            "date_updated": {
+              "types": [
+                "string"
+              ]
+            },
+            "cover": {
+              "types": [
+                "number"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /items/articles?limit=3&fields=*,author.*": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "title": {
+              "types": [
+                "string"
+              ]
+            },
+            "slug": {
+              "types": [
+                "string"
+              ]
+            },
+            "status": {
+              "types": [
+                "string"
+              ]
+            },
+            "author": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "id": {
+                  "types": [
+                    "number"
+                  ]
+                },
+                "name": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "email": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "bio": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "user_id": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "date_created": {
+                  "types": [
+                    "string"
+                  ]
+                }
+              }
+            },
+            "body": {
+              "types": [
+                "string"
+              ]
+            },
+            "views": {
+              "types": [
+                "number"
+              ]
+            },
+            "featured": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "published_on": {
+              "types": [
+                "null",
+                "string"
+              ]
+            },
+            "tags": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "string"
+                ]
+              }
+            },
+            "date_created": {
+              "types": [
+                "string"
+              ]
+            },
+            "date_updated": {
+              "types": [
+                "string"
+              ]
+            },
+            "cover": {
+              "types": [
+                "number"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /items/authors?limit=3": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "name": {
+              "types": [
+                "string"
+              ]
+            },
+            "email": {
+              "types": [
+                "string"
+              ]
+            },
+            "bio": {
+              "types": [
+                "string"
+              ]
+            },
+            "user_id": {
+              "types": [
+                "null",
+                "string"
+              ]
+            },
+            "date_created": {
+              "types": [
+                "string"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /collections/articles": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "collection": {
+            "types": [
+              "string"
+            ]
+          },
+          "system": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "meta": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "collection": {
+                "types": [
+                  "string"
+                ]
+              },
+              "icon": {
+                "types": [
+                  "string"
+                ]
+              },
+              "color": {
+                "types": [
+                  "string"
+                ]
+              },
+              "description": {
+                "types": [
+                  "string"
+                ]
+              },
+              "is_single": {
+                "types": [
+                  "boolean"
+                ]
+              },
+              "id_type": {
+                "types": [
+                  "string"
+                ]
+              },
+              "title_field": {
+                "types": [
+                  "string"
+                ]
+              },
+              "label": {
+                "types": [
+                  "null"
+                ]
+              },
+              "sort": {
+                "types": [
+                  "number"
+                ]
+              },
+              "singular": {
+                "types": [
+                  "string"
+                ]
+              },
+              "plural": {
+                "types": [
+                  "string"
+                ]
+              },
+              "search_language": {
+                "types": [
+                  "string"
+                ]
+              },
+              "hidden": {
+                "types": [
+                  "boolean"
+                ]
+              }
+            }
+          },
+          "schema": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "name": {
+                "types": [
+                  "string"
+                ]
+              }
+            }
+          },
+          "indexes": {
+            "types": [
+              "array"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /fields/articles": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "collection": {
+              "types": [
+                "string"
+              ]
+            },
+            "field": {
+              "types": [
+                "string"
+              ]
+            },
+            "type": {
+              "types": [
+                "string"
+              ]
+            },
+            "meta": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "required": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "readonly": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "hidden": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "searchable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "full_text": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "help_text": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "label": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "place": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "width": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "section": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "collapsible": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "kind": {
+                  "types": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "types": [
+                      "string"
+                    ]
+                  }
+                },
+                "options": {
+                  "types": [
+                    "null",
+                    "object"
+                  ],
+                  "fields": {
+                    "choices": {
+                      "types": [
+                        "array"
+                      ],
+                      "items": {
+                        "types": [
+                          "object"
+                        ],
+                        "fields": {
+                          "text": {
+                            "types": [
+                              "string"
+                            ]
+                          },
+                          "value": {
+                            "types": [
+                              "string"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
+                },
+                "control": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "control_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "min": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "max": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "step": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "placeholder": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "follows": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "colors": {
+                      "types": [
+                        "object"
+                      ],
+                      "fields": {
+                        "archived": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "draft": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "published": {
+                          "types": [
+                            "string"
+                          ]
+                        }
+                      }
+                    },
+                    "limit": {
+                      "types": [
+                        "number"
+                      ]
+                    },
+                    "default_to_me": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "rows": {
+                      "types": [
+                        "number"
+                      ]
+                    },
+                    "preview": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "label_on": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "label_off": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "set_when_field": {
+                      "types": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "set_when_value": {
+                      "types": [
+                        "null",
+                        "string"
+                      ]
+                    },
+                    "suggestions": {
+                      "types": [
+                        "array"
+                      ],
+                      "items": {
+                        "types": [
+                          "string"
+                        ]
+                      }
+                    },
+                    "lowercase": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "max_tags": {
+                      "types": [
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "format": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "format_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "colors": {
+                      "types": [
+                        "object"
+                      ],
+                      "fields": {
+                        "archived": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "draft": {
+                          "types": [
+                            "string"
+                          ]
+                        },
+                        "published": {
+                          "types": [
+                            "string"
+                          ]
+                        }
+                      }
+                    },
+                    "show_id": {
+                      "types": [
+                        "boolean"
+                      ]
+                    },
+                    "yes": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "no": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "display": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "date_after_days": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "style": {
+                      "types": [
+                        "string"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "schema": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "name": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "is_primary_key": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "has_auto_increment": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_nullable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_unique": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_indexed": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "default_value": {
+                  "types": [
+                    "boolean",
+                    "null",
+                    "number",
+                    "string"
+                  ]
+                },
+                "foreign_key_table": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "foreign_key_column": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "on_delete": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "related_field": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "junction_collection": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "junction_field": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "related_key": {
+                  "types": [
+                    "string"
+                  ]
+                }
+              }
+            },
+            "can_read": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_create": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_update": {
+              "types": [
+                "boolean"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /roles/editor": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "id": {
+            "types": [
+              "string"
+            ]
+          },
+          "key": {
+            "types": [
+              "string"
+            ]
+          },
+          "name": {
+            "types": [
+              "string"
+            ]
+          },
+          "description": {
+            "types": [
+              "string"
+            ]
+          },
+          "is_superuser": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "built_in": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "users": {
+            "types": [
+              "array"
+            ],
+            "items": {
+              "types": [
+                "string"
+              ]
+            }
+          },
+          "require_two_factor": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "admin_access": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "ip_allow": {
+            "types": [
+              "array"
+            ]
+          },
+          "access_policies": {
+            "types": [
+              "array"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /items/fx_types?limit=3": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "text_s": {
+              "types": [
+                "string"
+              ]
+            },
+            "text_l": {
+              "types": [
+                "string"
+              ]
+            },
+            "int_n": {
+              "types": [
+                "number"
+              ]
+            },
+            "float_n": {
+              "types": [
+                "string"
+              ]
+            },
+            "flag": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "moment": {
+              "types": [
+                "string"
+              ]
+            },
+            "ident": {
+              "types": [
+                "string"
+              ]
+            },
+            "doc": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "a": {
+                  "types": [
+                    "array"
+                  ],
+                  "items": {
+                    "types": [
+                      "number"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /collections/fx_types": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "collection": {
+            "types": [
+              "string"
+            ]
+          },
+          "system": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "meta": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "collection": {
+                "types": [
+                  "string"
+                ]
+              },
+              "icon": {
+                "types": [
+                  "string"
+                ]
+              },
+              "color": {
+                "types": [
+                  "string"
+                ]
+              },
+              "description": {
+                "types": [
+                  "string"
+                ]
+              },
+              "is_single": {
+                "types": [
+                  "boolean"
+                ]
+              },
+              "id_type": {
+                "types": [
+                  "string"
+                ]
+              },
+              "title_field": {
+                "types": [
+                  "null"
+                ]
+              },
+              "label": {
+                "types": [
+                  "null"
+                ]
+              },
+              "sort": {
+                "types": [
+                  "number"
+                ]
+              },
+              "search_language": {
+                "types": [
+                  "string"
+                ]
+              },
+              "hidden": {
+                "types": [
+                  "boolean"
+                ]
+              }
+            }
+          },
+          "schema": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "name": {
+                "types": [
+                  "string"
+                ]
+              }
+            }
+          },
+          "indexes": {
+            "types": [
+              "array"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /fields/fx_types": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "collection": {
+              "types": [
+                "string"
+              ]
+            },
+            "field": {
+              "types": [
+                "string"
+              ]
+            },
+            "type": {
+              "types": [
+                "string"
+              ]
+            },
+            "meta": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "required": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "readonly": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "hidden": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "searchable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "full_text": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "help_text": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "label": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "place": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "width": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "section": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "collapsible": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "kind": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "options": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "control": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "control_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "min": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "max": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "step": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "placeholder": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "rows": {
+                      "types": [
+                        "number"
+                      ]
+                    },
+                    "label_on": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "label_off": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "set_when_field": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "set_when_value": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "language": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "line_numbers": {
+                      "types": [
+                        "boolean"
+                      ]
+                    }
+                  }
+                },
+                "format": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "format_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "yes": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "no": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "display": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "style": {
+                      "types": [
+                        "string"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "schema": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "name": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "is_primary_key": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "has_auto_increment": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_nullable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_unique": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_indexed": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "default_value": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "foreign_key_table": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "foreign_key_column": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "on_delete": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "related_field": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "junction_collection": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "junction_field": {
+                  "types": [
+                    "null"
+                  ]
+                }
+              }
+            },
+            "can_read": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_create": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_update": {
+              "types": [
+                "boolean"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /items/fx_orders?limit=3": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "number": {
+              "types": [
+                "string"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /collections/fx_orders": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "collection": {
+            "types": [
+              "string"
+            ]
+          },
+          "system": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "meta": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "collection": {
+                "types": [
+                  "string"
+                ]
+              },
+              "icon": {
+                "types": [
+                  "string"
+                ]
+              },
+              "color": {
+                "types": [
+                  "string"
+                ]
+              },
+              "description": {
+                "types": [
+                  "string"
+                ]
+              },
+              "is_single": {
+                "types": [
+                  "boolean"
+                ]
+              },
+              "id_type": {
+                "types": [
+                  "string"
+                ]
+              },
+              "title_field": {
+                "types": [
+                  "null"
+                ]
+              },
+              "label": {
+                "types": [
+                  "null"
+                ]
+              },
+              "sort": {
+                "types": [
+                  "number"
+                ]
+              },
+              "search_language": {
+                "types": [
+                  "string"
+                ]
+              },
+              "hidden": {
+                "types": [
+                  "boolean"
+                ]
+              }
+            }
+          },
+          "schema": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "name": {
+                "types": [
+                  "string"
+                ]
+              }
+            }
+          },
+          "indexes": {
+            "types": [
+              "array"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /fields/fx_orders": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "collection": {
+              "types": [
+                "string"
+              ]
+            },
+            "field": {
+              "types": [
+                "string"
+              ]
+            },
+            "type": {
+              "types": [
+                "string"
+              ]
+            },
+            "meta": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "required": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "readonly": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "hidden": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "searchable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "full_text": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "help_text": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "label": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "place": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "width": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "section": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "collapsible": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "kind": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "options": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "control": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "control_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "min": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "max": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "step": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "placeholder": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "format": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "format_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "schema": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "name": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "is_primary_key": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "has_auto_increment": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_nullable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_unique": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_indexed": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "default_value": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "foreign_key_table": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "foreign_key_column": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "on_delete": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "related_field": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "junction_collection": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "junction_field": {
+                  "types": [
+                    "null"
+                  ]
+                }
+              }
+            },
+            "can_read": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_create": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_update": {
+              "types": [
+                "boolean"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /items/fx_invoices?limit=3": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "label": {
+              "types": [
+                "string"
+              ]
+            },
+            "order": {
+              "types": [
+                "number"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /collections/fx_invoices": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "collection": {
+            "types": [
+              "string"
+            ]
+          },
+          "system": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "meta": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "collection": {
+                "types": [
+                  "string"
+                ]
+              },
+              "icon": {
+                "types": [
+                  "string"
+                ]
+              },
+              "color": {
+                "types": [
+                  "string"
+                ]
+              },
+              "description": {
+                "types": [
+                  "string"
+                ]
+              },
+              "is_single": {
+                "types": [
+                  "boolean"
+                ]
+              },
+              "id_type": {
+                "types": [
+                  "string"
+                ]
+              },
+              "title_field": {
+                "types": [
+                  "null"
+                ]
+              },
+              "label": {
+                "types": [
+                  "null"
+                ]
+              },
+              "sort": {
+                "types": [
+                  "number"
+                ]
+              },
+              "search_language": {
+                "types": [
+                  "string"
+                ]
+              },
+              "hidden": {
+                "types": [
+                  "boolean"
+                ]
+              }
+            }
+          },
+          "schema": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "name": {
+                "types": [
+                  "string"
+                ]
+              }
+            }
+          },
+          "indexes": {
+            "types": [
+              "array"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /fields/fx_invoices": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "collection": {
+              "types": [
+                "string"
+              ]
+            },
+            "field": {
+              "types": [
+                "string"
+              ]
+            },
+            "type": {
+              "types": [
+                "string"
+              ]
+            },
+            "meta": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "required": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "readonly": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "hidden": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "searchable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "full_text": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "help_text": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "label": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "place": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "width": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "section": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "collapsible": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "kind": {
+                  "types": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "types": [
+                      "string"
+                    ]
+                  }
+                },
+                "options": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "control": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "control_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "min": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "max": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "step": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "placeholder": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "limit": {
+                      "types": [
+                        "number"
+                      ]
+                    },
+                    "default_to_me": {
+                      "types": [
+                        "boolean"
+                      ]
+                    }
+                  }
+                },
+                "format": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "format_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "show_id": {
+                      "types": [
+                        "boolean"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "schema": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "name": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "is_primary_key": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "has_auto_increment": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_nullable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_unique": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_indexed": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "default_value": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "foreign_key_table": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "foreign_key_column": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "on_delete": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "related_field": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "junction_collection": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "junction_field": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "related_key": {
+                  "types": [
+                    "string"
+                  ]
+                }
+              }
+            },
+            "can_read": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_create": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_update": {
+              "types": [
+                "boolean"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /items/fx_authors?limit=3": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "name": {
+              "types": [
+                "string"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /collections/fx_authors": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "collection": {
+            "types": [
+              "string"
+            ]
+          },
+          "system": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "meta": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "collection": {
+                "types": [
+                  "string"
+                ]
+              },
+              "icon": {
+                "types": [
+                  "string"
+                ]
+              },
+              "color": {
+                "types": [
+                  "string"
+                ]
+              },
+              "description": {
+                "types": [
+                  "string"
+                ]
+              },
+              "is_single": {
+                "types": [
+                  "boolean"
+                ]
+              },
+              "id_type": {
+                "types": [
+                  "string"
+                ]
+              },
+              "title_field": {
+                "types": [
+                  "null"
+                ]
+              },
+              "label": {
+                "types": [
+                  "null"
+                ]
+              },
+              "sort": {
+                "types": [
+                  "number"
+                ]
+              },
+              "search_language": {
+                "types": [
+                  "string"
+                ]
+              },
+              "hidden": {
+                "types": [
+                  "boolean"
+                ]
+              }
+            }
+          },
+          "schema": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "name": {
+                "types": [
+                  "string"
+                ]
+              }
+            }
+          },
+          "indexes": {
+            "types": [
+              "array"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /fields/fx_authors": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "collection": {
+              "types": [
+                "string"
+              ]
+            },
+            "field": {
+              "types": [
+                "string"
+              ]
+            },
+            "type": {
+              "types": [
+                "string"
+              ]
+            },
+            "meta": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "required": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "readonly": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "hidden": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "searchable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "full_text": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "help_text": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "label": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "place": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "width": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "section": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "collapsible": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "kind": {
+                  "types": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "types": [
+                      "string"
+                    ]
+                  }
+                },
+                "options": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "control": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "control_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "min": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "max": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "step": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "placeholder": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "limit": {
+                      "types": [
+                        "number"
+                      ]
+                    }
+                  }
+                },
+                "format": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "format_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "shown": {
+                      "types": [
+                        "number"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "schema": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "name": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "is_primary_key": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "has_auto_increment": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_nullable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_unique": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_indexed": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "default_value": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "foreign_key_table": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "foreign_key_column": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "on_delete": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "related_field": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "junction_collection": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "junction_field": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "related_key": {
+                  "types": [
+                    "string"
+                  ]
+                }
+              }
+            },
+            "can_read": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_create": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_update": {
+              "types": [
+                "boolean"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /items/fx_books?limit=3": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "title": {
+              "types": [
+                "string"
+              ]
+            },
+            "author": {
+              "types": [
+                "number"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /collections/fx_books": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "collection": {
+            "types": [
+              "string"
+            ]
+          },
+          "system": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "meta": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "collection": {
+                "types": [
+                  "string"
+                ]
+              },
+              "icon": {
+                "types": [
+                  "string"
+                ]
+              },
+              "color": {
+                "types": [
+                  "string"
+                ]
+              },
+              "description": {
+                "types": [
+                  "string"
+                ]
+              },
+              "is_single": {
+                "types": [
+                  "boolean"
+                ]
+              },
+              "id_type": {
+                "types": [
+                  "string"
+                ]
+              },
+              "title_field": {
+                "types": [
+                  "null"
+                ]
+              },
+              "label": {
+                "types": [
+                  "null"
+                ]
+              },
+              "sort": {
+                "types": [
+                  "number"
+                ]
+              },
+              "search_language": {
+                "types": [
+                  "string"
+                ]
+              },
+              "hidden": {
+                "types": [
+                  "boolean"
+                ]
+              }
+            }
+          },
+          "schema": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "name": {
+                "types": [
+                  "string"
+                ]
+              }
+            }
+          },
+          "indexes": {
+            "types": [
+              "array"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /fields/fx_books": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "collection": {
+              "types": [
+                "string"
+              ]
+            },
+            "field": {
+              "types": [
+                "string"
+              ]
+            },
+            "type": {
+              "types": [
+                "string"
+              ]
+            },
+            "meta": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "required": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "readonly": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "hidden": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "searchable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "full_text": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "help_text": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "label": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "place": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "width": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "section": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "collapsible": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "kind": {
+                  "types": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "types": [
+                      "string"
+                    ]
+                  }
+                },
+                "options": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "control": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "control_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "min": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "max": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "step": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "placeholder": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "limit": {
+                      "types": [
+                        "number"
+                      ]
+                    },
+                    "default_to_me": {
+                      "types": [
+                        "boolean"
+                      ]
+                    }
+                  }
+                },
+                "format": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "format_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "show_id": {
+                      "types": [
+                        "boolean"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "schema": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "name": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "is_primary_key": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "has_auto_increment": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_nullable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_unique": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_indexed": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "default_value": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "foreign_key_table": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "foreign_key_column": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "on_delete": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "related_field": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "junction_collection": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "junction_field": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "related_key": {
+                  "types": [
+                    "string"
+                  ]
+                }
+              }
+            },
+            "can_read": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_create": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_update": {
+              "types": [
+                "boolean"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /items/fx_posts?limit=3": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "title": {
+              "types": [
+                "string"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /collections/fx_posts": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "collection": {
+            "types": [
+              "string"
+            ]
+          },
+          "system": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "meta": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "collection": {
+                "types": [
+                  "string"
+                ]
+              },
+              "icon": {
+                "types": [
+                  "string"
+                ]
+              },
+              "color": {
+                "types": [
+                  "string"
+                ]
+              },
+              "description": {
+                "types": [
+                  "string"
+                ]
+              },
+              "is_single": {
+                "types": [
+                  "boolean"
+                ]
+              },
+              "id_type": {
+                "types": [
+                  "string"
+                ]
+              },
+              "title_field": {
+                "types": [
+                  "null"
+                ]
+              },
+              "label": {
+                "types": [
+                  "null"
+                ]
+              },
+              "sort": {
+                "types": [
+                  "number"
+                ]
+              },
+              "search_language": {
+                "types": [
+                  "string"
+                ]
+              },
+              "hidden": {
+                "types": [
+                  "boolean"
+                ]
+              }
+            }
+          },
+          "schema": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "name": {
+                "types": [
+                  "string"
+                ]
+              }
+            }
+          },
+          "indexes": {
+            "types": [
+              "array"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /fields/fx_posts": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "collection": {
+              "types": [
+                "string"
+              ]
+            },
+            "field": {
+              "types": [
+                "string"
+              ]
+            },
+            "type": {
+              "types": [
+                "string"
+              ]
+            },
+            "meta": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "required": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "readonly": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "hidden": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "searchable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "full_text": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "help_text": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "label": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "place": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "width": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "section": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "collapsible": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "kind": {
+                  "types": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "types": [
+                      "string"
+                    ]
+                  }
+                },
+                "options": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "control": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "control_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "min": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "max": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "step": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "placeholder": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "limit": {
+                      "types": [
+                        "number"
+                      ]
+                    }
+                  }
+                },
+                "format": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "format_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "shown": {
+                      "types": [
+                        "number"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "schema": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "name": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "is_primary_key": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "has_auto_increment": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_nullable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_unique": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_indexed": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "default_value": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "foreign_key_table": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "foreign_key_column": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "on_delete": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "related_field": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "junction_collection": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "junction_field": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "related_key": {
+                  "types": [
+                    "string"
+                  ]
+                }
+              }
+            },
+            "can_read": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_create": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_update": {
+              "types": [
+                "boolean"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /items/fx_tags?limit=3": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "name": {
+              "types": [
+                "string"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /collections/fx_tags": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "collection": {
+            "types": [
+              "string"
+            ]
+          },
+          "system": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "meta": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "collection": {
+                "types": [
+                  "string"
+                ]
+              },
+              "icon": {
+                "types": [
+                  "string"
+                ]
+              },
+              "color": {
+                "types": [
+                  "string"
+                ]
+              },
+              "description": {
+                "types": [
+                  "string"
+                ]
+              },
+              "is_single": {
+                "types": [
+                  "boolean"
+                ]
+              },
+              "id_type": {
+                "types": [
+                  "string"
+                ]
+              },
+              "title_field": {
+                "types": [
+                  "null"
+                ]
+              },
+              "label": {
+                "types": [
+                  "null"
+                ]
+              },
+              "sort": {
+                "types": [
+                  "number"
+                ]
+              },
+              "search_language": {
+                "types": [
+                  "string"
+                ]
+              },
+              "hidden": {
+                "types": [
+                  "boolean"
+                ]
+              }
+            }
+          },
+          "schema": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "name": {
+                "types": [
+                  "string"
+                ]
+              }
+            }
+          },
+          "indexes": {
+            "types": [
+              "array"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /fields/fx_tags": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "collection": {
+              "types": [
+                "string"
+              ]
+            },
+            "field": {
+              "types": [
+                "string"
+              ]
+            },
+            "type": {
+              "types": [
+                "string"
+              ]
+            },
+            "meta": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "required": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "readonly": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "hidden": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "searchable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "full_text": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "help_text": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "label": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "place": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "width": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "section": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "collapsible": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "kind": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "options": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "control": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "control_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "min": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "max": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "step": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "placeholder": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    }
+                  }
+                },
+                "format": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "format_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "schema": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "name": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "is_primary_key": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "has_auto_increment": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_nullable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_unique": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_indexed": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "default_value": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "foreign_key_table": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "foreign_key_column": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "on_delete": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "related_field": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "junction_collection": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "junction_field": {
+                  "types": [
+                    "null"
+                  ]
+                }
+              }
+            },
+            "can_read": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_create": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_update": {
+              "types": [
+                "boolean"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /items/fx_members?limit=3": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "name": {
+              "types": [
+                "string"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /collections/fx_members": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "collection": {
+            "types": [
+              "string"
+            ]
+          },
+          "system": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "meta": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "collection": {
+                "types": [
+                  "string"
+                ]
+              },
+              "icon": {
+                "types": [
+                  "string"
+                ]
+              },
+              "color": {
+                "types": [
+                  "string"
+                ]
+              },
+              "description": {
+                "types": [
+                  "string"
+                ]
+              },
+              "is_single": {
+                "types": [
+                  "boolean"
+                ]
+              },
+              "id_type": {
+                "types": [
+                  "string"
+                ]
+              },
+              "title_field": {
+                "types": [
+                  "null"
+                ]
+              },
+              "label": {
+                "types": [
+                  "null"
+                ]
+              },
+              "sort": {
+                "types": [
+                  "number"
+                ]
+              },
+              "search_language": {
+                "types": [
+                  "string"
+                ]
+              },
+              "hidden": {
+                "types": [
+                  "boolean"
+                ]
+              }
+            }
+          },
+          "schema": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "name": {
+                "types": [
+                  "string"
+                ]
+              }
+            }
+          },
+          "indexes": {
+            "types": [
+              "array"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /fields/fx_members": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "collection": {
+              "types": [
+                "string"
+              ]
+            },
+            "field": {
+              "types": [
+                "string"
+              ]
+            },
+            "type": {
+              "types": [
+                "string"
+              ]
+            },
+            "meta": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "required": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "readonly": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "hidden": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "searchable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "full_text": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "help_text": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "label": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "place": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "width": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "section": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "collapsible": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "kind": {
+                  "types": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "types": [
+                      "string"
+                    ]
+                  }
+                },
+                "options": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "control": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "control_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "min": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "max": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "step": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "placeholder": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "limit": {
+                      "types": [
+                        "number"
+                      ]
+                    }
+                  }
+                },
+                "format": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "format_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "show_id": {
+                      "types": [
+                        "boolean"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "schema": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "name": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "is_primary_key": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "has_auto_increment": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_nullable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_unique": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_indexed": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "default_value": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "foreign_key_table": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "foreign_key_column": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "on_delete": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "related_field": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "junction_collection": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "junction_field": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "related_key": {
+                  "types": [
+                    "string"
+                  ]
+                }
+              }
+            },
+            "can_read": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_create": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_update": {
+              "types": [
+                "boolean"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /items/fx_profiles?limit=3": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "bio": {
+              "types": [
+                "string"
+              ]
+            },
+            "member": {
+              "types": [
+                "number"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /collections/fx_profiles": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "object"
+        ],
+        "fields": {
+          "collection": {
+            "types": [
+              "string"
+            ]
+          },
+          "system": {
+            "types": [
+              "boolean"
+            ]
+          },
+          "meta": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "collection": {
+                "types": [
+                  "string"
+                ]
+              },
+              "icon": {
+                "types": [
+                  "string"
+                ]
+              },
+              "color": {
+                "types": [
+                  "string"
+                ]
+              },
+              "description": {
+                "types": [
+                  "string"
+                ]
+              },
+              "is_single": {
+                "types": [
+                  "boolean"
+                ]
+              },
+              "id_type": {
+                "types": [
+                  "string"
+                ]
+              },
+              "title_field": {
+                "types": [
+                  "null"
+                ]
+              },
+              "label": {
+                "types": [
+                  "null"
+                ]
+              },
+              "sort": {
+                "types": [
+                  "number"
+                ]
+              },
+              "search_language": {
+                "types": [
+                  "string"
+                ]
+              },
+              "hidden": {
+                "types": [
+                  "boolean"
+                ]
+              }
+            }
+          },
+          "schema": {
+            "types": [
+              "object"
+            ],
+            "fields": {
+              "name": {
+                "types": [
+                  "string"
+                ]
+              }
+            }
+          },
+          "indexes": {
+            "types": [
+              "array"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "GET /fields/fx_profiles": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "collection": {
+              "types": [
+                "string"
+              ]
+            },
+            "field": {
+              "types": [
+                "string"
+              ]
+            },
+            "type": {
+              "types": [
+                "string"
+              ]
+            },
+            "meta": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "required": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "readonly": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "hidden": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "searchable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "full_text": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "help_text": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "label": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "place": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "width": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "section": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "collapsible": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "kind": {
+                  "types": [
+                    "array",
+                    "null"
+                  ],
+                  "items": {
+                    "types": [
+                      "string"
+                    ]
+                  }
+                },
+                "options": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "control": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "control_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "min": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "max": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "step": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "placeholder": {
+                      "types": [
+                        "string"
+                      ]
+                    },
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "limit": {
+                      "types": [
+                        "number"
+                      ]
+                    }
+                  }
+                },
+                "format": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "format_options": {
+                  "types": [
+                    "object"
+                  ],
+                  "fields": {
+                    "max_length": {
+                      "types": [
+                        "null"
+                      ]
+                    },
+                    "show_id": {
+                      "types": [
+                        "boolean"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "schema": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "name": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "is_primary_key": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "has_auto_increment": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_nullable": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_unique": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "is_indexed": {
+                  "types": [
+                    "boolean"
+                  ]
+                },
+                "default_value": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "foreign_key_table": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "foreign_key_column": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "on_delete": {
+                  "types": [
+                    "null",
+                    "string"
+                  ]
+                },
+                "related_field": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "junction_collection": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "junction_field": {
+                  "types": [
+                    "null"
+                  ]
+                },
+                "related_key": {
+                  "types": [
+                    "string"
+                  ]
+                }
+              }
+            },
+            "can_read": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_create": {
+              "types": [
+                "boolean"
+              ]
+            },
+            "can_update": {
+              "types": [
+                "boolean"
+              ]
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /items/fx_invoices?fields=*,order.*": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "label": {
+              "types": [
+                "string"
+              ]
+            },
+            "order": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "id": {
+                  "types": [
+                    "number"
+                  ]
+                },
+                "number": {
+                  "types": [
+                    "string"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /items/fx_authors?fields=*,books.*": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "name": {
+              "types": [
+                "string"
+              ]
+            },
+            "books": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "object"
+                ],
+                "fields": {
+                  "id": {
+                    "types": [
+                      "number"
+                    ]
+                  },
+                  "title": {
+                    "types": [
+                      "string"
+                    ]
+                  },
+                  "author": {
+                    "types": [
+                      "number"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /items/fx_posts?fields=*,tags.*": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "title": {
+              "types": [
+                "string"
+              ]
+            },
+            "tags": {
+              "types": [
+                "array"
+              ],
+              "items": {
+                "types": [
+                  "object"
+                ],
+                "fields": {
+                  "id": {
+                    "types": [
+                      "number"
+                    ]
+                  },
+                  "name": {
+                    "types": [
+                      "string"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "GET /items/fx_members?fields=*,profile.*": {
+    "types": [
+      "object"
+    ],
+    "fields": {
+      "data": {
+        "types": [
+          "array"
+        ],
+        "items": {
+          "types": [
+            "object"
+          ],
+          "fields": {
+            "id": {
+              "types": [
+                "number"
+              ]
+            },
+            "name": {
+              "types": [
+                "string"
+              ]
+            },
+            "profile": {
+              "types": [
+                "object"
+              ],
+              "fields": {
+                "id": {
+                  "types": [
+                    "number"
+                  ]
+                },
+                "bio": {
+                  "types": [
+                    "string"
+                  ]
+                },
+                "member": {
+                  "types": [
+                    "number"
+                  ]
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

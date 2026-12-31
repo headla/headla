@@ -1,0 +1,25 @@
+/* ---------- misc ---------- */
+.kv { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.375rem var(--space-md); font-size: 0.8125rem; }
+.kv dt { color: var(--gray-6); }
+.kv dd { margin: 0; text-align: end; font-variant-numeric: tabular-nums; }
+.role-chip { text-transform: none; letter-spacing: 0; }
+.api-example { display: flex; flex-direction: column; gap: var(--space-xs); }
+.api-examples { display: flex; flex-direction: column; gap: var(--space-md); }
+.code-block.wrap { white-space: pre-wrap; overflow-wrap: anywhere; }
+.api-example-caption { margin: 0; font-size: 0.875rem; font-weight: 600; }
+.code-block { background: var(--gray-0); border: 1px solid var(--gray-2); border-radius: var(--radius-sm); padding: 0.625rem 0.75rem; font-family: var(--mono); font-size: 0.78125rem; overflow-x: auto; white-space: pre; }
+.chip { display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.1875rem 0.25rem 0.1875rem 0.625rem; border-radius: 0.875rem; background: var(--gray-1); font-size: 0.75rem; }
+.chip button { border: 0; background: transparent; cursor: pointer; color: var(--gray-6); font-size: 0.875rem; line-height: 1; padding: 0 0.25rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.matrix td, .matrix th { text-align: center; }
+.matrix td:first-child, .matrix th:first-child { text-align: start; }
+.divider { height: 1px; background: var(--gray-2); margin: var(--space-sm) 0; }
+@media (max-width: 900px) {
+  .grid-2 { grid-template-columns: minmax(0, 1fr); }
+  .grid-2 > .grid-spacer { display: none; }
+}
+.card-actions { margin-top: var(--space-md); }
+/* The header over the two columns of a list of facts (the collections an import adds, #1169): the size of the facts, heavier, on the same grid, so
+   its second word starts where the words under it start. */
+.kv dt.kv-head, .kv dd.kv-head, .modal-body .aside-kv dd.kv-head { font-size: 0.75rem; font-weight: 600; color: var(--gray-7); text-align: start; }
+@media (max-width: 600px) { .kv .kv-head { display: none; } } /* a phone stacks each name over its words: no columns to head */

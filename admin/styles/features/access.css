@@ -1,0 +1,9 @@
+/* ---------- roles & access ---------- */
+.segmented { display: inline-flex; background: var(--gray-1); border-radius: var(--radius-md); padding: 0.1875rem; gap: 2px; }
+.seg-btn { border: 0; background: transparent; font: inherit; font-size: 0.8125rem; font-weight: 500; color: var(--gray-7); padding: 0.3125rem 0.875rem; border-radius: var(--radius-sm); cursor: pointer; }
+.seg-btn:hover { color: var(--gray-9); }
+.seg-btn.active { background: var(--surface); color: var(--gray-9); box-shadow: var(--shadow-xs); }
+.matrix-cell { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.matrix-cell a { cursor: pointer; }
+.section-row { background: var(--gray-0); font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-6); }
+.member-row { display: flex; align-items: center; gap: var(--space-sm); padding: 0.625rem var(--space-md); border-bottom: 1px solid var(--gray-2); }

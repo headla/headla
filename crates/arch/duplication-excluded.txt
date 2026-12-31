@@ -1,0 +1,7 @@
+# Paths the duplication rule does not read (crates/arch/src/duplication): a file, or a folder ending in `/`, then `#` and the
+# reason. Only test fixtures, generated files and vendored files belong here, and each entry is reviewed in the pull request that adds it.
+# Generated code is written to the build folder (OUT_DIR) and is never in the tree, so no generated file is listed.
+crates/core/src/model/rename/fixture_tests.rs  # test fixture: the whole data model the rename tests start from, spelled out so each test reads it as data
+crates/services/src/items/one_to_one_world.rs  # test fixture: the users-and-profiles world of the one-to-one tests, written out in full on purpose
+crates/services/src/items/relation_world.rs  # test fixture: the posts, tags and comments world of the relation tests, written out in full on purpose
+crates/check/vendor/axe-core/axe.min.js  # vendored: the accessibility checker's minified release, copied in as published and not written here

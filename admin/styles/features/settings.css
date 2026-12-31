@@ -1,0 +1,73 @@
+/* ---------- settings: appearance preview ---------- */
+.appearance-row { display: flex; gap: var(--space-xl); align-items: flex-start; flex-wrap: wrap; margin-top: 0.75rem; }
+.appearance-preview { width: 20rem; height: 12.5rem; display: grid; grid-template-columns: 40% 1fr; border: 1px solid var(--gray-3); border-radius: var(--radius-md); overflow: hidden; background: var(--preview-bg); }
+.appearance-preview.picture-left { grid-template-columns: 1fr 40%; }
+.appearance-preview.picture-left .preview-form { order: 2; }
+.preview-form { display: flex; flex-direction: column; justify-content: center; gap: 0.5rem; padding: 0.875rem; }
+.preview-line { height: 0.5rem; border-radius: 0.25rem; background: var(--gray-2); }
+.preview-line.wide { width: 70%; height: 0.625rem; background: var(--gray-3); }
+.preview-button { height: 0.875rem; border-radius: 0.25rem; background: var(--primary); margin-top: 0.25rem; }
+.preview-picture { width: 100%; height: 100%; object-fit: cover; display: block; }
+.preview-art { width: 100%; height: 100%; background: var(--logo-on-dark) center / 34% no-repeat, radial-gradient(ellipse at 50% 40%, var(--navy-2), var(--navy-1) 45%, var(--navy-0) 85%); }
+
+/* ---------- settings: the row of sections, the sections, the save bar (issue #106) ---------- */
+.settings-layout { display: flex; flex-direction: column; gap: var(--space-md); }
+/* The row of sections stays at the top while the page scrolls, so the current section is always in view; a jump to a section leaves room under it. */
+.settings-nav { position: sticky; top: calc(-1 * var(--space-lg)); z-index: 5; display: flex; flex-wrap: wrap; gap: var(--space-xs); padding-block: calc(var(--space-lg) + var(--space-xs)) var(--space-xs); margin-top: calc(-1 * var(--space-lg)); background: var(--page); }
+.settings-section { scroll-margin-top: 6rem; }
+/* The row is the shared row of tabs (issue #341, components/tabs.css), as wide as the column. */
+.settings-nav .tab-row { flex: 1 1 auto; min-width: 0; }
+/* The settings are one column as wide as the form column of their page kind (layout/form-page.css). */
+.settings-body { display: flex; flex-direction: column; gap: var(--space-xl); min-width: 0; padding-bottom: var(--space-xl); }
+/* the mark sits in the sentence, which wraps under it at the page edge */
+.settings-legend { display: block; margin: 0; color: var(--gray-7); font-size: 0.8125rem; line-height: 1.375rem; }
+.settings-legend .badge { vertical-align: middle; margin-inline-end: 0.25rem; }
+.settings-section-title { margin: 0 0 2px; font-size: 1.125rem; letter-spacing: -0.01em; }
+.settings-section-title:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: var(--radius-sm); }
+.settings-section-help { margin: 0 0 var(--space-sm); }
+.settings-section > .card + .card { margin-top: var(--space-md); }
+.settings-body .card .stack { gap: var(--space-md); }
+.settings-body .divider { margin: var(--space-md) 0; }
+/* Every setting is set apart from the next the same way: a line between them. */
+.settings-body .stack > .setting + .setting { border-top: 1px solid var(--gray-2); padding-top: var(--space-md); }
+.setting { position: relative; }
+/* A setting a limited grant does not reach (issue #1249): a fieldset without a box of its own locks its boxes, which keep the look of a locked box among open ones. */
+.setting-lock { display: contents; }
+.setting-lock:disabled :is(.input, .textarea, .select, .select-box, .field-box) { background: var(--gray-1); border-color: var(--gray-3); cursor: not-allowed; }
+.setting-lock:disabled :is(.input, .textarea, .select-trigger, .select-value, .field-input) { color: var(--gray-7); -webkit-text-fill-color: var(--gray-7); cursor: not-allowed; }
+/* Why the boxes of the mail server are locked, above them in their card (issue 1850). */
+.settings-email-note { margin-bottom: var(--space-md); }
+.setting .cb + .description { padding-inline-start: 2rem; }
+.setting .cb { align-items: flex-start; }
+.setting .cb .cb-box { margin-top: 2px; }
+.setting .cb-label { font-weight: 500; }
+.setting-row .label { display: block; margin-bottom: 2px; }
+.setting-row .description { margin: 0 0 var(--space-sm); }
+.setting .label { min-height: 1.375rem; display: flex; align-items: center; }
+.setting-badge { position: absolute; top: 0; inset-inline-end: 0; height: 1.375rem; display: inline-flex; align-items: center; text-transform: none; letter-spacing: 0; }
+.setting:has(+ .setting) { padding-bottom: 0; }
+.setting + .setting .setting-badge { top: var(--space-md); }
+.setting-badge-legend { text-transform: none; letter-spacing: 0; }
+.settings-status .card-title { margin-top: 0; }
+.settings-status .kv dd { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+.status-jobs { display: inline-flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; }
+.input-with-unit { display: flex; align-items: center; gap: var(--space-sm); }
+.input-with-unit .input { width: 7.5rem; flex: none; }
+.input-unit { color: var(--gray-7); }
+.save-bar {
+  position: sticky; bottom: 0; z-index: 30; display: flex; align-items: center; justify-content: flex-end; gap: var(--space-sm); flex-wrap: wrap;
+  padding: 0.75rem var(--space-md); margin-top: var(--space-lg); background: var(--surface); border: 1px solid var(--gray-3);
+  border-radius: var(--radius-md); box-shadow: var(--shadow-md);
+}
+.save-bar-text { margin-inline-end: auto; font-weight: 600; color: var(--gray-9); }
+@media (max-width: 900px) {
+  .settings-nav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; top: calc(-1 * var(--space-md)); margin-top: calc(-1 * var(--space-md)); padding-block-start: calc(var(--space-md) + var(--space-xs)); }
+  .save-bar .btn { min-height: var(--touch, 44px); }
+}
+/* Server status (issue 341): a card as wide as what it says, the label of each line centred on its mark, then when it was checked and
+   Check again. */
+.settings-status .kv dt, .settings-status .kv dd { display: flex; align-items: center; min-height: 1.75rem; }
+.status-foot { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-md); padding-top: var(--space-sm); border-top: 1px solid var(--gray-2); }
+.settings-status .kv dd { justify-content: flex-end; }
+/* The two notes above the sections are one block (issue 341). */
+.settings-legend + .settings-legend { margin-top: calc(var(--space-xs) - var(--space-xl)); }

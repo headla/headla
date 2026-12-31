@@ -1,0 +1,158 @@
+/* ---------- field controls and formats (issue #1) ---------- */
+.badges { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; }
+.cell-link { color: var(--primary-text); text-decoration: underline; }
+.choice-row { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+/* A radio group with its clear button: the button is centred on the line of the choices. */
+.choice-row.choice-radio { align-items: center; }
+.choice-row > .radio-group, .choice-row > .cb-group { flex-direction: row; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+.choice-field { display: flex; flex-direction: column; align-items: flex-start; }
+.tag-suggestions { display: flex; flex-wrap: wrap; gap: 0.375rem; margin-top: 0.375rem; }
+.color-presets { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+.swatch { width: 1.5rem; height: 1.5rem; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--gray-6); cursor: pointer; padding: 0; }
+.swatch[aria-pressed="true"] { border-color: var(--gray-9); box-shadow: inset 0 0 0 2px var(--surface), 0 0 0 1px var(--gray-9); }
+/* A link in a hint stays on one line (a line break inside "A short guide" reads as two links). */
+a[data-testid$="-guide"] { white-space: nowrap; }
+/* a colour value in a cell (issue 249): a swatch with a ring that shows on both themes, the code beside it or for a screen reader */
+.color-chip-cell { display: inline-flex; align-items: center; gap: 0.5rem; vertical-align: middle; }
+/* a circle, so a light colour never looks like an empty check box; the ring and an inner shade keep white visible on both themes */
+.color-chip { display: inline-block; flex: none; width: 1.25rem; height: 1.25rem; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--gray-5), inset 0 0 0 3px color-mix(in srgb, var(--gray-9) 6%, transparent); }
+.color-code { font-size: inherit; line-height: 1.25rem; }
+/* a yes or a no as a tick or a cross, or as a switch that cannot be pressed */
+/* the tick and the cross are drawn alike, neutral, so neither looks heavier (issue 249) */
+.bool-icon { display: inline-flex; align-items: center; color: var(--gray-8); vertical-align: middle; }
+/* read-only: a flat outline with the colour of the admin's switches, no shadow and no pointer, so it does not look pressable */
+.bool-switch { display: inline-flex; align-items: center; box-sizing: border-box; width: 1.875rem; height: 1rem; padding: 2px; border-radius: 0.5rem; border: 1px solid var(--gray-5); background: transparent; vertical-align: middle; cursor: default; }
+.bool-switch.on { border-color: var(--primary); background: var(--primary-light); justify-content: flex-end; }
+.bool-switch-thumb { width: 0.625rem; height: 0.625rem; border-radius: 50%; background: var(--gray-5); }
+.bool-switch.on .bool-switch-thumb { background: var(--primary); }
+/* the field editor's pickers and their preview keep the gap of the sheet; the preview's form and table stand on one line (issue 249) */
+.presentation { display: flex; flex-direction: column; gap: var(--space-md); }
+.preview-title { margin-bottom: var(--space-sm); }
+.preview-grid { align-items: start; }
+.preview-cell { display: flex; align-items: center; min-height: 2.25rem; }
+.preview button.switch { min-height: 2.25rem; }
+/* the text and the preview have the edges and the gap of the two columns of the form (issue 341) */
+.md-editor { display: grid; row-gap: var(--space-md); column-gap: 2rem; }
+/* the text area is a block, so no line gap of an inline box is left under it: the field ends at the same place on both tabs */
+.md-editor .textarea { display: block; width: 100%; box-sizing: border-box; }
+.md-editor.with-preview { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 800px) { .md-editor.with-preview { grid-template-columns: minmax(0, 1fr); } }
+.md-preview { box-sizing: border-box; min-width: 0; line-height: 1.5; border: 1px solid var(--gray-3); border-radius: var(--radius-sm); padding: 0.5rem 0.75rem; background: var(--gray-0); overflow: auto; max-height: 26.25rem; }
+.md-view p, .md-view ul, .md-view ol, .md-view blockquote, .md-view pre { margin: 0 0 0.625rem; }
+.md-view .md-h1 { font-size: 1.25rem; margin: 0.75rem 0 0.5rem; }
+.md-view .md-h2 { font-size: 1.0625rem; margin: 0.75rem 0 0.5rem; }
+.md-view .md-h3 { font-size: 0.9375rem; margin: 0.625rem 0 0.375rem; }
+.md-view blockquote { border-inline-start: 0.1875rem solid var(--gray-4); padding-inline-start: 0.75rem; color: var(--gray-7); }
+.md-view code { font-family: var(--font-mono); font-size: 0.8125rem; background: var(--gray-1); padding: 1px 0.25rem; border-radius: 0.25rem; }
+.md-view pre { background: var(--gray-1); padding: 0.625rem 0.75rem; border-radius: var(--radius-md); overflow: auto; }
+.md-view pre code { background: none; padding: 0; }
+.md-view a { color: var(--primary-text); text-decoration: underline; }
+/* The first line of the preview starts where the first line of the text area does: the first block (a heading or a paragraph, at any
+   depth) has no top margin and a heading's line is no taller. Each block of the text is in a wrapper with `display: contents`, so the
+   first block is the first child of the first wrapper. */
+.md-view :is(h2, h3, h4, p, ul, ol, blockquote, pre):first-child { margin-top: 0; }
+.md-view > :first-child > :is(.md-h1, .md-h2, .md-h3):first-child { line-height: 1.25; }
+/* The toolbar is one row of equal buttons on a wide window. Its groups wrap as whole units: on a phone the groups are set apart by the
+   gap the buttons have (no rule, so no rule can hang at the end of a row), and every row starts at the left edge of the field. */
+.rt-toolbar { display: flex; flex-wrap: wrap; align-items: center; row-gap: 0.375rem; margin-bottom: 0.625rem; }
+/* The link form opens under the editor, clear of its text and border, at the left edge of the field (review of #431). While it is
+   open the editor has room for it under the text in the flow (a block, so the page can scroll the popover clear of the window bottom). */
+.rt { --rt-room: 21.25rem; position: relative; }
+.rt.rt-open::after { content: ""; display: block; height: var(--rt-room); }
+.rt-group { display: flex; align-items: center; gap: 0.25rem; }
+.rt-group + .rt-group { margin-inline-start: 0.5rem; padding-inline-start: 0.5rem; border-inline-start: 1px solid var(--gray-4); }
+.rt-anchor { display: inline-flex; }
+.rt-tool { width: 2.25rem; min-width: 2.25rem; height: 2.25rem; padding: 0; justify-content: center; }
+.rt-tool[aria-pressed="true"] { background: var(--primary-light); border-color: var(--primary); color: var(--primary-text); }
+/* A disabled tool keeps its frame and shape, only dimmed (issue #561 review): it is not the flat grey of other disabled buttons. */
+.rt-tool:disabled, .rt-tool:disabled:hover { background: var(--surface); border-color: var(--gray-4); opacity: 0.4; cursor: default; }
+.rt-tool svg { display: block; }
+.rt-letter { font-size: 0.9375rem; font-weight: 700; line-height: 1; }
+/* The room is part of the editor box, so the popover is placed from the bottom of the text (the room less an 8 px gap). It keeps 16 px
+   from the window edge. */
+.rt-link { position: absolute; z-index: 20; top: calc(100% - var(--rt-room) + 0.5rem); inset-inline-start: 0; width: 21.25rem; max-width: calc(100vw - 2rem); display: flex; flex-direction: column; gap: 0.75rem; margin: 0; padding: 1rem; border: 1px solid var(--gray-4); border-radius: var(--radius-md); background: var(--surface); box-shadow: var(--shadow-md); scroll-margin: 1rem; }
+.rt-link .field { margin: 0; gap: 0.25rem; }
+/* The item form gives a label without a description a 20 px margin (action-bar.css); the popover has its own spacing. */
+.rt-link .field > .label.label:first-child { margin: 0; }
+/* The box of the new-tab option is 20 px in a taller target (28 px, 44 px on a phone): most of the rest reaches into the gaps, so
+   the gaps seen around the box are about the gap seen between the fields (the label of a field has its own leading). */
+.rt-link > .cb { margin-block: -2px; }
+.rt-link-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+.rt-link-remove { margin-inline-end: auto; }
+.rt-link-problem { margin: 0; color: var(--red); }
+@media (max-width: 600px) {
+  /* On a phone the toolbar wraps onto as many rows as it needs, each group whole, with 44 px buttons drawn at their full size: the
+     gaps between the rows are the gaps between the buttons. The popover takes the width of the field. */
+  .rt-toolbar { justify-content: flex-start; gap: 0.5rem; }
+  /* The groups dissolve into one run of buttons, so the rows are full and balanced (12 buttons: 6 and 6), not 5, 5 and 2 (issue #586). */
+  .rt-group { display: contents; }
+  .rt-group + .rt-group { margin-inline-start: 0; padding-inline-start: 0; border-inline-start: 0; }
+  .rt-toolbar .btn.btn-sm.rt-tool { border-width: 0; border-radius: var(--radius-md); }
+  .rt-toolbar .rt-tool[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--primary); }
+  .rt-toolbar .btn.btn-sm.rt-tool:disabled { box-shadow: inset 0 0 0 1px var(--gray-4); }
+  .rt-link { inset-inline: 0; width: auto; max-width: none; }
+  /* The buttons of the form are drawn at their full 44 px, as the buttons of the page are, so the gap above them is the one seen. */
+  .rt-link-actions .btn.btn-sm:not(.icon-btn) { border-width: 0; border-radius: var(--radius-md); }
+  .rt-link > .cb { margin-block: -0.625rem; }
+  .rt { --rt-room: 25rem; }
+}
+.rt-area { min-height: 8.75rem; border: 1px solid var(--gray-5); border-radius: var(--radius-md); padding: 0.625rem 0.75rem; background: var(--surface); overflow: auto; }
+.rt-area:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+.rt-area:empty::before { content: attr(data-placeholder); color: var(--gray-6); }
+.rt-area h2, .rt-area h3, .rt-area h4 { font-size: 1rem; margin: 0.5rem 0; }
+.rt-area blockquote { border-inline-start: 0.1875rem solid var(--gray-4); margin: 0.5rem 0; padding-inline-start: 0.75rem; color: var(--gray-7); }
+.code-box { display: flex; align-items: flex-start; border: 1px solid var(--gray-4); border-radius: var(--radius-md); overflow: hidden; }
+.code-gutter { margin: 0; padding: 0.5rem 0.5rem; text-align: end; color: var(--gray-6); background: var(--gray-1); font-family: var(--font-mono); font-size: 0.8125rem; line-height: 1.5; user-select: none; }
+.code-area { border: 0; border-radius: 0; flex: 1; min-width: 0; line-height: 1.5; white-space: pre; overflow-x: auto; resize: none; }
+.code-status { display: flex; gap: 0.625rem; align-items: center; min-height: 1.75rem; margin-top: 0.25rem; font-size: 0.8125rem; }
+/* The Write and Preview tabs of a Markdown field, one pane at a time (issue #267): the row of tabs above the pane at its left
+   edge; the bar's line runs the full width of the field, under the menu button at the end. Side by side the row keeps its height and line and holds a heading
+   over each pane, "One at a time" and the menu. The preview is exactly as tall as the empty text area (its rows of the text
+   area's line, on a phone the larger line of a 16 px text area), so nothing below moves when the tab changes. */
+.md-field { --md-line: 1.3125rem; }
+/* one box height for the text area and the preview, empty or not: the rows of the line, plus the padding and the two borders (18 px) */
+.md-editor { --md-box: calc(var(--md-rows, 8) * var(--md-line) + 1.125rem); }
+.md-editor .textarea { line-height: var(--md-line); min-height: var(--md-box); border-radius: var(--radius-sm); }
+@media (max-width: 500px) { .md-field { --md-line: 1.5rem; } }
+.md-bar { display: flex; align-items: stretch; gap: var(--space-sm); min-height: 44px; box-sizing: border-box; margin-bottom: var(--space-sm); box-shadow: inset 0 -2px 0 var(--gray-3); }
+/* the label line: the label at the start, the Write and Preview tabs and the menu at the end; the help text stands under the editor */
+.md-head { padding-top: 1rem; /* the band of the "Changed" mark (below), always there, so nothing moves at the first edit and the tabs end at the field's edge */ display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: var(--space-sm); margin-bottom: 0; }
+.md-head > .label { margin-bottom: 0; align-self: center; }
+.md-head > .md-bar { flex: 0 1 auto; margin-bottom: 0; }
+.md-head .md-tabs-wrap { flex: 0 1 auto; }
+.md-bar .tab-row { box-shadow: none; } /* the bar draws one line under the tabs and the menu button */
+.md-tabs-wrap { display: flex; flex: 1 1 auto; min-width: 0; align-self: stretch; }
+.md-tabs-wrap > * { flex: 1 1 auto; min-width: 0; align-self: stretch; display: flex; }
+.md-tabs-wrap .tab-row { flex: 1 1 auto; width: 100%; align-self: stretch; }
+.md-bar .md-menu-btn { flex: none; align-self: stretch; margin-inline-start: auto; width: var(--touch, 44px); height: auto; border-radius: 0; justify-content: center; padding: 0; color: var(--gray-7); } /* a tab's height, no box, on the bar's line */
+/* side by side: the labelled row keeps the line of the tabs; a heading over each pane (the form's label style) and the menu at the end */
+.md-bar-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 2rem; align-items: center; border-bottom: 1px solid var(--gray-3); }
+.md-bar-col { display: flex; align-items: center; gap: var(--space-sm); min-width: 0; height: 100%; }
+.md-pane-title { font-size: 0.875rem; font-weight: 500; color: var(--gray-9); white-space: nowrap; }
+.md-bar-col .md-menu-btn { margin-inline-start: auto; align-self: stretch; }
+.md-menu-btn[aria-expanded=true] { background: var(--primary-light); color: var(--primary-text); }
+.md-pane[hidden], .md-preview[hidden] { display: none; }
+/* side by side, the text area is as tall as the preview next to it */
+.md-editor.with-preview .md-pane .textarea { min-height: 100%; }
+.md-field .md-preview { box-sizing: border-box; min-height: var(--md-box); line-height: var(--md-line); border-radius: var(--radius-sm); }
+.md-preview:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; }
+.md-empty { margin: 0; color: var(--gray-6); }
+/* the guide link of the hint never breaks inside its words */
+.md-guide { white-space: nowrap; }
+/* on a phone the guide link is a 44 px tall target; the padding that makes it so is taken back by the margin, so the lines of the hint
+   keep their spacing (issue #270) */
+@media (max-width: 600px) { .md-guide { display: inline-block; padding-block: 0.875rem; margin-block: -0.875rem; } }
+/* The "Side by side" row of the menu: its words, then a switch that shows off or on. */
+.md-switch-row { gap: var(--space-md); white-space: normal; }
+.md-switch-row .md-switch-words { flex: 1 1 auto; min-width: 0; }
+.md-switch-state { flex: none; margin-inline-start: 0.5rem; } /* the state word is the admin's switch label (14 px, the text colour) */
+.md-switch-row.on .switch-track { background: var(--primary); }
+.md-switch-row.on .switch-track::after { transform: translateX(1rem); }
+[dir=rtl] .md-switch-row.on .switch-track::after { transform: translateX(-1rem); }
+/* The form opens under the editor, at the Link button's edge (the page measures the button and sets `--rt-link-start`, from the inline-start edge, so
+   it holds in both directions, #914); on a phone it takes the width of the field (the rule above). */
+@media (min-width: 601px) { .rt-link { inset-inline-start: var(--rt-link-start, 0px); } }
+/* The band of the "Changed" mark lies in the gap between the rows (issue #1186): the box of a Markdown field is pulled up by the band, and the mark has the
+   band's height, so the tabs stand one row gap under the field above, as the box of every other field does, and no wider gap shows above the Body. */
+.item-fields > :has(> .md-field) { margin-top: -1rem; }
+.item-fields > :has(> .md-field) > .field-changed-note { line-height: 1rem; }

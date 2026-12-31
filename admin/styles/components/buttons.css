@@ -1,0 +1,46 @@
+/* ---------- buttons ---------- */
+/* The common look of a button (issue #407): 36 px high, 18 px of room on each side, 14 px semibold words, 10 px between an icon and the
+   words and 12 px before a leading icon, 8 px corners, and a light grey frame on the default button. */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem;
+  height: 2.25rem; padding: 0 1.125rem; border-radius: var(--radius-md); border: 1px solid transparent;
+  font: inherit; font-weight: 600; font-size: 0.875rem; cursor: pointer; white-space: nowrap;
+  transition: background .12s, border-color .12s, transform .06s;
+}
+.btn:has(> svg:first-child):not(.icon-btn, .icon-only) { padding-inline-start: 0.75rem; }
+.btn:active { transform: translateY(1px); }
+/* The keyboard focus: a 2 px ring 2 px outside the button, in every variant and size. */
+.btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.btn-filled { background: var(--primary); color: var(--on-primary); }
+.btn-filled:hover:not(:disabled) { background: var(--primary-hover); }
+.btn-light { background: var(--primary-light); color: var(--primary-text); }
+.btn-light:hover:not(:disabled) { background: var(--primary-light-hover); }
+.btn-outline { background: transparent; color: var(--primary); border-color: var(--primary); }
+.btn-outline:hover:not(:disabled) { background: color-mix(in srgb, var(--primary) 5%, transparent); }
+.btn-default { background: var(--surface); color: var(--gray-8); border-color: var(--button-edge); }
+.btn-default:hover:not(:disabled) { background: var(--gray-0); }
+.btn-subtle { background: transparent; color: var(--primary-text); }
+.btn-subtle:hover:not(:disabled) { background: var(--primary-light); }
+.btn-danger { background: var(--red-light); color: var(--red); border-color: var(--red); }
+.btn-danger:hover:not(:disabled) { background: var(--red-light-hover); }
+/* A Delete among many rows: outlined like its neighbours, red only under the pointer or the focus (issue 342). */
+.btn-quiet-danger:hover:not(:disabled), .btn-quiet-danger:focus-visible { color: var(--red); border-color: var(--red); background: var(--red-light); }
+.btn-danger-filled { background: var(--red-filled); color: var(--on-danger); }
+/* Disabled looks the same in every variant: a grey ground, dark grey words (4.5:1), a light frame, not faded (issue #407). */
+.btn:disabled, .btn:disabled:hover {
+  background: var(--gray-2); color: var(--gray-6); border-color: var(--gray-3); opacity: 1; cursor: not-allowed; transform: none;
+}
+.date-quick .btn-default:disabled, .date-quick .btn-default:disabled:hover { background: var(--surface); border-color: var(--gray-3); color: var(--gray-5); } /* Clear beside Now: the same outline, only paler (issue #1040); the other disabled buttons keep the grey ground of #407 */
+.btn-sm { height: 1.875rem; padding: 0 0.875rem; font-size: 0.75rem; }
+.btn-sm:has(> svg:first-child):not(.icon-btn) { padding-inline-start: 0.625rem; }
+.btn-xs { height: 1.625rem; padding: 0 0.625rem; font-size: 0.75rem; }
+.btn-block { width: 100%; }
+/* An icon button: a 28 px square (22 px small, 34 px large), the icon 16 px. */
+.icon-btn { width: 1.75rem; height: 1.75rem; padding: 0; border-radius: var(--radius-md); }
+.icon-btn.sm { width: 1.375rem; height: 1.375rem; }
+.icon-btn.lg { width: 2.125rem; height: 2.125rem; }
+/* A button that waits for something the person has to do first: flat grey; it can still be pressed, and then says what is missing. */
+.btn.is-waiting, .btn.is-waiting:hover:not(:disabled) { background: var(--gray-3); border-color: var(--gray-3); color: var(--gray-7); cursor: not-allowed; }
+/* A button that waits: it keeps its colours and shows a turning ring before its words; it takes no click (aria-disabled). */
+.btn.loading { cursor: progress; }
+.btn.loading .spinner { flex: none; }

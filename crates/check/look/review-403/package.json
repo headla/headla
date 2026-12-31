@@ -1,0 +1,14 @@
+{
+  "name": "headla-look-review-403",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Reference pictures of the text-like controls for the look review of issue 403 (not shipped).",
+  "license": "MIT",
+  "dependencies": {
+    "@mantine/core": "9.8.1",
+    "esbuild": "0.25.12",
+    "playwright-core": "1.56.1",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  }
+}

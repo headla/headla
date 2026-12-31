@@ -1,0 +1,45 @@
+# Version updates, weekly, one grouped pull request for each ecosystem.
+#
+# Every dependency of the project is pinned to one exact version (`=x.y.z`, `.github/scripts/check-pins.sh`) and every action to a
+# commit hash. `versioning-strategy: increase` raises the requirement to the new version and keeps it exact; the actions keep
+# their hash and get the version in the comment. A pull request of Dependabot is merged only after the same checks as any other
+# change: the maintainer who merges it signs off for it (the DCO check does not ask Dependabot, which cannot sign off).
+version: 2
+updates:
+  - package-ecosystem: "cargo"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    versioning-strategy: increase
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      cargo:
+        patterns: ["*"]
+
+  - package-ecosystem: "cargo"
+    directory: "/admin"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    versioning-strategy: increase
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      cargo-admin:
+        patterns: ["*"]
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(ci)"
+    groups:
+      actions:
+        patterns: ["*"]

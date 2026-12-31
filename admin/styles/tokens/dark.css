@@ -1,0 +1,63 @@
+/* What the dark theme changes: the declarations that lie over the light tokens. The build wraps them twice: in
+   `:root[data-theme="dark"]` and, for "system", in the media query (unless the theme is set to light). */
+  color-scheme: dark;
+  --scheme: dark;
+  /* Space navy: the page is #030409, cards #0e131f, raised surfaces #192234; ink #e9edf3, secondary text #a9b4c6; the accent is
+     cornflower #5a9bfc with navy text on it (7.3:1). Text and links use #7aaeff (7.7:1 on a card), a little lighter than the
+     first brief's #5a9bfc (6.6:1), to reach AAA. */
+  --surface: #0e131f;
+  --page: #030409;
+  --primary: #5a9bfc;
+  --primary-hover: #7aaeff;
+  --on-primary: #030409;
+  --on-primary-dim: rgba(3, 4, 9, 0.45);
+  --primary-light: rgba(90, 155, 252, 0.16);
+  --primary-light-hover: rgba(90, 155, 252, 0.26);
+  /* The search highlight in the dark theme: a dark amber, so the light text on it keeps its contrast (issue #105). */
+  --mark: #7a5c00;
+  --primary-text: #7aaeff;
+  --focus: #7aaeff;
+  --logo: url("/admin/brand/headla-mark-colour-on-dark.svg");
+  --logo-ring: #5a9bfc;
+  --logo-star: #ffffff;
+  --gray-0: #121a29;
+  --gray-1: #192234;
+  --gray-2: #212c42;
+  --gray-3: #2b3852;
+  --gray-4: #3a4a68;
+  --gray-5: #6b7a96;
+  --gray-6: #a9b4c6;
+  --gray-7: #b8c2d2;
+  --gray-8: #cfd6e2;
+  --gray-9: #e9edf3;
+  --red: #ff6b6b;
+  --red-light: rgba(224, 49, 49, 0.18);
+  --red-light-hover: rgba(224, 49, 49, 0.28);
+  --orange: #ff922b;
+  --orange-light: rgba(232, 89, 12, 0.18);
+  --blue: #74c0fc;
+  --blue-light: rgba(25, 113, 194, 0.22);
+  --green: #69db7c;
+  --green-light: rgba(43, 138, 62, 0.22);
+  --violet: #b197fc;
+  --violet-light: rgba(103, 65, 217, 0.26);
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 1px 0.1875rem rgba(0, 0, 0, 0.4), 0 0.25rem 0.625rem -0.375rem rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 0.5rem 1.5rem -0.5rem rgba(0, 0, 0, 0.6), 0 2px 0.375rem rgba(0, 0, 0, 0.4);
+  --shadow-dropdown: 0 1px 0.1875rem rgba(0, 0, 0, 0.4), 0 1.25rem 1.5625rem -0.3125rem rgba(0, 0, 0, 0.5), 0 0.625rem 0.625rem -0.3125rem rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 1px 0.1875rem rgba(0, 0, 0, 0.4), 0 2.25rem 1.75rem -0.4375rem rgba(0, 0, 0, 0.5), 0 1.0625rem 1.0625rem -0.4375rem rgba(0, 0, 0, 0.4);
+  --modal-edge: var(--gray-4); /* a dialog is as dark as the page under it: a line sets it apart */
+  --ink-disabled: #8a97ae; /* 6:1 on a card */
+  --button-edge: var(--gray-5); /* 4:1 on a dialog, as a control edge needs (WCAG 2.2 SC 1.4.11) */
+  --overlay: rgba(3, 4, 9, 0.7);
+  /* The dimmed page beside the open menu: on a dark page black at 40 % (the light value) hardly shows, so the page is dimmed as far as
+     under a dialog and reads as set back as it does in the light theme (issue #546 review). */
+  --scrim: rgba(3, 4, 9, 0.75);
+  --row-hover: var(--gray-1);
+  --select-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23a9b4c6' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --auth-bg: #0e131f;
+  --auth-text: #e9edf3;
+  --auth-dim: #a9b4c6;
+  --auth-input-bg: #060912;
+  --auth-border: #6b7a96;
+  --auth-placeholder: #8190aa;

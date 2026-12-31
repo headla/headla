@@ -1,0 +1,33 @@
+/* @fragment sizes */
+/* ---------- widths and the small size of the form components ---------- */
+.select-box.w-120, .field-box.w-120 { width: 7.5rem; flex: none; }
+/* "100 per page" shows whole, with its arrow (issue #513 review). */
+.dt-footer .select-box.w-120 { width: 8.75rem; }
+/* The page-size select shows "100 per page" whole in every language (issue #995). */
+.dt-footer .select-box.w-150 { width: 10.75rem; }
+.select-box.w-124 { width: 7.75rem; flex: none; }
+.select-box.w-150 { width: 9.375rem; flex: none; }
+.select-box.w-200 { width: 12.5rem; flex: none; }
+.select-box.w-280 { width: 17.5rem; flex: none; }
+.select-box.sm { min-height: 1.75rem; font-size: 0.8125rem; }
+.select-box.sm .select-trigger { height: 1.625rem; padding-inline-start: 0.5rem; }
+.dt-footer .select-box.sm { min-height: 2rem; }
+.dt-footer .select-box.sm .select-trigger { height: 1.875rem; }
+.preset { display: inline-block; }
+/* The recovery-code switch is a link like "Forgot your password?": it starts at the left edge of the code boxes, not 12 px in. */
+.code-field .code-switch { align-self: flex-start; height: auto; padding: 0; border: 0; background: none; font: inherit; cursor: pointer;
+  /* On a phone the link is a 44 px touch target with its text in the middle: the top margin takes the extra height above the text back,
+     so its text sits as far under the boxes as on a wide window, and as far above the dialog's buttons (issue #791). */
+  margin-top: calc(0.875rem + (1.125rem - var(--touch, 1.125rem)) / 2); }
+/* On the provider page the button follows the link at the stack's 16 px gap. The margins were set on the 390 px screenshot, where the
+   space above the link's text and below it come out within about 2 px of each other: 14 px above, 10 px taken off the gap below. */
+[data-testid=provider-pending] .code-switch { margin-bottom: -0.625rem; }
+.code-field .code-switch:hover { background: none; }
+.auth-form .field-box { background: var(--surface); }
+@media (max-width: 900px) {
+  .dt-filters > .select-box, .dt-filters .range-box { flex: 1 1 7.5rem; width: auto; }
+  .dt-filters .range-box { flex-basis: 100%; }
+  .pin { gap: 0.5rem; }
+  .pin-box { width: 44px; height: 44px; font-size: 1rem; }
+  .code-field .pin-box { width: 100%; height: 3rem; }
+}

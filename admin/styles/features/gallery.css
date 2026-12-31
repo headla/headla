@@ -1,0 +1,43 @@
+/* @fragment gallery */
+/* ---------- the components gallery ---------- */
+.gallery { display: flex; flex-direction: column; gap: var(--space-lg); }
+.demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(17.5rem, 100%), 1fr)); gap: 1rem 1.5rem; align-items: start; }
+.demo { display: flex; flex-direction: column; gap: 0.375rem; min-width: 0; }
+/* The caption of a demo is quieter than the field label under it, which is the label a form shows (issue #403). */
+.demo-label { font-size: 0.75rem; font-weight: 500; color: var(--gray-6); }
+/* Every number box of the gallery fills its column, as the other boxes do, so the states compare at one width. */
+.demo .number-box { width: 100%; }
+/* The loading indicator starts under its caption, as every other demo does. */
+.demo > .loader { justify-content: flex-start; padding: 0; }
+.demo .row { gap: 1rem; }
+/* A card's description wraps without leaving one word alone on its last line (issue #407). */
+.gallery-section > p { text-wrap: pretty; }
+/* Small demos of one component side by side as labelled groups of one row, with an even gap (issue #407). */
+.demo-row { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem 2.5rem; }
+/* Sample messages stacked as in the corner: one width, one under the other (issue #407). */
+.demo-stack { display: flex; flex-direction: column; gap: 1rem; width: 100%; max-width: 23.75rem; }
+/* Alerts of one row are one height (issue #407). */
+.demo-grid:has(.alert) { align-items: stretch; }
+.demo:has(.alert) > :last-child { flex: 1 1 auto; display: flex; }
+.demo:has(.alert) .alert { flex: 1 1 auto; }
+/* A tooltip drawn next to its control, as a sample (the real one floats over the page). */
+.demo .tooltip.sample { position: static; align-self: center; }
+/* A demo of a row of variants takes the whole width of its card, so the row stays on one line (issue #407). */
+.demo:has(> .row.wide), .demo:has(> .dt) { grid-column: 1 / -1; }
+/* The sample table of three short columns is as wide as a list of that many columns needs: since the last column takes the rest of the
+   row (issue #248), a full-width card would give the Status badges most of it (issue #407). */
+.demo > .dt { max-width: 40rem; }
+/* A button that opens an overlay is as wide as its words, as a button is on a page (issue #406). */
+.demo > .btn { align-self: flex-start; }
+/* Room for what a demo opens (issue #406): the popover and the menu open downwards into room of their own inside the card, and the
+   tooltip opens upwards into room above its button, so no open overlay covers another demo or leaves its card. The tooltip demo takes a
+   row of its own, so the room above its button does not push it below the buttons beside it. */
+.demo-room-popover { padding-bottom: 10.625rem; }
+.demo-room-menu { padding-bottom: 15rem; }
+.demo-room-tooltip { grid-column: 1 / -1; }
+.demo-room-tooltip > .btn { margin-top: 2.75rem; }
+/* Breadcrumbs as high as a row of tabs, so in one row of the gallery their words sit on the line of the words of the tabs. */
+.demo-crumbs { display: flex; align-items: center; min-height: 2.25rem; min-width: 0; }
+.demo-crumbs .breadcrumbs { margin-bottom: 0; }
+/* On a phone every item of the menu is a 44 px target, so the menu is taller. */
+@media (max-width: 600px) { .demo-crumbs { min-height: var(--touch); } .demo-room-menu { padding-bottom: 18.75rem; } }

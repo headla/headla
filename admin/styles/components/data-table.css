@@ -1,0 +1,434 @@
+/* ---------- DataTable: the one list component ---------- */
+.dt { --dt-row-h: 2.875rem; --dt-head-h: 2.5rem; overflow: visible; }
+.dt.density-compact { --dt-row-h: 2.125rem; --dt-head-h: 2.125rem; }
+.dt.density-comfortable { --dt-row-h: 3.75rem; --dt-head-h: 44px; }
+.dt-toolbar .grow, .dt-menu-item .grow { flex: 1; }
+.dt { display: flex; flex-direction: column; }
+.dt-scroll { position: relative; overflow: auto; flex: 1 1 auto; min-height: 0; max-height: max(20rem, calc(100vh - 18.75rem)); }
+/* a list that is the page's own content ends after its rows (issue #341: one card-height rule for every list) and is never taller than
+   the window: a longer list scrolls inside the card, under its header; its toolbar and footer keep one height */
+.main:has(> .page > .dt-fill) { display: flex; flex-direction: column; }
+.main:has(> .page > .dt-fill) > .page { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.main:has(> .page > .dt-fill) > .page > * { flex: none; }
+.main:has(> .page > .dt-fill) > .page > .dt-fill { flex: 0 1 auto; min-height: 0; }
+.main:has(> .page > .dt-fill) > .page > .dt-fill .dt-scroll { max-height: none; }
+/* The same inside the Settings hub (issue #313): the page is in the hub, beside its list. */
+.main:has(> .hub .dt-fill) { display: flex; flex-direction: column; }
+.main:has(> .hub .dt-fill) > .hub { flex: 1 1 0; min-height: 0; grid-template-rows: minmax(0, 1fr); }
+/* With the list above the page (the window is not wide enough for it beside), it takes its own row and the page the rest. */
+@media (max-width: 1366px) {
+  .main:has(> .hub .dt-fill) > .hub { grid-template-rows: auto minmax(0, 1fr); }
+}
+.hub-page:has(> .page > .dt-fill) { display: flex; flex-direction: column; min-height: 0; }
+.hub-page:has(> .page > .dt-fill) > .page { flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; }
+.hub-page:has(> .page > .dt-fill) > .page > * { flex: none; }
+.hub-page:has(> .page > .dt-fill) > .page > .dt-fill { flex: 0 1 auto; min-height: 0; }
+.hub-page:has(> .page > .dt-fill) > .page > .dt-fill .dt-scroll { max-height: none; }
+/* A page-filling list keeps its heading and three rows (issue #1302): in a low window or the largest text the card stays that tall and the page
+   scrolls instead. The floor is worked out in one place, `platform/row_fit.rs`, from the heights the browser draws (rows that wrap, a scrollbar);
+   a list with fewer rows stays as low as its rows. Both shells (the page and the Settings hub) take this one rule. */
+.dt-loading { opacity: .55; transition: opacity .12s; }
+.dt-skeleton-row { cursor: default; }
+.dt-skeleton-row:hover { background: var(--surface); }
+.dt-bar { display: block; height: 0.75rem; max-width: 100%; border-radius: 0.375rem; background: var(--gray-2); animation: dt-pulse 1.4s ease-in-out infinite; }
+.dt-bar-box { width: 1.125rem !important; height: 1.125rem; border-radius: 0.25rem; }
+@keyframes dt-pulse { 50% { opacity: .5; } }
+@media (prefers-reduced-motion: reduce) { .dt-bar { animation: none; } }
+/* The table is one grid (issue #1212): the columns are written once, on `.dt-grid`, and the header, the body and every row take them. */
+.dt-grid { display: grid; grid-template-columns: var(--dt-cols); min-width: max(100%, var(--dt-min)); outline: none; font-size: 0.875rem; }
+.dt-head, .dt-body, .dt-row { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; }
+/* An empty list without a header has no columns to make room for, so it does not scroll sideways. */
+.dt-grid:not(:has(.dt-row)) { min-width: 100%; }
+.dt-grid:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.dt-head { position: sticky; top: 0; z-index: 4; }
+.dt-row { background: var(--surface); }
+/* On a phone the table has the phone's grid: a column whose words another cell already says (its second line) is not drawn, so the row fits and
+   nothing scrolls under the pinned preview button (issue #380). */
+@media (max-width: 600px) {
+  .dt-grid { grid-template-columns: var(--dt-cols-phone); min-width: max(100%, var(--dt-min-phone)); }
+  /* A list of cards has no columns to share: its rows are blocks under each other, each with a grid of its own (the card's, below). */
+  .dt-grid:is(.dt-stack *, :has(.dt-body-row > .dt-link-cell), :has(.phone-stack)) { display: block; min-width: 100%; }
+  .dt-grid:is(.dt-stack *, :has(.dt-body-row > .dt-link-cell), :has(.phone-stack)) :is(.dt-head, .dt-body) { display: block; }
+  .dt-grid:is(.dt-stack *, :has(.dt-body-row > .dt-link-cell), :has(.phone-stack)) .dt-row { grid-template-columns: var(--dt-cols-phone); min-width: var(--dt-min-phone); }
+  /* A card does not scroll sideways, so its preview button has no edge cue (issue #1220). */
+  .dt-grid:is(.dt-stack *, :has(.dt-body-row > .dt-link-cell), :has(.phone-stack)) .dt-cell.pinned-end { box-shadow: none; }
+  /* A pinned column sticks after the pinned columns a phone draws, and the last of those draws the edge. */
+  .dt-cell.pinned { inset-inline-start: var(--pin-phone, var(--pin, 0)); }
+  .dt-cell.pinned-last:not(.pinned-last-phone) { box-shadow: none; }
+  .dt-cell.pinned-last:not(.pinned-last-phone)::after { content: none; }
+  .dt-cell.pinned-last-phone { box-shadow: var(--cue); }
+  .dt-cell.pinned-last-phone::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; width: 1px; background: var(--gray-3); opacity: var(--dt-less); pointer-events: none; }
+}
+.dt-head-row { background: var(--surface); }
+@media (hover: hover) and (pointer: fine) { .dt-body-row:hover { background: var(--row-hover); } }
+.dt-body-row { cursor: pointer; }
+.dt-body-row.selected { background: var(--primary-light); }
+/* The tint can be see-through (the dark theme, a custom theme): each cell lays it on the surface, so nothing shows through a pinned cell (issue #1220). */
+.dt-body-row.selected:not(.active) > .dt-cell { background: linear-gradient(var(--primary-light), var(--primary-light)), var(--surface); }
+/* The cells paint over the row, so the accent edge is drawn on the first cell (issue #512: the picked row was hardly visible). */
+.dt-body-row.active { background: color-mix(in srgb, var(--primary) 14%, var(--surface)); }
+.dt-body-row.active > .dt-cell:first-child { box-shadow: inset 3px 0 0 var(--primary); }
+.dt-body-row.selected.active { background: color-mix(in srgb, var(--primary) 12%, var(--surface)); }
+.dt-cell {
+  display: flex; align-items: center; min-width: 0; padding: 0 0.75rem; overflow: hidden;
+  white-space: nowrap; text-overflow: ellipsis; background: inherit; border-bottom: 1px solid var(--gray-2);
+}
+.dt-body-row .dt-cell { height: var(--dt-row-h); }
+.dt-cell.numeric { justify-content: flex-end; text-align: end; padding-inline-end: var(--dt-num-end); }
+.dt-cell > * { min-width: 0; }
+/* Tabular figures are for numbers: in text they would set every hyphen in a wide box ("self - test", issue #248 review). */
+.dt-cell:not(.numeric) { font-variant-numeric: normal; }
+/* A date, a moment or a number inside such a cell has them again, so the dates of a column line up; `date_width` measures with them (issue #1033). */
+.dt-cell .num { font-variant-numeric: tabular-nums; }
+/* Measuring the columns (issue #248): every cell at its natural width for one read of the page, then put back. */
+.dt-grid[data-measuring] .dt-row > .dt-cell { width: max-content !important; }
+.dt-grid[data-measuring] .dt-cell::before { display: none; }
+/* The first column starts at the card's padding, where the search box above and the count below start (issue #341). */
+.dt-row > .dt-cell:first-child:not(.dt-select) { padding-inline-start: var(--space-md); }
+.dt-cell > span:not(.badge):not(.avatar), .dt-cell > div { overflow: hidden; text-overflow: ellipsis; }
+.dt-head-row .dt-cell { height: var(--dt-head-h); border-bottom: 1px solid var(--gray-3); }
+/* Every heading with a title has a menu button 24 px wide, 4 px after its words and arrow, so it plainly belongs to that heading (issue #513).
+   A numeric column's words end where its numbers end, its arrow after them; its button stays in the end padding, the same distance from
+   the cell's end in every numeric column. */
+.dt-th { position: relative; font-size: 0.8125rem; font-weight: 700; color: var(--gray-9); user-select: none; padding-inline-end: 0.5rem; }
+.dt-th.numeric { padding-inline-end: var(--dt-num-end); }
+.dt-th:not(.numeric) > .dt-sort { flex: 0 1 auto; }
+.dt-menu-btn {
+  flex: none; width: 1.5rem; height: 100%; margin-inline-start: 0.25rem; padding: 0; display: grid; place-items: center;
+  background: none; border: 0; border-radius: 0.25rem; color: var(--gray-7); cursor: pointer;
+}
+.dt-th.numeric .dt-menu-btn { position: absolute; inset-inline-end: 0.5rem; top: 0; bottom: 0; margin: 0; }
+.dt-menu-btn:hover { background: var(--gray-1); color: var(--gray-9); }
+.dt-menu-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.dt-cell.pinned { position: sticky; z-index: 2; inset-inline-start: var(--pin, 0); }
+.dt-th.pinned, .dt-head-row .dt-select { z-index: 5; }
+/* The line after the last pinned column is drawn over its edge, not as a border: a border would take 1 px from a column fitted to its
+   content and cut its longest value (issue #248 review). */
+/* The cue of a pinned edge is written once (issue #1363): a shadow on the side of `--cue-side` (1 after the last pinned column, -1 before the preview
+   button; `--dt-dir` turns it for right-to-left), as strong as `--cue-amount` (the scroll numbers below). Every variant takes `var(--cue)`. */
+.dt { --dt-dir: 1; }
+[dir=rtl] .dt { --dt-dir: -1; }
+.dt-cell, .pinned-end {
+  --cue-side: 1; --cue-amount: var(--dt-less);
+  --cue: calc(var(--dt-dir) * var(--cue-side) * 0.1875rem) 0 0.3125rem -0.1875rem color-mix(in srgb, var(--shadow-ink) calc(var(--cue-amount) * 22%), transparent);
+}
+.pinned-end { --cue-side: -1; --cue-amount: var(--dt-more); }
+.dt-cell.pinned-last { box-shadow: var(--cue); }
+.dt-cell.pinned-last::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; width: 1px; background: var(--gray-3); opacity: var(--dt-less); pointer-events: none; }
+/* A table that scrolls sideways shows it (issue #1220): the pinned edges draw their line and shadow only while more columns lie under them. The
+   scroll position of the box drives two numbers, 1 while the box can scroll further to the end (`--dt-more`) or back to the start (`--dt-less`),
+   0 at that end and in a box that does not scroll (its timeline is not active, so the first value stays). Same technique as the tab rows. */
+@property --dt-more { syntax: "<number>"; inherits: true; initial-value: 0; }
+@property --dt-less { syntax: "<number>"; inherits: true; initial-value: 0; }
+@keyframes dt-edges {
+  0% { --dt-less: 0; --dt-more: 1; }
+  2% { --dt-less: 1; }
+  98% { --dt-more: 1; }
+  100% { --dt-less: 1; --dt-more: 0; }
+}
+.dt-scroll { animation: dt-edges linear both; animation-timeline: scroll(self inline); }
+/* The cue is a scroll state, not motion: people who ask for less motion keep it (the reset in base.css stops every animation). */
+@media (prefers-reduced-motion: reduce) {
+  .dt-scroll { animation: dt-edges linear both !important; animation-timeline: scroll(self inline) !important; }
+}
+.dt-select { justify-content: flex-start; padding: 0; padding-inline-start: var(--space-md); }
+/* The words beside the select-all box show only where the header has no titles (a phone, issue #545 review). */
+.dt-select-word { display: none; white-space: nowrap; }
+.dt-filler { padding: 0; }
+.dt-sort {
+  display: flex; align-items: center; gap: 0.25rem; flex: 1; min-width: 0; height: 100%; padding: 0; margin: 0;
+  background: none; border: 0; font: inherit; color: inherit; cursor: pointer; text-align: start;
+}
+.dt-sort:hover { color: var(--gray-9); }
+/* A sortable heading always shows its arrows, faint until sorted; the sorted column's arrow is solid (issue #407). */
+.dt-arrow { display: inline-flex; flex: none; opacity: .8; color: var(--gray-8); transition: opacity .12s; }
+.dt-sort:hover .dt-arrow, .dt-sort:focus-visible .dt-arrow { opacity: 1; }
+.dt-arrow.on { opacity: 1; color: var(--primary-text); }
+.dt-label { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 900px) { .dt-handle { display: none; } }
+.dt-handle { position: absolute; top: 0; inset-inline-end: 0; bottom: 0; width: 0.625rem; cursor: col-resize; touch-action: none; }
+/* The line stands on the edge of the cell, so a value ends as far from it as the next column's value starts after it: 12 px each side
+   (issue #248 review: the line stood 6 px after a fitted value). It shows only while the pointer is on the header row or the
+   handle has the keyboard focus, so no line stands between headings at rest (issue #407). */
+.dt-handle::after { content: ""; position: absolute; inset-inline-end: 0; top: 25%; bottom: 25%; width: 1px; background: transparent; }
+.dt-head-row:hover .dt-handle::after { background: var(--gray-3); }
+.dt-handle:hover::after, .dt-handle:focus-visible::after { width: 2px; background: var(--primary); }
+.dt-handle:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+/* A pinned column's edge is its line: its handle draws no second line beside it until the pointer is on it (issue 342). */
+.dt-th.pinned-last .dt-handle::after { background: transparent; }
+.dt-th.pinned-last .dt-handle:hover::after, .dt-handle:focus-visible::after { width: 2px; background: var(--primary); }
+.dt-resize-overlay { position: fixed; inset: 0; z-index: 200; cursor: col-resize; }
+.dt-check {
+  width: 1.5rem; height: 1.5rem; padding: 0; display: grid; place-items: center; cursor: pointer; color: var(--on-primary);
+  background: var(--surface); border: 1.5px solid var(--gray-5); border-radius: 0.25rem;
+}
+.dt-check:hover { border-color: var(--primary); }
+/* the place of the box in a row that cannot be selected (issue #1113): the cells of the row keep the places of the other rows' */
+.dt-select-gap { width: 1.5rem; height: 1.5rem; }
+.dt-check:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.dt-check[aria-checked="true"], .dt-check[aria-checked="mixed"] { background: var(--primary); border-color: var(--primary); }
+.dt-check svg { width: 0.75rem; height: 0.75rem; }
+.dt-bulk { display: flex; align-items: center; gap: 0.5rem; flex: 1; min-height: 1.875rem; flex-wrap: wrap; }
+/* The count reads as plain words, as large as the labels of the small buttons after it (issue #407). */
+.dt-bulk-count { font-size: 0.75rem; font-weight: 500; color: inherit; margin-inline-end: 0.25rem; }
+.dt-menu-title { margin: 0.25rem 0 0.5rem; font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-6); }
+/* The list of columns scrolls inside the panel, and a shadow at the top or the bottom says there is more (it shows only where the list is cut off). */
+.dt-menu-list {
+  list-style: none; margin: 0 0 0.5rem; padding: 0; flex: 0 1 auto; min-height: 0; overflow-y: auto;
+  background:
+    linear-gradient(var(--surface) 30%, transparent) top / 100% 1.5rem no-repeat local,
+    linear-gradient(transparent, var(--surface) 70%) bottom / 100% 1.5rem no-repeat local,
+    radial-gradient(farthest-side at 50% 0, color-mix(in srgb, var(--gray-9) 18%, transparent), transparent) top / 100% 0.625rem no-repeat scroll,
+    radial-gradient(farthest-side at 50% 100%, color-mix(in srgb, var(--gray-9) 18%, transparent), transparent) bottom / 100% 0.625rem no-repeat scroll;
+}
+.dt-menu-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.1875rem 0; }
+.dt-toolbar { flex: none; min-height: 3.5rem; }
+/* One row, 3.5rem high, while its controls fit; in a narrower card the pages go to a second row, so none is cut off (issue #1208). */
+.dt-footer { flex: none; min-height: 3.5rem; box-sizing: border-box; flex-wrap: wrap; padding-block: 0.6875rem; }
+.dt-footer .dimmed { white-space: nowrap; }
+.dt-footer > .pagination { margin-inline-start: auto; flex-wrap: wrap; }
+
+/* The bar above the rows keeps its height (issue #257): opening the right panel narrows the table, and selecting rows swaps the search and the
+   filters for the bulk bar; neither may move the rows. On a wide window the bulk bar does not wrap: what does not fit scrolls sideways inside it. */
+@media (min-width: 901px) {
+  .dt-toolbar { min-height: 4rem; box-sizing: border-box; }
+  .dt-bulk { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; padding-block: 0.1875rem; scrollbar-width: thin; }
+  .dt-bulk > * { flex: none; }
+  .dt-bulk > .grow { flex: 1 0 0; }
+}
+/* The footer on a phone: the count on a line of its own, then the page size and the pages in one row. */
+@media (max-width: 600px) {
+  .dt-footer { justify-content: space-between; }
+  .dt-footer [data-testid=item-count] { flex: 1 1 100%; }
+  .dt-footer .grow { display: none; }
+}
+/* A numeric header ends where its numbers end, its arrow after the words in the cell's end padding (issue #546 review). */
+.dt-th.numeric .dt-sort { justify-content: flex-end; }
+.dt-th.numeric .dt-arrow { margin-inline-end: -1rem; }
+.dt { --dt-num-end: 3.25rem; }
+/* A row that has a page is a link (issue #252): its first cell holds an empty link laid over the cell, so that the browser opens the page in a
+   new tab on Ctrl/Cmd-click and on a middle click, and offers "open in a new tab" in its menu. */
+.dt-link-cell { position: relative; }
+.dt-row-link { position: absolute; inset: 0; }
+/* The preview button at the end of a row stays in view when a narrow window scrolls the table sideways. */
+.pinned-end { position: sticky; inset-inline-end: 0; z-index: 2; box-shadow: var(--cue); }
+.pinned-end::after { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 1px; background: var(--gray-3); opacity: var(--dt-more); pointer-events: none; }
+/* The preview button ends 16 px from the card's edge (issue #268); the cell before it gives the 12 px to the chip. */
+.dt-preview { justify-content: flex-end; padding-inline: 0 var(--space-md); }
+.dt-preview-head { padding: 0; }
+/* A cell with a second line that only a phone shows (what the hidden columns would say, issue 341). */
+/* A note or a name that is longer than its column wraps onto more lines and its row grows, rather than ending in "..." (the collections list, the
+   names of API tokens). */
+.dt-cell > span.note-wrap { white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; overflow-wrap: anywhere; }
+.dt-body-row:has(.note-wrap) > .dt-cell { height: auto; min-height: var(--dt-row-h); padding-block: 0.5rem; }
+.two-line { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.two-line > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.phone-line { display: none; }
+@media (max-width: 600px) { .phone-line { display: block; } }
+/* On a phone the name of a row that has a page, and the second line of a cell, show whole on as many lines as they need (issue 341). */
+@media (max-width: 600px) {
+  .dt-body-row .dt-cell { height: auto; min-height: var(--dt-row-h); padding-block: 0.375rem; box-sizing: border-box; white-space: normal; }
+  .dt-body-row .dt-link-cell { white-space: normal; line-height: 1.3; }
+  .dt-body-row .dt-link-cell > span:not(.badge) { display: block; white-space: normal; overflow: visible; overflow-wrap: anywhere; }
+  /* The time too takes a second line rather than being cut: a phone shows no tooltip (issue #380). */
+  .two-line > span { white-space: normal; overflow: visible; }
+  .two-line > .phone-line { overflow-wrap: anywhere; }
+  /* A short line that must read as one ("Item ID · Ordered by time", issue 286) never breaks inside a word. */
+  .two-line > .phone-line.keep-line { overflow-wrap: normal; }
+}
+/* On a phone a list whose rows open a page, or a table that asks for it (`DataTable { stack }`, #546 review), stacks each row (issue
+   105): the select box at the start, the preview button at the end, and between them every value on a line of its own after its
+   column's name, the lines the same distance apart (issue #248 review). The header keeps the select-all box; its titles stay for screen
+   readers. */
+@media (max-width: 600px) {
+  .dt-grid:is(.dt-stack *, :has(.dt-body-row > .dt-link-cell)) .dt-head-row { grid-template-columns: auto minmax(0, 1fr) auto !important; min-width: 0 !important; }
+  .dt-grid:is(.dt-stack *, :has(.dt-body-row > .dt-link-cell)) .dt-head-row .dt-th {
+    position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
+  }
+  .dt-grid:is(.dt-stack *, :has(.dt-body-row > .dt-link-cell)) .dt-head-row .dt-preview-head { grid-column: 3; }
+  .dt-grid:is(.dt-stack *, :has(.dt-body-row > .dt-link-cell)) .dt-head-row .dt-filler { display: none; }
+  /* The select-all box says "Select all" beside it: the header shows no titles here (issue #545 review). A list without selection (a person
+     who may only read it) has no header row left to show. */
+  .dt-grid:is(.dt-stack *, :has(.dt-body-row > .dt-link-cell)) .dt-head-row .dt-select { grid-column: 1 / span 2; gap: 0.75rem; }
+  .dt-grid:is(.dt-stack *, :has(.dt-body-row > .dt-link-cell)) .dt-head-row .dt-select-word { display: inline; font-size: 0.875rem; font-weight: 500; cursor: pointer; }
+  .dt-grid:is(.dt-stack *, :has(.dt-body-row > .dt-link-cell)) .dt-head-row:not(:has(.dt-select)) { display: none; }
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) {
+    grid-template-columns: auto minmax(0, 1fr) auto !important; grid-template-rows: minmax(2.75rem, auto); grid-auto-rows: auto; min-width: 0 !important; padding-block: 0.75rem; border-bottom: 1px solid var(--gray-2);
+  }
+  /* Every one-line value has one close 28 px line, a chip or a word, so the labels are evenly spaced (issue #546 review). */
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-cell { height: auto; min-height: 1.75rem; padding-block: 2px; border-bottom: 0; }
+  /* The 44 px box stands on the card's first line, centred on it, level with the first value and the preview button (issue #1221; #764 had
+     it centred on the card's height, #248 and #545 at the top). */
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-select { grid-column: 1; grid-row: 1; align-self: center; height: 1.75rem; min-height: 1.75rem; padding-block: 0; }
+  .dt-grid:is(.dt-stack *, :has(.dt-body-row > .dt-link-cell)) .dt-head-row { border-bottom: 1px solid var(--gray-3); } /* titles hidden: the row draws it */
+  .dt-grid:is(.dt-stack *, :has(.dt-body-row > .dt-link-cell)) .dt-head-row > .dt-cell { border-bottom: 0; }
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-cell:not(.dt-select):not(.dt-preview):not(.dt-filler) {
+    grid-column: 2; justify-content: flex-start; text-align: start; padding-inline: 0.75rem 0.5rem; gap: 0.5rem;
+    /* Label and value start at the top of the value's 21 px line, a chip as a word, so the labels are evenly spaced; the value keeps 12 px
+       from the preview button, or 16 px from the card (#546 review). */
+    align-items: baseline;
+  }
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)):not(:has(> .dt-preview)) > .dt-cell:not(.dt-select):not(.dt-filler) { padding-inline-end: var(--space-md); }
+  /* Issue #1221: the box and the button stand on the card's first line (row 1, at least 44 px high), level with the first value, which is
+     centred on that row with its label; every later line spans to the last column and keeps 16 px from the card's edge. */
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-cell:not(.dt-select):not(.dt-preview):not(.dt-filler) { grid-column: 2 / -1; padding-inline-end: var(--space-md); }
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-cell:is(.dt-select + .dt-cell, :first-child):not(.dt-select):not(.dt-preview):not(.dt-filler) { grid-column: 2; grid-row: 1; min-height: 2.75rem; padding-block: 0.71875rem; padding-inline-end: 0.5rem; }
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)):not(:has(> .dt-preview)) > .dt-cell:is(.dt-select + .dt-cell, :first-child):not(.dt-select):not(.dt-filler) { padding-inline-end: var(--space-md); }
+  /* A card with no box, button or link has nothing of 44 px on its first line, which is then as high as the others (issue #1574). */
+  .dt-stack .dt-body-row:not(:has(> :is(.dt-select, .dt-preview, .dt-link-cell))) { grid-template-rows: auto; }
+  .dt-stack .dt-body-row:not(:has(> :is(.dt-select, .dt-preview, .dt-link-cell))) > .dt-cell:first-child:not(.dt-filler) { min-height: 1.75rem !important; padding-block: 2px !important; }
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-cell:not(.dt-select):not(.dt-preview)::before {
+    content: attr(data-label); flex: 0 0 calc(var(--dt-label, 88) * 0.0625rem); font-size: 0.8125rem; line-height: 1.3125rem; color: var(--gray-7); white-space: normal; overflow-wrap: anywhere; align-self: baseline;
+    margin-inline-end: 0.5rem; /* with the gap of the cell, 1rem between the longest label and the values (issue #1574) */
+  }
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-cell:not(.dt-select):not(.dt-preview) > * { align-self: baseline; } /* label and value share one baseline (issue #586) */
+  /* A status chip keeps its own height in every script (issue #1519) and stays level with its label (the label is at the top of its line, as every card has it). */
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-cell > .badge { height: 1.25rem; min-height: 0; padding-block: 0; }
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-filler { display: none; }
+  /* The columns of a card stand under each other, so a pinned one keeps its line: no offset and no edge (issue #1213). It stays the
+     box its row link lies over, so the link covers this cell only. */
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-cell.pinned { position: relative; inset-inline-start: auto; border-inline-end: 0; }
+  /* The active card's first cell draws the accent edge, pinned or not. */
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-cell.pinned:not(.active > :first-child) { box-shadow: none; }
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-cell.pinned::after { display: none; }
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)):last-child { border-bottom: 0; } /* the footer draws that line (issue #545 review) */
+  /* One rule (issue #764, replacing #563): the button sits in a cell of the box's height, centred on the card's height, so the two are level
+     and the same space is above and below it in every card; a list without a box (read-only) has it at the same place. */
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-preview { grid-column: 3; grid-row: 1; height: 1.75rem; min-height: 1.75rem; padding-block: 0; align-self: center; overflow: visible; }
+  /* A list without selection (a person who may only read it) starts its values at the card's 16 px edge. */
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)):not(:has(> .dt-select)) > .dt-cell:not(.dt-preview):not(.dt-filler) { padding-inline-start: var(--space-md); }
+  /* The list runs on with the page, so no row is cut off under the card's footer: the page scrolls, not the card. */
+  .dt-scroll { max-height: none; }
+  .main:has(> .page > .dt-fill), .main:has(> .page > .dt-fill) > .page { display: block; }
+  .hub-page:has(> .page > .dt-fill), .hub-page:has(> .page > .dt-fill) > .page { display: block; }
+}
+/* A moment ("Dec 20, 2026 at 10:58 UTC") is one line in every list (review 2 of issue 109). In a stacked phone card it stays beside its
+   label, in the value column: when it does not fit there it breaks once, between the day and the clock, each half kept whole. */
+.dt-cell > .moment { white-space: nowrap; }
+/* A moment is isolated from the text around it, so a right-to-left sentence keeps its own order (issue #1361). */
+.moment, .moment-half { unicode-bidi: isolate; }
+.moment > .moment-half { white-space: nowrap; }
+/* A moment's cell has a tooltip with the full ISO 8601 time and the zone's name. It has no underline: a dotted one looked like a link or an
+   error (issue #995 review). */
+@media (max-width: 600px) {
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-cell > .moment { white-space: normal; min-width: 0; }
+}
+/* A column the phone does not draw (`Column::hidden_on_phone`, issue 409): its words are in the second lines of the first cell. */
+@media (max-width: 600px) { .dt-hidden-on-phone { display: none !important; } }
+/* On a phone a row whose When cell has second lines (`.phone-stack`) is stacked (issue 409): the action's badge on the first line, the When cell
+   under it with its second lines, and the preview button at the right over both. The header keeps the first title only. */
+@media (max-width: 600px) {
+  /* The header would name one column above rows that name four things: a stacked table has no header on a phone (issue 409). */
+  .dt-grid:has(.phone-stack) .dt-head-row { display: none; }
+  .dt-body-row:has(.phone-stack) { grid-template-columns: minmax(0, 1fr) auto !important; grid-template-rows: repeat(var(--dt-lines, 1), auto); min-width: 0 !important; border-bottom: 1px solid var(--gray-2); padding-block: 0.875rem; }
+  .dt-body-row:has(.phone-stack) > .dt-cell { border-bottom: 0; align-items: flex-start; min-height: 0; padding-block: 0; }
+  .dt-body-row:has(.phone-stack) > .dt-cell:has(.badge) { padding-inline-start: var(--space-md); }
+  .dt-body-row:has(.phone-stack) > .dt-cell:has(.badge) { order: -1; }
+  .dt-body-row:has(.phone-stack) > .dt-cell:not(.dt-preview):not(.dt-filler) { grid-column: 1; }
+  .dt-body-row:has(.phone-stack) > .dt-preview { grid-column: 2; grid-row: 1 / -1; align-self: center; align-items: center; height: 1.25rem; min-height: 1.25rem; overflow: visible; padding-block: 0; } /* the one rule of issue #764: centred on the card's height; the button keeps its whole border (issue #512) */
+  .dt-body-row:has(.phone-stack) > .dt-filler { display: none; }
+  /* The columns of this card stand under each other too, so a pinned one keeps its line: no offset, no edge, no shadow (issue #1321). */
+  .dt-body-row:has(.phone-stack) > .dt-cell.pinned { position: relative; inset-inline-start: auto; border-inline-end: 0; }
+  .dt-body-row:has(.phone-stack) > .dt-cell.pinned:not(.active > :first-child) { box-shadow: none; }
+  .dt-body-row:has(.phone-stack) > .dt-cell.pinned::after { display: none; }
+}
+/* The Columns menu (issue 341): the table behind it is dimmed, so no part of a row shows at its edges; the row-height choices are three equal
+   parts from edge to edge, the same edges as the buttons under them; the small buttons have an outline, so they read as buttons on a phone. */
+/* The page is dimmed only behind the sheet of a phone: beside a small menu the table whose columns change stays in view (issue 342). */
+@media (max-width: 600px) { .popover-scrim:has(+ [data-testid=columns-popover]) { background: var(--overlay); } }
+/* Each choice is as wide as its word plus the same room on both sides (issue 342: "Comfortable" touched its edges). */
+.dt-density .segmented { display: flex; width: 100%; box-sizing: border-box; }
+.dt-density .segmented .seg-btn { flex: 1 1 auto; justify-content: center; min-width: 0; padding-inline: 0.875rem; }
+/* The Columns menu (issue 342): its button shows that the menu is open and stays above the dim; a pinned column's pin is filled in the
+   colour of the main button; on a phone the menu is a sheet along the bottom edge, the whole width of the window. */
+.btn[data-testid=columns-menu][aria-expanded=true], .btn[data-testid=columns-menu][aria-expanded=true]:hover:not(:disabled) { position: relative; z-index: 92; background: var(--primary-light); border-color: var(--primary); color: var(--primary-text); }
+/* The Columns menu (issue #248 review). The whole list shows when the window has room (the panel is a column: only the list gives way, and
+   a shadow then says it scrolls). The small buttons are the admin's outlined buttons, disabled ones too, in joined groups, each group named
+   over the list; a pinned column's pin is filled. On a phone they are 44 px touch targets and the menu is a sheet with a grip, its title
+   and a close button, Reset and Done the same width above the safe area. */
+[data-testid=columns-popover] { display: flex; flex-direction: column; --mini: 1.875rem; }
+[data-testid=columns-popover] > * { flex: none; }
+[data-testid=columns-popover] > .dt-menu-list { flex: 0 1 auto; }
+.dt-menu-head { display: flex; align-items: center; gap: 0.5rem; }
+.dt-menu-head .dt-menu-title { flex: 1; }
+.dt-sheet-grip, .dt-sheet-close { display: none; }
+.dt-menu-heads { display: flex; gap: 0.5rem; margin: 0 0 0.25rem; font-size: 0.6875rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gray-6); }
+.dt-menu-heads > span:not(.grow) { flex: none; text-align: center; white-space: nowrap; }
+.dt-group-pin { width: var(--mini); }
+.dt-group-order, .dt-group-width { width: calc(var(--mini) * 2 - 1px); }
+.dt-group-menu { width: var(--mini); }
+.dt-group { display: inline-flex; flex: none; }
+.dt-mini { width: var(--mini); height: var(--mini); min-height: 0; padding: 0; gap: 0; line-height: 0; border-color: var(--gray-4); color: var(--gray-8); }
+.dt-group > .dt-mini + .dt-mini { margin-inline-start: -1px; border-start-start-radius: 0; border-end-start-radius: 0; }
+.dt-group > .dt-mini:has(+ .dt-mini) { border-start-end-radius: 0; border-end-end-radius: 0; }
+/* The button rule that gives a button with a leading icon 12 px at the start would push the pin off centre (issue #489). */
+.btn.dt-mini, .btn.dt-mini:has(> svg:first-child) { padding: 0; }
+.dt-mini svg { display: block; flex: none; width: 0.875rem; height: 0.875rem; margin: 0; }
+.dt-mini:hover:not(:disabled), .dt-mini:focus-visible { position: relative; z-index: 1; }
+.dt-mini.on, .dt-mini.on:hover:not(:disabled) { background: var(--primary-light); border-color: var(--primary); color: var(--primary-text); }
+.dt-mini.on svg { fill: currentColor; }
+/* A disabled button inside a joined group keeps the group's frame and fades, so the group's outline stays whole (issue #248); a lone
+   disabled button takes the grey ground of every variant instead (issue #407). */
+.dt-mini:disabled, .dt-mini:disabled:hover { background: var(--surface); color: var(--gray-8); border-color: var(--gray-4); opacity: .55; }
+.dt-menu-foot { margin-top: 0.625rem; }
+@media (max-width: 600px) {
+  [data-testid=columns-popover] { --mini: 44px; }
+  .dt-sheet-grip { display: block; position: absolute; top: 0.375rem; left: 50%; width: 2.25rem; height: 0.25rem; margin-left: -1.125rem; border-radius: 2px; background: var(--gray-3); }
+  .dt-sheet-close { display: inline-flex; width: var(--touch); height: var(--touch); margin-inline-end: -0.5rem; }
+  .dt-menu-head { margin-top: 0.25rem; }
+  .dt-menu-head .dt-menu-title { margin: 0; font-size: 1.0625rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--gray-9); }
+  .dt-menu-foot > .btn { flex: 1 1 0; }
+  /* The sheet covers the button that opened it: the button stays under the dim, not over the sheet's rows. */
+  .btn[data-testid=columns-menu][aria-expanded=true], .btn[data-testid=columns-menu][aria-expanded=true]:hover:not(:disabled) { z-index: auto; }
+  /* Narrower gaps leave a name like "Published on" room for one line beside the 44 px buttons. */
+  .dt-menu-item, .dt-menu-heads { gap: 0.375rem; }
+  /* Four rows of buttons in the space of three: a collection of fourteen fields still shows its whole list on a 844 px window (issue #1379). */
+  .dt-menu-item { padding-block: 0.125rem; }
+  /* A stacked list has no column widths to change: the heading's menu button takes the place of the width buttons (issue #513). */
+  .dt-group-width { display: none; }
+}
+@media (max-width: 600px) {
+  /* bottom is marked too: a popover placed above its trigger is held by an inline bottom edge (issue #393).
+     `.popover` too: the popover's own 12 px padding would otherwise win and put Done 12 px from the bottom edge. */
+  .popover[data-testid=columns-popover] {
+    left: 0 !important; right: 0; top: auto !important; bottom: 0 !important; width: auto !important; max-height: calc(100dvh - 3.5rem) !important;
+    border-radius: var(--radius-md) var(--radius-md) 0 0 !important; border-width: 1px 0 0 !important; box-shadow: var(--shadow-md); padding: var(--space-md) var(--space-md) calc(1.5rem + env(safe-area-inset-bottom));
+  }
+}
+
+/* The buttons of a field row end at the card's edge, where the Columns button above ends (issue 342): the last cell has the card's padding. */
+.dt-row > .dt-cell:last-child:not(.dt-filler):not(.dt-preview) { padding-inline-end: var(--space-md); }
+.field-actions { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: nowrap; margin-inline-start: auto; }
+.field-actions .field-menu { display: none; }
+/* Add field is the main action of the fields card: at the right, before Columns (issue 342). */
+.dt-toolbar > .fields-add { order: 3; margin-inline-start: auto; }
+/* "Add field" and "Add index" are as wide as each other in every card that has one (issue #1061) */
+.dt-toolbar > .fields-add { min-width: 7.5rem; justify-content: center; }
+.dt-toolbar > .fields-add ~ [data-testid=columns-menu] { margin-inline-start: 0; }
+
+/* The heading menu opens over the Columns menu when it was asked from there. */
+.popover[data-testid=head-menu] { z-index: 93; }
+.popover-scrim:has(+ [data-testid=head-menu]) { z-index: 92; }
+
+/* On a phone the menu button is a 44 px target; the headings keep room for it (issue #513). */
+@media (max-width: 600px) {
+  .dt { --dt-num-end: 4.5rem; }
+  .dt-th { padding-inline-end: 0.25rem; }
+  /* The full height of its heading, not the 44 px square that phone.css gives every .icon-btn (issue #511). */
+  .dt-menu-btn { width: var(--touch); }
+  .dt-th .dt-menu-btn { height: 100%; }
+  .dt-th.numeric .dt-menu-btn { inset-inline-end: 0.25rem; }
+}
+/* A wrapping note keeps room at the card's edge, so its words never touch or pass the border (#269 review). */
+.dt-body-row > .dt-cell:has(> .note-wrap) { padding-inline-end: var(--space-md); box-sizing: border-box; }
+/* A moment in a stacked phone card is one line (#1169): its label stands on a line above it, and the moment has the whole width of the card, so it
+   never breaks between the day and the clock ("Last sign-in" and its 25 characters did not fit beside each other). */
+@media (max-width: 600px) {
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-cell:has(> .moment) { flex-wrap: wrap; row-gap: 0; }
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-cell:has(> .moment)::before { flex: 1 0 100%; }
+  .dt-body-row:is(.dt-stack *, :has(> .dt-link-cell)) > .dt-cell > .moment { white-space: nowrap; }
+}
+/* A row whose fields cell gives a reason (issue #1980) grows to hold it; its cells wrap and share one top line. */
+.dt-body-row:has(.index-reason) > .dt-cell { height: auto; min-height: var(--dt-row-h); align-items: flex-start; padding-block: 0.75rem; white-space: normal; overflow: visible; }
+.dt-body-row:has(.index-reason) > .dt-cell > span { overflow: visible; overflow-wrap: anywhere; }
+.index-fields { display: flex; flex-direction: column; gap: 0.25rem; }

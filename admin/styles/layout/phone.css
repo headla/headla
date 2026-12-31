@@ -1,0 +1,205 @@
+/* ---------- narrow windows (the shell is a menu button up to 900 px): content wraps instead of overflowing ---------- */
+@media (max-width: 900px) {
+  .kv dd .badge { white-space: normal; height: auto; min-height: 1.375rem; padding-block: 0.1875rem; }
+  .page-head { flex-wrap: wrap; }
+  .page-head .grow { flex: 1 1 10rem; }
+  .card-head { flex-wrap: wrap; }
+  /* every row of tabs stays one row and scrolls sideways (issue #341: no tabs on a second line) */
+  .segmented { display: flex; flex-wrap: nowrap; max-width: 100%; overflow-x: auto; scrollbar-width: none; }
+  .segmented .seg-btn { flex: none; white-space: nowrap; }
+  /* The row of sections of Settings scrolls as a whole (its own code brings the current section into view). */
+  .settings-nav .tab-row { overflow: visible; max-width: none; flex: none; min-width: 100%; }
+  .range-box, .dt-filters .range-box { min-width: 0; }
+  .range-box .field-input { min-width: 0; padding: 0 0.25rem; }
+}
+
+/* ---------- phone: every button, link and field is a target of at least 44 px (issue #195) ---------- */
+@media (max-width: 600px) {
+  :root { --touch: 44px; }
+  /* One header on every page (issue #341): the icon tile, then the title with the description right under it, then the buttons on the
+     line of the title (issue #508: the tile stays on a phone, as on a wide window, and the description sits under the title, not under the
+     row of buttons). A stacked header (more buttons than fit beside the title) puts them on a row of their own under the description. */
+  .page-head:not(.sticky) { display: grid; grid-template-columns: [text] minmax(0, 1fr) [acts] auto; align-items: center; column-gap: var(--space-sm); row-gap: 0; }
+  .page-head:not(.sticky):has(> .coll-tile) { grid-template-columns: [tile] auto [text] minmax(0, 1fr) [acts] auto; column-gap: var(--space-md); }
+  /* A head with a labelled button (+ New role, Use the API) is stacked too: beside the words the button would squeeze the title to a few
+     letters. The Export and Import of the data model (`phone-icon`, issues #459, #495) keep their words on a phone, so they stack too. */
+  :is(.page-head.stacked, .page-head:has(> .page-actions > .btn:not(.icon-btn))):not(.sticky) { grid-template-columns: [text] minmax(0, 1fr); }
+  :is(.page-head.stacked, .page-head:has(> .page-actions > .btn:not(.icon-btn))):not(.sticky):has(> .coll-tile) { grid-template-columns: [tile] auto [text] minmax(0, 1fr); }
+  /* The tile, the title block and the buttons are centred on one another (issue #508, review round 2): the tile and the buttons span
+     the two rows of the title and the description. */
+  /* The tile stands on the line of the title, as on a wide window, not centred between the title and its description (#914). */
+  .page-head:not(.sticky) > .coll-tile { grid-column: tile; grid-row: 1; align-self: start; }
+  .page-head:not(.sticky) > .grow { display: contents; }
+  .page-head:not(.sticky) .title-row { grid-column: text; grid-row: 1; }
+  /* The title sits at the foot of its row (as high as the buttons), so the description follows it with no gap. */
+  .page-head:not(.sticky):has(.subtitle) .title-row { align-self: start; }
+  .page-head:not(.sticky) .subtitle { grid-column: text / -1; grid-row: 2; align-self: start; margin-top: 0; } /* to the right edge, also under the buttons: they stand on the line of the title only (#1802) */
+  /* A stacked head's buttons have the row under the description, but its panel toggle stays on the line of the title, at the right edge, as
+     on every other head (#914). The head with the Export and Import grid keeps its own place for the toggle. */
+  .page-head:is(.stacked, :has(> .page-actions > .btn:not(.icon-btn))):not(.sticky, :has(> .page-actions > .btn.phone-icon)) { position: relative; }
+  .page-head:is(.stacked, :has(> .page-actions > .btn:not(.icon-btn))):not(.sticky, :has(> .page-actions > .btn.phone-icon)) > .page-actions > .aside-toggle { position: absolute; top: 0; inset-inline-end: 0; }
+  .page-head:is(.stacked, :has(> .page-actions > .btn:not(.icon-btn))):not(.sticky, :has(> .page-actions > .btn.phone-icon)):has(> .page-actions > .aside-toggle) .title-row { padding-inline-end: calc(var(--touch) + var(--space-sm)); }
+  .page-head:not(.sticky) > .page-actions { grid-column: acts; grid-row: 1; align-self: start; } /* on the line of the title, as the tile (#914) */
+  /* Its buttons start at the left edge of the title and the description above them, so no empty gap is left before them (#546 review). */
+  :is(.page-head.stacked, .page-head:has(> .page-actions > .btn:not(.icon-btn))):not(.sticky) > .page-actions { grid-column: 1 / -1; grid-row: 3; justify-content: flex-start; margin-inline-start: 0; margin-top: var(--space-sm); }
+  .page-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--space-sm); margin-inline-start: auto; }
+  .breadcrumbs { align-items: flex-start; flex-wrap: nowrap; }
+  .breadcrumbs > * { font-size: 0.875rem; }
+  .breadcrumbs > :not(a, .sep, :last-child) { line-height: calc(var(--touch) - 0.375rem); } /* a part that is no link (a group name) too */
+  .breadcrumbs > .sep { line-height: calc(var(--touch) - 0.375rem); } /* the links, the separators and the first line of the page's own part share one centre line (issue #762) */ /* the last part gives way with an ellipsis, so "Users /" never stands alone on a line (issue 568) */
+  /* The page's own part is read whole (issue #762): it wraps at the break points of the title (after "@" and dots, see title_break) and a
+     word wider than the row breaks last; the links before it keep their ellipsis. The 3 px clip padding stays, the line is taller. */
+  .breadcrumbs > .current:last-child { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; text-wrap: balance; line-height: 1.3; padding-block: 0.8125rem 0.625rem; }
+  .btn, .btn-sm, .btn-xs, .btn-lg, .page-btn { height: var(--touch); min-height: var(--touch); }
+  /* The upload box of the file chooser: its "Upload files" end is the whole inside of the box, 44 px high (the box is 46 px with its border). */
+  .media-upload .drop-zone { padding-inline-end: 0; overflow: hidden; align-items: stretch; }
+  .media-upload .drop-zone > .drop-text { align-self: center; }
+  .media-upload .drop-again { height: auto; min-height: var(--touch); padding-inline: 0.875rem; border-width: 0; border-inline-start-width: 1px; border-radius: 0; }
+  .notification-close { width: var(--touch); height: var(--touch); }
+  .alert-close { width: var(--touch); height: var(--touch); margin: -12px -12px -12px 0; }
+  /* A small button keeps its drawn 30 px (an icon-only copy button its 30 px square); the rest of its 44 px target is clear room
+     around it, a transparent border, so the small size still shows on a phone (issue #407). The frame is drawn inside. */
+  .btn.btn-sm:not(.icon-btn), .btn.copy-btn.icon-only:not(.redirect-row .copy-btn) {
+    border-style: solid; border-width: 7px 0; border-color: transparent !important; background-clip: padding-box;
+    border-radius: var(--radius-md) / calc(var(--radius-md) + 7px); padding-inline: 0.9375rem;
+  }
+  .btn.copy-btn.icon-only:not(.redirect-row .copy-btn) { width: var(--touch); border-width: 7px; border-radius: calc(var(--radius-md) + 7px); padding: 0; }
+  .btn-sm.btn-default, .copy-btn.icon-only.btn-default:not(.redirect-row .copy-btn) { box-shadow: inset 0 0 0 1px var(--gray-4); }
+  .btn-sm.btn-outline { box-shadow: inset 0 0 0 1px var(--primary); }
+  .btn-sm.btn-danger, .btn-sm.btn-quiet-danger:is(:hover, :focus-visible) { box-shadow: inset 0 0 0 1px var(--red); }
+  .copy-btn.copied:not(.redirect-row .copy-btn) { box-shadow: inset 0 0 0 1px var(--green); }
+  .btn.btn-sm:disabled, .btn.copy-btn.icon-only:disabled { box-shadow: none; }
+  /* In a table's toolbar a small button stands beside the 44 px search box, so it is drawn at the full 44 px of the row. */
+  .dt-toolbar .btn.btn-sm:not(.icon-btn) { border-width: 0; border-radius: var(--radius-md); }
+  /* Its frame is the colour of the search box's frame beside it (issue #546 review). */
+  :is(.dt-toolbar, .dt-filters) > .btn-sm.btn-default:not([aria-expanded=true]):not(:disabled) { box-shadow: inset 0 0 0 1px var(--gray-5); }
+  /* The Filter and Columns buttons under the full-width search box share the row, half each: none floats alone (issue #561 review). */
+  .dt-toolbar:has(.filter-toggle):not(:has(> .dt-filters.foldable)) > .grow { display: none; }
+  .dt-toolbar:has(.filter-toggle):not(:has(> .dt-filters.foldable)) .dt-filters > .input-icon { flex: 1 1 100%; }
+  .dt-toolbar:has(.filter-toggle):not(:has(> .dt-filters.foldable)) > [data-testid=columns-menu], .dt-toolbar:has(.filter-toggle):not(:has(> .dt-filters.foldable)) .dt-filters > .filter-toggle { flex: 1 1 calc(50% - var(--space-sm) / 2); justify-content: center; }
+  /* The small icon button keeps its drawn 22 px square inside its 44 px target in the same way. */
+  .btn.icon-btn.sm { width: var(--touch); height: var(--touch); border: 11px solid transparent !important; background-clip: padding-box; border-radius: calc(var(--radius-md) + 11px); }
+  .page-btn { min-width: var(--touch); }
+  .icon-btn, .icon-btn.plus, .icon-btn.lg, .page-actions > .icon-btn, .dt-mini { width: var(--touch); height: var(--touch); }
+  /* The "…" of a row stands beside Edit: drawn 30 px like it, with the rest of its 44 px target clear room around it. */
+  .field-actions .field-menu.icon-btn { flex: none; position: relative; width: 1.875rem; min-width: 1.875rem; border-style: solid !important; border-width: 7px 0 !important; border-color: transparent !important; background-clip: padding-box; border-radius: var(--radius-md) / calc(var(--radius-md) + 7px); box-shadow: inset 0 0 0 1px var(--gray-4); }
+  /* the box is the drawn button (issue #1168): the rest of the 44 px width is a hit area that reaches 7 px beyond each side */
+  .field-actions .field-menu.icon-btn::after { content: ""; position: absolute; inset-block: 0; left: 50%; width: max(100%, var(--touch)); transform: translateX(-50%); }
+  /* the cell's own clip would cut the hit area where the menu ends at the edge of its box */
+  .dt-cell > .field-actions { overflow: visible; }
+  .header .btn { min-width: var(--touch); width: auto; height: var(--touch); padding: 0; }
+  /* Sign out is its icon alone here: no room before a leading icon, so the icon sits in the middle of its square (issue #544). */
+  .header .btn:has(> svg:first-child) { padding-inline-start: 0; }
+  .field-box .field-input { height: var(--touch); margin-block: -1px; }
+  /* The button at the end of a box is drawn inside it, as on a wide window; the rest of its 44 px target is a transparent border (review of issue #1257). */
+  .field-btn:not(.step-btn) {
+    width: var(--touch); height: var(--touch); margin: -1px -1px -1px 0; border: 5px solid transparent; background-clip: padding-box;
+    border-radius: calc(var(--radius-sm) + 5px); box-shadow: inset 0 0 0 1px var(--gray-4);
+  }
+  /* The steppers reach over the 1 px borders of the box above and below them, so each is 44 px high in a box as high as every other. */
+  .stepper { --step: var(--touch); margin-block: -1px; }
+  .read-value .read-value-text { min-height: var(--touch); }
+  /* The file field is a 44 px target on a phone (its box has a 1 px border, so the hidden input fills 34 px of a 36 px box). */
+  .drop-zone { min-height: calc(var(--touch) + 2px); font-size: max(16px, 1rem); } /* its words as large as the words of every phone box */
+  .drop-zone:has(> .drop-again) .drop-text { white-space: normal; overflow-wrap: anywhere; padding-block: 0.375rem; } /* the prompt wraps beside its button, it is not cut (#1169) */
+  .tags-box .tags-text, .multi-trigger, .input.color-hex { height: var(--touch); }
+  .perm { height: var(--touch); min-width: var(--touch); }
+  .swatch { width: var(--touch); height: var(--touch); }
+  @container (max-width: 420px) { .swatch-group { grid-template-columns: repeat(4, max-content); } }
+  .menu-item, .lb-option { min-height: var(--touch); }
+  .cell-link, .dt-cell a { display: inline-flex; align-items: center; min-height: var(--touch); }
+  /* A block, not a flex box, so a cut link still ends in an ellipsis; the line height (with the 3 px above and below) makes the 44 px target. */
+  .breadcrumbs a { display: block; line-height: calc(var(--touch) - 0.375rem); }
+  .input, .select { height: var(--touch); }
+  .select-box, .field-box, .select-box.sm, .dt-footer .select-box.sm { min-height: var(--touch); }
+  .select-box .select-trigger, .select-box.sm .select-trigger, .dt-footer .select-box.sm .select-trigger { height: var(--touch); margin-block: -1px; }
+  .select-clear { width: var(--touch); height: var(--touch); inset-inline-end: 1.375rem; }
+  button.switch, button.cb, .rd, .segmented .seg-btn, .check, .cb { min-height: var(--touch); }
+  .sw { width: var(--touch); height: var(--touch); }
+  .rt-tool { width: var(--touch); min-width: var(--touch); height: var(--touch); min-height: var(--touch); }
+  .nav-link, .nav-group-head, .header-account, .auth-link { min-height: var(--touch); }
+  .auth-link { display: inline-flex; align-items: center; }
+  .dt, .dt.density-compact, .dt.density-comfortable { --dt-head-h: calc(var(--touch) + 1px); }
+  .dt.density-compact { --dt-row-h: var(--touch); }
+  /* the box of a table's checkbox stays small; the button around it is the target */
+  .dt-check, .dt-check[aria-checked] { position: relative; width: var(--touch); height: var(--touch); background: transparent; border: 0; }
+  .dt-select-gap { width: var(--touch); height: var(--touch); }
+  .dt-select { padding-inline-start: 0; }
+  .dt-check::before {
+    content: ""; position: absolute; inset: 0; margin-block: auto; margin-inline: var(--space-md) auto; width: 1.5rem; height: 1.5rem; box-sizing: border-box;
+    border: 1.5px solid var(--gray-5); border-radius: 0.25rem; background: var(--surface);
+  }
+  .dt-check:hover::before { border-color: var(--primary); }
+  .dt-check[aria-checked="true"]::before, .dt-check[aria-checked="mixed"]::before { background: var(--primary); border-color: var(--primary); }
+  .dt-check svg { position: relative; }
+  .chip button { position: relative; width: var(--touch); height: var(--touch); margin: -11px; }
+  /* The box is as high as a text box: the 44 px line of its field fills it, so no padding is added above and below (issue #1324). */
+  .tags-box { padding-block: 0; }
+  .tags-box .chip { margin-block: 0.5rem; } /* every line of tags is as high as the line of the text field, and the buttons of two lines do not overlap */
+}
+
+/* ---------- phone, 500 px and below: a field with text under 16 px makes iOS Safari zoom the page when it gets the focus (issue #258);
+   the Small text size stays at 16 px here ---------- */
+@media (max-width: 500px) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="hidden"]), select, textarea { font-size: max(16px, 1rem) !important; }
+  /* A select box's value is as large as the value of the text box above it, so a form's values are one size (issue #546 review). */
+  .select-box, .field-box { font-size: max(16px, 1rem); }
+}
+
+/* ---------- phone: a dialog is a card over the dimmed page, in the middle, as high as its content and at most the window less 16 px
+   on each side; a long one scrolls its body with the buttons in a footer that stays in view (issue #258). The buttons sit 16 px under
+   the text, not at the bottom of the window (the review of issue #406). A sheet fills the window. The close button is a 44 px target. ---------- */
+@media (max-width: 600px) {
+  .overlay:not(.side) { padding: var(--space-md); align-items: center; overflow: clip; }
+  .modal { max-width: none; max-height: calc(100dvh - 2 * var(--space-md)); display: flex; flex-direction: column; }
+  .modal.side { max-height: 100dvh; }
+  /* the footer spans the card to its edges: clipped to the card's rounded corners */
+  .modal:not(.side) { overflow: clip; }
+  .modal-head { flex: none; }
+  .modal-head .icon-btn { width: var(--touch); height: var(--touch); }
+  .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 0; }
+  .modal-foot { position: sticky; bottom: 0; margin-top: calc(-1 * var(--space-sm)); margin-inline: calc(-1 * var(--space-md)); padding: var(--space-sm) var(--space-md) var(--space-md); background: var(--surface); }
+}
+
+/* ---------- phone: the calendar days and the sort buttons are targets of 44 px too (issue #258; a slider thumb is one at every width, issue 247) ---------- */
+@media (max-width: 600px) {
+  .cal-day, .cal-nav { width: var(--touch); height: var(--touch); }
+  .time-pick { --time-row: var(--touch); }
+  .time-box .field-input { padding-inline-end: 0.25rem; }
+  /* The Starts row of a date and time on a phone (review of 250, then of #431): "at" stands between the boxes as on a wide window, with
+     6 px on each side, and the time box is 120 px, so both boxes show their whole hint; the time box ends at the right edge of the field.
+     The note of the zone sits under the boxes, the gap of a hint; Now and Clear start their own row at the left edge of the field. */
+  .datetime-input, .datetime-input.with-quick { grid-template-columns: minmax(0, 1fr) auto 7.5rem; column-gap: 0.375rem; }
+  .datetime-input > .time-box { max-width: none; }
+  .datetime-input > .zone-note { grid-column: 1 / -1; grid-row: 2; margin: -0.25rem 0 0; }
+  .datetime-input > .date-quick { grid-column: 1 / -1; grid-row: 3; justify-self: start; }
+  /* Narrower Today, Now and Clear (still 44 px targets), so a date box beside them shows its whole placeholder. */
+  .date-quick .btn { padding: 0 0.625rem; min-width: 4rem; }
+  .item-fields .choice-clear { height: var(--touch); padding: 0 0.625rem; font-size: 0.875rem; } /* the size of Now and Clear beside it */
+  .cal-grid th { width: var(--touch); }
+  .dt-sort { min-width: var(--touch); }
+  /* A slider row is as tall as a 44 px input, and its clear button is a 44 px target. */
+  .slider-line { --sl-slot: var(--touch); }
+  .slider { margin-block: 0; }
+  /* On a phone the initials give their room to the name, so it is not cut (issue #341). */
+  .user-name .avatar { display: none; }
+  /* A person's name (or the email of a person without one) stays on one line in its card and ends in "…" when it is longer, as a table
+     cell never wraps (issue #546 review); the whole of it is in the quick look. */
+  .dt-body-row .user-name { min-width: 0; }
+  .dt-body-row .user-name > span { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  /* the preview's form and table rows are as tall as a 44 px input, so the two stand on one line (issue 249) */
+  .preview button.switch, .preview-cell { min-height: var(--touch); }
+}
+/* On a phone the small arrows that move a field are left out (they would be under 44 px, issue 341): the order is changed on a wider window. */
+/* A field row on a phone: Edit and the "…" menu (move up, move down, delete), issue 342. */
+@media (max-width: 600px) { .field-actions .field-delete { display: none; } .field-actions .field-menu { display: inline-flex; } }
+
+/* Switches one under another in a sheet: their 44 px targets touch, with no gap added, so they stand as close as on a wide window and
+   evenly apart (review of #509). */
+@media (max-width: 600px) {
+  .modal-body > button.switch + :is(button.switch, .disclosure) { margin-top: calc(-1 * var(--space-md)); }
+}
+/* The two labelled buttons of a head that keeps its description beside the title (Use the API, New token) share the row in two equal halves (#1169). */
+@media (max-width: 600px) {
+  .page-head > .page-actions:has(> .head-inline) > .btn:not(.icon-btn) { flex: 1 1 0; min-width: 0; justify-content: center; }
+}

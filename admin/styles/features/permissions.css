@@ -1,0 +1,266 @@
+/* ---------- permission grid: three-state cells ---------- */
+.perm { display: grid; place-items: center; width: 2.875rem; height: 1.875rem; padding: 0; border-radius: var(--radius-sm); border: 1.5px solid var(--gray-4); background: transparent; color: var(--gray-6); cursor: pointer; }
+.perm:hover { filter: brightness(0.96); }
+.perm:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.perm.allow { background: var(--primary-light); border-color: var(--primary); color: var(--primary-text); }
+.perm.deny { background: var(--red-light); border-color: var(--red); color: var(--red); }
+.perm svg { width: 1rem; height: 1rem; }
+.dt-body-row:has(.matrix-cell) .dt-cell { height: 3.875rem; }
+.dt:has(.matrix-cell) .dt-scroll { max-height: none; }
+.matrix-cell { align-items: flex-start; }
+select.preset { width: 8.25rem; }
+
+/* ---------- roles: the Access table, its cells, the plain-words box and the side panel (issue #106) ---------- */
+.level-cell { display: flex; align-items: center; width: 100%; }
+.level-btn {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 44px; padding: 0 0.25rem; overflow: hidden; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--gray-4); background: transparent; color: var(--gray-7); font: inherit; font-size: 0.8125rem; font-weight: 600; line-height: 1.25; cursor: pointer;
+}
+.level-btn:hover { filter: brightness(0.96); }
+/* The cell whose menu is open stays marked, so the menu is tied to it. */
+.level-btn[aria-expanded="true"] { box-shadow: 0 0 0 3px var(--focus); }
+.level-btn:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* Every cell is one line, 44 px high, its content centred: the words of the level and, for Some, a few words after them that always fit (the whole note is the tooltip of the button). */
+.level-text { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 0.375rem; min-width: 0; max-width: 100%; white-space: nowrap; }
+.level-line { flex: none; display: inline-flex; align-items: center; gap: 0.375rem; }
+.level-note { min-width: 0; font-size: 0.8125rem; font-weight: 500; }
+.level-main { display: flex; flex-direction: row; align-items: center; justify-content: center; gap: 0.375rem; min-width: 0; max-width: 100%; }
+/* A note with a second part (a limit, and what is filled in) stands on two lines inside the 44 px of the cell. */
+.level-stack { flex-direction: column; gap: 0; line-height: 1.2; }
+.level-more { font-size: 0.75rem; }
+/* No is the quiet one: a faint outline and a faint word, so that All and Some are what stands out in a table with many of them. */
+.level-btn.level-no { border-color: var(--gray-5); background: transparent; color: var(--gray-6); font-weight: 500; }
+.level-btn.level-no:hover { border-color: var(--gray-7); filter: none; }
+.level-btn.level-all { background: var(--green-light); border-color: var(--green); color: var(--green); }
+.level-btn.level-some { background: var(--violet-light); border-color: var(--violet); color: var(--violet); }
+.level-btn.level-blocked { background: var(--red-light); border-color: var(--red); color: var(--red); }
+/* A deny stored on the public role before issue #576: kept, not applied, so it reads like No with a dashed edge. */
+.level-btn.level-void { border-color: var(--gray-5); border-style: dashed; background: transparent; color: var(--gray-6); font-weight: 500; }
+.level-btn svg { width: 0.875rem; height: 0.875rem; flex: none; }
+/* The table leaves 6 px at its end, so the boxes of the last column are as far from the edge of the card as the boxes of the first are from the names. */
+.access-table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; }
+.access-table th, .access-table td { padding: 0.625rem 0.75rem; text-align: start; vertical-align: middle; border-bottom: 1px solid var(--gray-2); }
+/* The header row is the plain row of a table, the group headings are grey bands in small capitals: two looks, so they never read as one block
+   (issue 342). */
+.access-table thead th { font-size: 0.8125rem; font-weight: 600; color: var(--gray-7); background: var(--surface); border-bottom: 1px solid var(--gray-3); }
+/* The four action columns have one width, fixed, whatever their notes say; the Collection column takes the rest. */
+.access-table th.act, .access-table td.cell { text-align: center; width: 10.625rem; }
+.access-table td.cell { padding-inline: 0.375rem; padding-block: 0.375rem; }
+/* The table's text starts where the box "In plain words" above starts, and its grey band runs to the card's edges (issue 341). */
+.access-table tr > :first-child { padding-inline-start: var(--space-md); }
+/* The last column ends as far from the card's edge as the box "In plain words" does: an empty cell at the end of each row holds the room,
+   so the four columns of actions keep one width (issue 342). Only for the table: the cards of a phone have their own padding. */
+@media (min-width: 760px) {
+  .access-table tr::after { content: ""; display: table-cell; width: calc(var(--space-md) - 0.375rem); border-bottom: 1px solid var(--gray-2); }
+  .access-table thead tr::after { border-bottom-color: var(--gray-3); }
+  .access-table tbody tr:last-child::after { border-bottom: 0; }
+  .access-table tr.group-row::after { background: var(--gray-1); }
+  .access-table tr.group-row:not(:first-child)::after { border-top: 1px solid var(--gray-2); }
+}
+.access-table th.coll { padding-block: 0.375rem; }
+.access-table td.cell.na { border-bottom: 1px solid var(--gray-2); }
+/* Muted words in the line, size and height of the chips beside them (#546 review), so they read as one more state of the row. */
+/* "Does not apply" is the muted chip of a read-only No, so a row never mixes chips and bare words (issue #546 review). */
+.level-na { display: inline-flex; align-items: center; height: 1.625rem; padding: 0 0.625rem; border-radius: 0.8125rem; background: var(--gray-1); font-size: 0.8125rem; font-weight: 500; line-height: 1.25; color: var(--gray-7); }
+.level-btn.level-some svg { display: inline-block; }
+.access-table th.coll { font-weight: 600; color: var(--gray-9); overflow-wrap: anywhere; }
+.access-table tbody tr:last-child > * { border-bottom: 0; }
+.access-table tr.group-row:not(:first-child) th { border-top: 1px solid var(--gray-2); }
+.access-table tr.group-row th { padding-block: 0.375rem; font-size: 0.6875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gray-7); background: var(--gray-1); }
+/* Below 760 px each collection is a card: its name, then the four actions in a 2x2 grid, each with its own label. */
+/* The note of a policy page: it starts where the cards below it start (issue 1328): inside the frame of the card, 1rem in; on a phone the
+   card has no frame, so the note starts at the edge. */
+.policy-note { margin: 0; padding: 0.75rem 1rem; }
+@media (max-width: 759px) {
+  .policy-note { padding-inline: 0; }
+  .access-table, .access-table tbody { display: block; width: auto; margin-inline-end: 0; }
+  .access-table thead { display: none; }
+  /* One level on a phone: the page of the role has no frame of its own, only the card of each collection has. */
+  /* Only the Permissions tab: the other tabs keep the card, so their fields are framed and start at the edge of the tabs (#546 review). */
+  .role-body.card:has(.access-table) { border: 0; background: none; box-shadow: none; }
+  /* Without the card's frame the box "In plain words" is the first framed block: it starts at the card's place, so the gap under the tabs
+     is the gap of every other tab (#546 review). */
+  .role-body.card:has(.access-table) > .plain-box { margin-top: 0; }
+  /* Two rows of a card are further apart than a label is from its button (issue 342). */
+  .access-table tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-md) 0.5rem; margin: 0 0 0.625rem; padding: var(--space-sm) var(--space-lg); border: 1px solid var(--gray-3); border-radius: var(--radius-md); background: var(--surface); }
+  .access-table th.coll { grid-column: 1 / -1; padding: 0; border: 0; }
+  .access-table tr.group-row { display: block; padding: 0; border: 0; background: none; }
+  .access-table tr.group-row th { display: block; padding: 0.25rem 0; border: 0; background: none; }
+  .access-table td.cell.na { display: none; }
+  .access-table td.cell { display: block; width: auto; min-width: 0; padding: 0; border: 0; text-align: start; }
+  /* A Some cell is about 130 px wide in the card (360 px phone): "Some · some fields" did not fit on one line, so the note stands under the word (issue 1328). */
+  .access-table .level-btn:not(.level-inherited) .level-text:not(.level-stack) .level-main:has(.level-note) { flex-direction: column; gap: 0; line-height: 1.2; }
+  .access-table .level-btn:not(.level-inherited) .level-text:not(.level-stack) .level-main:has(.level-note) .level-dot { display: none; }
+  .access-table td.cell::before { content: attr(data-act); display: block; margin-bottom: 0.25rem; font-size: 0.75rem; font-weight: 600; color: var(--gray-7); }
+}
+.plain-box { margin: var(--space-md); padding: var(--space-md) var(--space-lg); border: 1px solid var(--gray-3); border-radius: var(--radius-md); background: var(--gray-1); }
+.plain-title { margin: 0 0 0.25rem; font-size: 0.875rem; font-weight: 600; color: var(--gray-9); }
+.plain-head { margin: 0; font-weight: 600; color: var(--gray-9); }
+.plain-list { margin: var(--space-xs) 0 0; padding-inline-start: 1.25rem; color: var(--gray-8); }
+.plain-base { margin: var(--space-xs) 0 0; font-size: 0.8125rem; color: var(--gray-7); overflow-wrap: anywhere; }
+.plain-list li { margin: 2px 0; }
+/* The fields of a tab fill the card, as on the page of a person; only running text keeps a line length that reads well. */
+.role-tab { padding: var(--space-md) var(--space-lg); }
+.role-tab > p { max-width: 72ch; } /* the built-in note (.description) uses the card's full width (issue #740) */
+@media (max-width: 600px) { .role-tab { padding: var(--space-md); } }
+.role-tab > .description { text-wrap: balance; font-size: 0.875rem; line-height: 1.25rem; color: var(--gray-7); margin: 0; } /* the card's full width, body size (review of #239); balanced lines leave no lone word or short last line (issues #508, #679, #740) */
+/* The line in a role's tab has the gap of the stack above and below it, nothing more, so the parts are evenly spaced (issue #546 review). */
+.role-tab .divider { margin: 0; }
+/* The allowed addresses: the help and the reason of a refusal are body size, each clear of what stands over it (issue #1517). */
+.role-addresses { outline: none; }
+.role-addresses > :is(.description, .error-text) { margin-top: 0.25rem; font-size: 0.875rem; line-height: 1.25rem; text-wrap: pretty; }
+/* The name and description a person who may only read roles reads: label over value, as plain words at the card's full width. */
+.details-read { grid-template-columns: minmax(0, 1fr); gap: 2px; font-size: 0.875rem; margin: 0; }
+.details-read dt { font-size: 0.8125rem; font-weight: 600; color: var(--gray-7); } /* a label reads unlike its value (review of #239) */
+/* Words, not a column of figures: figures of one width put gaps around the hyphen of "signed-in" (issue #1334). */
+.details-read dd { color: var(--gray-9); font-variant-numeric: normal; }
+.details-read dd { text-align: start; overflow-wrap: anywhere; }
+.details-read dd + dt { margin-top: var(--space-sm); }
+/* The key of a role for a reader (issues #419, #495): its rule one sentence a line, then the key as plain text like the name, a line
+   below the rule. */
+.details-read .key-read { display: flex; flex-direction: column; gap: var(--space-sm); }
+.details-read .key-rule { white-space: pre-line; margin-top: 0; font-size: 0.8125rem; line-height: 1.25rem; color: var(--gray-7); }
+/* As high as the other values, so every help line stands equally far below its value (issue #1334). */
+.details-read .key-box { font-size: 0.875rem; color: var(--gray-9); }
+/* Not the centred block that an empty list shows: "No key" is a value like the others (issue #1334). */
+.details-read .key-box.empty { font-family: inherit; font-size: 0.875rem; color: var(--gray-6); padding: 0; text-align: start; }
+/* The label of "May use the admin" is drawn as the labels above it: those of the fields, or those of the plain values (issue #1334). */
+.role-tab .switch-label { font-weight: 500; }
+.details-read + .switch .switch-label { font-size: 0.8125rem; font-weight: 600; color: var(--gray-7); }
+.panel-question { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-sm) 0; border-top: 1px solid var(--gray-3); }
+/* The heading of the panel has a line of its own under it. */
+.panel-question:first-child { padding-top: 0; border-top: 0; }
+.panel-q-title { margin: 0; font-size: 0.875rem; font-weight: 600; color: var(--gray-9); }
+.panel-q-help, .panel-fill-help { margin: 0; font-size: 0.8125rem; }
+.panel-foot { justify-content: space-between; align-items: center; }
+.panel-foot-right { display: flex; gap: var(--space-sm); }
+.panel-summary { padding: var(--space-sm) var(--space-md); border: 1px solid var(--gray-3); border-radius: var(--radius-md); background: var(--gray-1); color: var(--gray-9); font-size: 0.875rem; overflow-wrap: anywhere; text-wrap: pretty; }
+.panel-summary-title { display: block; margin-bottom: 2px; font-size: 0.875rem; font-weight: 600; color: var(--gray-9); }
+/* The block starts where the words of the radio buttons above it start (the dot, 20 px, and its gap, 8 px). */
+.rule-builder { display: flex; flex-direction: column; gap: 0.375rem; }
+.rule-row .select-box.sm, .rule-row .field-box { height: 2.25rem; min-height: 2.25rem; }
+.rule-row .select-box.sm .select-trigger, .rule-row .field-input { height: 2.125rem; }
+.modal.side .modal-foot.panel-foot { border-top: 0; }
+.panel-foot { flex-direction: column; align-items: stretch; gap: var(--space-sm); }
+.panel-foot-row { display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm); }
+.kind-badge { text-transform: none; letter-spacing: 0; }
+.level-dot { color: var(--gray-6); }
+.rule-hint { margin: 0; font-size: 0.8125rem; color: var(--gray-7); }
+.rule-group-label { margin: 0; font-size: 0.8125rem; font-weight: 600; color: var(--gray-9); }
+.rule-misfit { color: var(--red); }
+/* The field and the condition share the first line with the remove button, the value has the second line to itself (issue #1427), so a
+   condition word ("is not empty") and a long field label are never cut, on a desktop as on a phone. */
+.rule-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 2.25rem; gap: 0.375rem; align-items: center; }
+.rule-row > :nth-child(3) { grid-column: 1 / -1; grid-row: 2; }
+.rule-row > .rule-remove { grid-column: 3; grid-row: 1; }
+.rule-remove { width: 2.25rem; height: 2.25rem; justify-content: center; }
+.rule-add { align-self: flex-start; min-height: 2.25rem; }
+@media (max-width: 759px) {
+  /* On a phone the controls are 44 px high: field and condition and the remove button on one row, the value under them. */
+  .rule-row .select-box.sm, .rule-row .field-box { height: 44px; min-height: 44px; }
+  .rule-row .select-box.sm .select-trigger, .rule-row .field-input { height: 2.625rem; }
+  .rule-remove, .rule-add { width: 44px; height: 44px; min-height: 44px; }
+  .rule-add { width: auto; }
+  .rule-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 44px; }
+}
+/* The "Fill in" block (issue #1311): a row is the control of the field, and under it where the value comes from, how the row works,
+   and the button that takes it out; the rows are as high as those of the rule builder. */
+.panel-fill .fill-row { display: flex; flex-direction: column; gap: var(--space-sm); padding-bottom: var(--space-sm); }
+.fill-foot { display: flex; align-items: center; gap: 0.375rem; }
+.fill-foot .select-box { flex: 0 1 11rem; min-width: 0; }
+.fill-foot .select-box.sm { height: 2.25rem; min-height: 2.25rem; }
+.fill-mode { flex: 1 1 auto; min-width: 0; font-size: 0.8125rem; overflow-wrap: anywhere; }
+.panel-fill > .select-box.sm { height: 2.25rem; min-height: 2.25rem; }
+@media (max-width: 759px) {
+  .fill-foot .select-box.sm, .panel-fill > .select-box.sm { height: 44px; min-height: 44px; }
+  }
+/* On a phone the tabs of a role stay on one row and every block of the page has the same left and right edge. */
+@media (max-width: 759px) {
+  /* The tabs of a role are as wide as their words, on one row that scrolls sideways like every row of tabs (issue #341). */
+  .role-page [role=tablist] { width: 100%; }
+  .role-page .plain-box { margin-inline: 0; }
+}
+
+/* Issue #351: with the right panel open the Access table keeps its columns and scrolls inside its card, instead of squeezing the
+   collection names into one letter a line. Phones draw the table as cards (below 601 px), so the minimum width is for wider screens. */
+@media (min-width: 601px) {
+  /* The sideways scroll is drawn, not hidden: a bar shows that the columns go on past the card's edge. */
+  .role-body { overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--gray-4) transparent; }
+  .role-body::-webkit-scrollbar { height: 0.5rem; }
+  .role-body::-webkit-scrollbar-thumb { background: var(--gray-4); border-radius: 0.25rem; }
+  .aside-open .access-table { min-width: 55rem; }
+  /* The bottom bar of a tall table is out of sight, so the right edge fades: the columns past it are a sign to scroll sideways. The fade
+     follows the sideways scroll (issue #423): a table that fits has no scroll and so no fade, and the fade goes at the scroll's end, where
+     the last column (Delete) is in view. */
+  .aside-open .role-body { animation: role-body-fade linear both; animation-timeline: scroll(self inline); }
+}
+@keyframes role-body-fade {
+  0%, 99% { -webkit-mask-image: linear-gradient(to right, var(--surface) calc(100% - 2.5rem), transparent);
+    mask-image: linear-gradient(to right, var(--surface) calc(100% - 2.5rem), transparent); }
+  100% { -webkit-mask-image: none; mask-image: none; }
+}
+/* The cell of a person who may only read the role (issue #546): the level as a status chip, with no frame and only as wide as its
+   words, so it reads as a state and not as a button (issue #546 review); No is plain grey words. The row keeps the height of a button row. */
+.level-cell:has(> .level-static) { justify-content: center; min-height: 44px; }
+.level-btn.level-static { display: inline-flex; width: auto; height: 1.625rem; padding: 0 0.625rem; border: 0; border-radius: 0.8125rem; cursor: default; }
+.level-btn.level-static:hover { filter: none; }
+/* A read-only No is a muted chip of the same size and padding as the All chips, so its words are centred on the column as theirs are
+   (issue #546 review: the bare dash and No looked off centre). */
+.level-btn.level-no.level-static { padding-inline: 0.625rem; background: var(--gray-1); color: var(--gray-7); }
+@media (max-width: 759px) { .level-cell:has(> .level-static) { justify-content: flex-start; min-height: 1.625rem; } }
+/* A role's description is as wide as its words (a measured column) and keeps 16 px more before the members, so the two do not read as
+   one line (issue #546 review: the cells' own 24 px were too little). */
+@media (min-width: 601px) { .role-desc { padding-inline-end: 1rem; } }
+
+/* A cell in which a base or an access policy of the role has a say: the level that counts, drawn with a dashed border as a level that is not set here. The
+   note stands under the level. In the table it is one line, so the row is as high as the others: a long name is cut, and the
+   whole of it is in the tooltip and in the menu. */
+.level-btn.level-inherited { border-style: dashed; }
+.level-btn.level-inherited:hover { filter: none; border-color: currentColor; }
+.level-btn.level-inherited .level-main { flex-direction: column; gap: 0; line-height: 1.2; }
+.level-btn.level-inherited .level-dot { display: none; }
+.level-btn.level-inherited .level-note { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: 0.75rem; }
+/* A phone has no tooltip: in its cards the note wraps, so the whole name is read (issue #1471); the button grows with it, and so do the
+   other buttons of the card. */
+@media (max-width: 759px) {
+  .level-btn.level-inherited { padding-block: 0.25rem; }
+  .level-btn.level-inherited .level-note { white-space: normal; overflow-wrap: anywhere; text-align: center; }
+  .access-table tr:has(.level-inherited) td.cell:has(.level-btn:not(.level-static)) { display: flex; flex-direction: column; }
+  .access-table tr:has(.level-inherited) .level-cell:has(> .level-btn:not(.level-static)) { flex: 1; align-items: stretch; }
+  .access-table tr:has(.level-inherited) .level-btn:not(.level-static) { height: auto; min-height: 44px; }
+}
+/* A person who may only read a role with such cells: every level and "Does not apply" is a flat box as wide and as high as the button of an
+   inherited cell, so the cells of a row have one shape (issue #1471). Only the dashed ones have a border: they open the source. On a phone
+   the four cells of a card are as high as the tallest of them. */
+.access-table.is-read:has(.level-inherited) :is(.level-static, .level-na) { display: flex; justify-content: center; box-sizing: border-box; width: 100%; height: 44px; padding: 0 0.25rem; border-radius: var(--radius-sm); }
+@media (max-width: 759px) {
+  .access-table.is-read tr:has(.level-inherited) { grid-template-rows: auto; grid-auto-rows: 1fr; }
+  .access-table.is-read tr:has(.level-inherited) td.cell:has(.level-static) { display: flex; flex-direction: column; }
+  .access-table.is-read tr:has(.level-inherited) .level-cell:has(> .level-static) { flex: 1; align-items: stretch; }
+  .access-table.is-read tr:has(.level-inherited) .level-static { height: auto; min-height: 44px; }
+}
+/* The menu is drawn in the cell, whose words are centred; its heading starts where its items start. */
+.level-cell .menu-label { text-align: start; }
+/* The way to the source at the end of the menu says its whole name, on as many lines as it takes. */
+.menu-item-long { white-space: normal; overflow-wrap: anywhere; }
+.menu-item-long .menu-item-icon { flex: none; }
+
+/* The access policies attached to a role (issue #1369): one row each, the name at the left edge and Detach at the right. */
+.role-policies { list-style: none; margin: 0.5rem 0 0.75rem; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.role-policies li { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; min-height: 2.75rem; }
+.role-policy-name { min-width: 0; overflow-wrap: anywhere; }
+
+/* The list of policies on a phone (issue 1328): no box and no button, so the first line is no taller than the others and the three lines are the
+   same distance apart; the label and its value have a clear gap between them, the longest label ("Description") included. */
+@media (max-width: 600px) {
+  .dt:has([data-testid^="policy-row-"]) .dt-grid .dt-body-row { grid-template-rows: auto; }
+  .dt:has([data-testid^="policy-row-"]) .dt-grid .dt-body-row > .dt-cell:first-child:not(.dt-select):not(.dt-preview):not(.dt-filler) { min-height: 1.75rem; padding-block: 2px; }
+  .dt:has([data-testid^="policy-row-"]) .dt-grid .dt-body-row > .dt-cell:not(.dt-select):not(.dt-preview):not(.dt-filler) { gap: 1rem; }
+}
+/* The card of the foot does not cover the end of the panel: the last control scrolls fully into view (issue #1444). */
+.modal.side .modal-foot.panel-foot { margin-top: 0; }
+/* A link row of the "Fill in" block (issue #1552): the clear button sits inside the box without a border of its own, and the buttons under
+   the control keep a gap and their own width. */
+.panel-fill .select-clear { border-color: transparent; background: transparent; }
+.panel-fill .select-clear:hover { background: var(--gray-1); }
+.panel-fill .fill-more { align-self: flex-start; width: auto; max-width: 100%; white-space: normal; }

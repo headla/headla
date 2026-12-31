@@ -1,0 +1,58 @@
+# The stylesheet of the admin is these files, joined in this order (the order is the cascade). `tokens/light.css` and
+# `tokens/dark.css` are wrapped for the two themes; the build writes the result as /admin/headla.css.
+# A line `<folder>/*` stands for every file of that folder that no other line names, in name order. A new stylesheet in
+# `components/` or `features/` needs no line here (issue #297): it joins at the folder line below. Name it here only
+# when it must come earlier in the cascade.
+base/fonts.css
+tokens/light.css
+tokens/dark.css
+base/base.css
+base/reading.css
+layout/shell.css
+base/typography.css
+components/card.css
+components/buttons.css
+components/inputs.css
+components/table.css
+components/badges.css
+components/pagination.css
+components/feedback.css
+components/skip-link.css
+components/presentation.css
+components/misc.css
+components/loader.css
+features/access.css
+features/auth.css
+features/settings.css
+components/data-table.css
+components/sortable.css
+components/page-head.css
+components/action-bar.css
+components/popover.css
+components/collection-icons.css
+features/permissions.css
+features/activity.css
+components/data-table-filters.css
+features/two-factor.css
+components/select.css
+components/date-input.css
+components/form-controls.css
+components/color-picker.css
+components/tabs.css
+components/form-sizes.css
+features/gallery.css
+components/form-states.css
+components/highlight.css
+features/files.css
+features/versions.css
+features/model-fields.css
+layout/phone.css
+layout/reading-phone.css
+layout/reading-header.css
+layout/form-page.css
+components/relation-diagram.css
+features/appearance.css
+features/search.css
+components/*
+features/*
+layout/rtl.css

@@ -1,0 +1,15 @@
+[package]
+name = "headla-testroot"
+description = "Headla test helper: the folder of the crate under test, read when the test runs, and the recorded copies of test output (std only)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+publish = false
+
+# No dependencies on purpose (std only): every test of the workspace uses it to find the files of the repository.
+
+[lints]
+workspace = true

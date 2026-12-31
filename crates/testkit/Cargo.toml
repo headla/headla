@@ -1,0 +1,33 @@
+[package]
+name = "headla-testkit"
+description = "Headla integration-test support: a throwaway schema and cache prefix per test"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+publish = false
+
+[dependencies]
+headla-core = { workspace = true, features = ["server"] }
+headla-access.workspace = true
+headla-cache.workspace = true
+headla-db.workspace = true
+headla-services.workspace = true
+headla-jobs.workspace = true
+headla-mail.workspace = true
+headla-net.workspace = true
+async-trait.workspace = true
+futures.workspace = true
+tokio.workspace = true
+sqlx.workspace = true
+jsonwebtoken.workspace = true
+serde_json.workspace = true
+axum.workspace = true
+form_urlencoded.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[lints]
+workspace = true

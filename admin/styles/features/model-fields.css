@@ -1,0 +1,32 @@
+/* The Fields table of a collection (issue #465): when its card is narrower than its columns need (the right panel is open, the sidebar is
+   wide, the note column is on, a column is widened, or there are no buttons), the card keeps `data-narrow` (platform/narrow.rs measures the
+   scroll box against the grid's real `--dt-min`) and takes the two-line layout a phone has: the type and the options are the second line
+   of the field. The rules are the phone rules of data-table.css, pinned columns included. */
+.dt[data-narrow] .dt-grid { grid-template-columns: var(--dt-cols-phone); min-width: max(100%, var(--dt-min-phone)); }
+.dt[data-narrow] .dt-cell.pinned { inset-inline-start: var(--pin-phone, var(--pin, 0)); }
+.dt[data-narrow] .dt-cell.pinned-last:not(.pinned-last-phone) { box-shadow: none; }
+.dt[data-narrow] .dt-cell.pinned-last:not(.pinned-last-phone)::after { content: none; }
+.dt[data-narrow] .dt-cell.pinned-last-phone { box-shadow: var(--cue); }
+.dt[data-narrow] .dt-cell.pinned-last-phone::after { content: ""; position: absolute; inset-block: 0; inset-inline-end: 0; width: 1px; background: var(--gray-3); opacity: var(--dt-less); pointer-events: none; }
+.dt[data-narrow] .dt-hidden-on-phone { display: none !important; }
+.dt[data-narrow] .phone-line { display: block; }
+.dt[data-narrow] .dt-body-row .dt-cell { height: auto; min-height: var(--dt-row-h); padding-block: 0.375rem; box-sizing: border-box; white-space: normal; }
+.dt[data-narrow] .two-line > span { white-space: normal; overflow: visible; }
+.dt[data-narrow] .two-line > .phone-line { overflow-wrap: anywhere; }
+.dt[data-narrow] .two-line > .phone-line.keep-line { overflow-wrap: normal; }
+/* the key field has no buttons: its name takes their room, so "Item ID · Ordered by time" stays on one line beside the handle's room (issue #490) */
+.dt[data-narrow] .dt-body-row .dt-cell:has(.keep-line) { grid-column: 1 / -1; }
+.dt[data-narrow] .dt-body-row .dt-cell:has(.keep-line) ~ .dt-cell:empty { display: none; }
+@media (max-width: 600px) {
+  .dt .dt-body-row .dt-cell:has(.keep-line) { grid-column: 1 / -1; }
+  .dt .dt-body-row .dt-cell:has(.keep-line) ~ .dt-cell:empty { display: none; }
+}
+/* with a column of handles the key field's line starts after it, so the lock and the name stand in their own places (issue #490) */
+.dt[data-narrow] .dt-body-row:has(> .dt-handle-cell) .dt-cell:has(.keep-line) { grid-column: 2 / -1; }
+@media (max-width: 600px) { .dt .dt-body-row:has(> .dt-handle-cell) .dt-cell:has(.keep-line) { grid-column: 2 / -1; } }
+/* The Delete button of an index row ends at the right edge of its cell (a class, not a style of the page, issue #495). */
+.row-end { justify-content: flex-end; flex-wrap: nowrap; width: 100%; }
+
+/* One rule of the Rules tab (issue #1296): its parts stand one under the other, the button that removes it last, and a line parts two rules. */
+.field-rule-foot { display: flex; justify-content: flex-end; }
+.field-rule + .field-rule { border-top: 1px solid var(--gray-3); padding-top: var(--space-md); }

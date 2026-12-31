@@ -1,0 +1,2 @@
+# Breaking changes that a major version lets through, one per line, written exactly as the gate prints them.
+# The list is empty after a release: the changes are then part of it. See docs/upgrades.md.

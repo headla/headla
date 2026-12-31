@@ -1,0 +1,7 @@
+Subject: The email address of your {{project}} account was changed
+
+Hello,
+
+On {{when}} the email address of your {{project}} account was changed to {{new_email}}. This address no longer receives messages for the account.
+
+If this was not you, ask an administrator to suspend the account.

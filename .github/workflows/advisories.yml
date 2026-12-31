@@ -1,0 +1,44 @@
+# Known faults in the libraries, every day (issue #1510): a fault can become known while nobody changes the code, so CI alone would
+# not show it. `.github/scripts/advisories.py` runs `cargo deny check advisories` on `main` and on the last release, and opens one
+# issue for each fault; the same fault never gets a second one. SECURITY.md says in how many days a fault is to be repaired.
+# Every action is pinned to a full commit SHA (the version is in the comment); `crates/arch/tests/known_faults.rs` holds this file.
+name: Known faults in libraries
+
+on:
+  schedule:
+    - cron: "41 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A second run waits, so two runs at once never open the same issue twice.
+concurrency:
+  group: advisories
+  cancel-in-progress: false
+
+jobs:
+  advisories:
+    name: Known faults in main and the last release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      issues: write # to open the issue of a fault, nothing else
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0 # the tags, and the commit of the last release
+          persist-credentials: false
+      # The script reads the JSON of cargo deny, so its version is exact.
+      - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
+        with:
+          tool: cargo-deny@0.22.0
+      - name: Check main and the last release
+        run: python3 -I .github/scripts/advisories.py check "$RUNNER_TEMP/found.json"
+      - name: Open an issue for each new fault
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 -I .github/scripts/advisories.py report "$RUNNER_TEMP/found.json"

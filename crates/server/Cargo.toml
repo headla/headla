@@ -1,0 +1,60 @@
+[package]
+name = "headla"
+description = "Headla: a headless CMS in Rust with a REST content API, PostgreSQL storage, Redis caching and a web admin"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+build = "build.rs"
+
+[lib]
+path = "src/lib.rs"
+
+[[bin]]
+name = "headla"
+path = "src/main.rs"
+
+[dependencies]
+headla-core = { workspace = true, features = ["server"] }
+headla-cache.workspace = true
+headla-db.workspace = true
+headla-jobs.workspace = true
+headla-mail.workspace = true
+headla-secrets.workspace = true
+headla-net.workspace = true
+headla-services.workspace = true
+headla-api.workspace = true
+axum.workspace = true
+tower.workspace = true
+tokio.workspace = true
+thiserror.workspace = true
+serde.workspace = true
+tracing.workspace = true
+serde_json.workspace = true
+tracing-subscriber.workspace = true
+async-trait.workspace = true
+rustls.workspace = true
+tokio-rustls.workspace = true
+hyper-util.workspace = true
+
+[dev-dependencies]
+headla-testroot.workspace = true
+http-body-util.workspace = true
+sha2.workspace = true
+headla-testkit.workspace = true
+utoipa.workspace = true
+rcgen.workspace = true
+headla-events.workspace = true
+tower.workspace = true
+sqlx.workspace = true
+serde_json.workspace = true
+headla-wire.workspace = true
+
+[build-dependencies]
+headla-registry-build.workspace = true
+wasm-bindgen-cli-support = "=0.2.130"
+
+[lints]
+workspace = true

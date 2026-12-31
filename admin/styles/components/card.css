@@ -1,0 +1,41 @@
+/* ---------- card ---------- */
+.card { background: var(--surface); border: 1px solid var(--gray-3); border-radius: var(--radius-md); box-shadow: var(--shadow-xs); padding: var(--space-lg); }
+.card.flush { padding: 0; overflow: hidden; }
+.card-title { font-size: 1rem; font-weight: 600; margin: 0 0 0.25rem; }
+.card-head { display: flex; align-items: center; gap: var(--space-sm); padding: var(--space-md) var(--space-lg); border-bottom: 1px solid var(--gray-2); }
+.card-head .grow { flex: 1; }
+.card.selectable { cursor: pointer; transition: border-color .12s, box-shadow .12s; }
+.card.selectable:hover { border-color: var(--gray-4); box-shadow: var(--shadow-sm); }
+.card.selected { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary); }
+.toolbar { display: flex; align-items: center; gap: var(--space-sm); flex-wrap: wrap; padding: var(--space-sm) var(--space-md); border-bottom: 1px solid var(--gray-2); }
+/* A card that holds one form: as wide as the form, so the fields fill it (issue #341). */
+/* a form card runs the full width of the page, as every other card (issue #341) */
+.form-card { max-width: none; }
+/* The role boxes of a person in sets (issue #1155): the ones that can be changed, then the disabled ones, each set with its reason right under it:
+   a lock under the box and the words under the words of the box, so the reason belongs to these boxes and to no other. */
+.role-sets { display: flex; flex-direction: column; gap: var(--space-md); }
+.role-options { column-gap: var(--space-lg); row-gap: 2px; }
+.role-reason { display: flex; align-items: flex-start; gap: 0.5rem; margin-top: 0.25rem; font-size: 0.8125rem; line-height: 1.125rem; color: var(--gray-7); }
+.role-reason span { text-wrap: balance; } /* no word alone on a second line */
+.role-reason svg { flex: none; width: 1.25rem; height: 0.875rem; margin-top: 2px; }
+/* The warning under the sets lines up with them: its sign under the boxes, its words under their words. */
+.role-sets ~ .warn-note { gap: 0.5rem; margin-top: var(--space-md); }
+.role-sets ~ .warn-note svg { width: 1.25rem; }
+/* On a phone the roles are one list, a role under another, as every group of checkboxes: no role stands alone on a second line (issue #1155). */
+@media (max-width: 600px) { .role-options { flex-direction: column; align-items: flex-start; } .role-sets { gap: var(--space-sm); } }
+.stack > .cb-note, .cb-note { margin-top: calc(-1 * var(--space-sm) - (var(--touch, 1.75rem) - 1.75rem) / 2); padding-inline-start: 1.75rem; }
+/* A card's heading with a state chip beside it, on one line (issue #341). */
+.card-title-row { gap: var(--space-sm); margin-bottom: 0.25rem; }
+.card-title-row .card-title { margin: 0; }
+/* The title of the list of sessions with "Sign out everywhere" at its end; on a phone the button is on the line of the title and the
+   description has the full width under both (issue #1193). */
+.sessions-head { justify-content: space-between; flex-wrap: nowrap; margin-bottom: 0.5rem; }
+@media (max-width: 600px) {
+  .sessions-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 0; }
+  .sessions-head > div { display: contents; }
+  .sessions-head .card-title { margin: 0; }
+  .sessions-head .btn { grid-area: 1 / 2; }
+  .sessions-head .dimmed { grid-column: 1 / -1; }
+}
+/* The row of tabs above the card it switches: at the card's left edge, one gap above the card (issue #341). */
+.tabs-bar { margin-bottom: var(--space-md); }

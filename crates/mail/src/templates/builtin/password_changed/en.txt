@@ -1,0 +1,7 @@
+Subject: Your {{project}} password was changed
+
+Hello,
+
+The password of your {{project}} account was changed on {{when}}.
+
+If this was you, there is nothing to do. If it was not, ask an administrator to suspend the account, and reset your password.

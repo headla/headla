@@ -1,0 +1,42 @@
+/* ---------- table ---------- */
+.table-wrap { overflow-x: auto; }
+table.table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.table th {
+  text-align: start; font-weight: 700; font-size: 0.8125rem; color: var(--gray-9);
+  padding: 0.625rem var(--space-md); border-bottom: 1px solid var(--gray-3); white-space: nowrap; background: var(--surface);
+}
+.table th.sortable { cursor: pointer; user-select: none; }
+.table th.sortable:hover { color: var(--gray-9); }
+.table td { padding: 0.625rem var(--space-md); border-bottom: 1px solid var(--gray-2); vertical-align: middle; max-width: 17.5rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.table tbody tr:last-child td { border-bottom: none; }
+.table tbody tr.clickable { cursor: pointer; }
+.table tbody tr:hover td { background: var(--gray-0); }
+.table .num { font-variant-numeric: tabular-nums; }
+.table .actions { text-align: end; width: 1%; }
+/* A table marked `stack` stacks each row on a phone (review of issue 109: the sessions table ran past its card): every value on a
+   line of its own under its column's name (`data-label`), the action under them at the start. */
+@media (max-width: 600px) {
+  table.table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table.table.stack, table.table.stack tbody, table.table.stack tr, table.table.stack td { display: block; width: auto; }
+  table.table.stack tr { padding-block: 0.5rem; border-bottom: 1px solid var(--gray-2); }
+  table.table.stack tbody tr:last-child { border-bottom: none; }
+  table.table.stack td { display: block; padding: 0.25rem 0; border: 0; max-width: none; white-space: normal; overflow-wrap: anywhere; }
+  table.table.stack td::before { content: attr(data-label); display: block; color: var(--gray-6); font-size: 0.8125rem; }
+  table.table.stack td.actions { display: block; text-align: start; padding-top: 0.5rem; }
+  table.table.stack td.actions::before { content: none; }
+  table.table.stack tbody tr:hover td { background: none; }
+}
+.empty { padding: var(--space-xl); text-align: center; color: var(--gray-6); }
+.empty > div { margin-top: var(--space-md); }
+.empty .btn { height: var(--ctl-h, 2.25rem); }
+/* The heading of a not-found page is the colour of a page title (near-black), not the muted text of the empty state (issue #262). */
+.empty .not-found-title { color: var(--gray-9); }
+/* A not-found or no-access screen is one centred column with even gaps: the icon tile, the heading, the text and the way back (issue #544). */
+.empty.not-found { display: flex; flex-direction: column; align-items: center; gap: var(--space-md); padding-block: var(--space-xl); }
+/* The tile is tinted with the accent and ringed in the accent itself, so its edge stands out from the page in both themes (reviews of
+   #544: a ring in the pale tint barely showed on the grey page). */
+.not-found-icon { display: grid; place-items: center; width: 3.5rem; height: 3.5rem; border-radius: 50%; background: var(--primary-light); border: 1px solid var(--primary); color: var(--primary-text); }
+.empty > .not-found-actions { margin-top: 0; }
+.not-found-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--space-sm); }
+.empty .not-found-title { margin: 0; line-height: 1.25; text-wrap: balance; }
+.not-found .not-found-text { margin: 0; max-width: 36rem; line-height: 1.5; text-wrap: balance; }

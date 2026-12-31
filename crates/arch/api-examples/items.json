@@ -1,0 +1,14 @@
+{
+  "GET /export/{collection}": {"query": ["format=csv", "fields=id,title,author.name", "sort=title"], "save": "articles.csv"},
+  "GET /items/{collection}": {"query": ["fields=id,title,author.name", "filter={\"status\":{\"_eq\":\"published\"}}", "sort=-published_on", "limit=10", "count=matching"]},
+  "POST /items/{collection}": {"body": {"title": "Hello world", "slug": "hello-world", "status": "draft"}},
+  "DELETE /items/{collection}": {"body": [42, 43]},
+  "PATCH /items/{collection}": {"body": {"keys": [42, 43], "data": {"status": "archived"}}},
+  "GET /items/{collection}/{id}": {"query": ["fields=*,author.name"]},
+  "PATCH /items/{collection}/{id}": {"body": {"title": "Hello, world"}},
+  "PATCH /items/{collection}/{id}/draft": {"body": {"title": "A better title"}},
+  "POST /items/{collection}/{id}/publish": {"body": {"version": 2}},
+  "GET /items/{collection}/{id}/revisions": {"query": ["limit=20"]},
+  "POST /items/{collection}/{id}/schedules": {"body": {"action": "change", "run_at": "2027-01-15T09:00:00Z", "changes": {"status": "published"}}},
+  "GET /search": {"query": ["search=headless content", "limit=5"]}
+}

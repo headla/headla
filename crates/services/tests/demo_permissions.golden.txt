@@ -1,0 +1,288 @@
+no sign-in | articles | select | server yes | columns all | database rows 3
+no sign-in | articles | insert | server no | columns id | database refused
+no sign-in | articles | update | server no | columns id | database rows 0
+no sign-in | articles | delete | server no | columns id | database rows 0
+no sign-in | authors | select | server yes | columns bio id name | database rows 3
+no sign-in | authors | insert | server no | columns id | database refused
+no sign-in | authors | update | server no | columns id | database rows 0
+no sign-in | authors | delete | server no | columns id | database rows 0
+no sign-in | site_settings | select | server yes | columns all | database rows 1
+no sign-in | site_settings | insert | server no | columns id | database refused
+no sign-in | site_settings | update | server no | columns id | database rows 0
+no sign-in | site_settings | delete | server no | columns id | database rows 0
+no sign-in | files | select | server no | columns id | database rows 0
+no sign-in | files | insert | server no | columns id | database refused
+no sign-in | files | update | server no | columns id | database rows 0
+no sign-in | files | delete | server no | columns id | database rows 0
+no sign-in | headla:users | select | server no | columns id
+no sign-in | headla:users | insert | server no | columns id
+no sign-in | headla:users | update | server no | columns id
+no sign-in | headla:users | delete | server no | columns id
+no sign-in | headla:activity | select | server no | columns id
+no sign-in | headla:activity | insert | server no | columns id
+no sign-in | headla:activity | update | server no | columns id
+no sign-in | headla:activity | delete | server no | columns id
+no sign-in | headla:schema | select | server no | columns id
+no sign-in | headla:schema | insert | server no | columns id
+no sign-in | headla:schema | update | server no | columns id
+no sign-in | headla:schema | delete | server no | columns id
+no sign-in | headla:roles | select | server no | columns id
+no sign-in | headla:roles | insert | server no | columns id
+no sign-in | headla:roles | update | server no | columns id
+no sign-in | headla:roles | delete | server no | columns id
+no sign-in | headla:tokens | select | server no | columns id
+no sign-in | headla:tokens | insert | server no | columns id
+no sign-in | headla:tokens | update | server no | columns id
+no sign-in | headla:tokens | delete | server no | columns id
+no sign-in | headla:webhooks | select | server no | columns id
+no sign-in | headla:webhooks | insert | server no | columns id
+no sign-in | headla:webhooks | update | server no | columns id
+no sign-in | headla:webhooks | delete | server no | columns id
+no sign-in | headla:jobs | select | server no | columns id
+no sign-in | headla:jobs | insert | server no | columns id
+no sign-in | headla:jobs | update | server no | columns id
+no sign-in | headla:jobs | delete | server no | columns id
+no sign-in | headla:settings | select | server no | columns id
+no sign-in | headla:settings | insert | server no | columns id
+no sign-in | headla:settings | update | server no | columns id
+no sign-in | headla:settings | delete | server no | columns id
+no role | articles | select | server yes | columns all | database rows 3
+no role | articles | insert | server no | columns id | database refused
+no role | articles | update | server no | columns id | database rows 0
+no role | articles | delete | server no | columns id | database rows 0
+no role | authors | select | server yes | columns bio id name | database rows 3
+no role | authors | insert | server no | columns id | database refused
+no role | authors | update | server no | columns id | database rows 0
+no role | authors | delete | server no | columns id | database rows 0
+no role | site_settings | select | server yes | columns all | database rows 1
+no role | site_settings | insert | server no | columns id | database refused
+no role | site_settings | update | server no | columns id | database rows 0
+no role | site_settings | delete | server no | columns id | database rows 0
+no role | files | select | server no | columns id | database rows 0
+no role | files | insert | server no | columns id | database refused
+no role | files | update | server no | columns id | database rows 0
+no role | files | delete | server no | columns id | database rows 0
+no role | headla:users | select | server no | columns id
+no role | headla:users | insert | server no | columns id
+no role | headla:users | update | server no | columns id
+no role | headla:users | delete | server no | columns id
+no role | headla:activity | select | server no | columns id
+no role | headla:activity | insert | server no | columns id
+no role | headla:activity | update | server no | columns id
+no role | headla:activity | delete | server no | columns id
+no role | headla:schema | select | server no | columns id
+no role | headla:schema | insert | server no | columns id
+no role | headla:schema | update | server no | columns id
+no role | headla:schema | delete | server no | columns id
+no role | headla:roles | select | server no | columns id
+no role | headla:roles | insert | server no | columns id
+no role | headla:roles | update | server no | columns id
+no role | headla:roles | delete | server no | columns id
+no role | headla:tokens | select | server no | columns id
+no role | headla:tokens | insert | server no | columns id
+no role | headla:tokens | update | server no | columns id
+no role | headla:tokens | delete | server no | columns id
+no role | headla:webhooks | select | server no | columns id
+no role | headla:webhooks | insert | server no | columns id
+no role | headla:webhooks | update | server no | columns id
+no role | headla:webhooks | delete | server no | columns id
+no role | headla:jobs | select | server no | columns id
+no role | headla:jobs | insert | server no | columns id
+no role | headla:jobs | update | server no | columns id
+no role | headla:jobs | delete | server no | columns id
+no role | headla:settings | select | server no | columns id
+no role | headla:settings | insert | server no | columns id
+no role | headla:settings | update | server no | columns id
+no role | headla:settings | delete | server no | columns id
+administrator | articles | select | server yes | columns all | database rows 6
+administrator | articles | insert | server yes | columns all | database row passes
+administrator | articles | update | server yes | columns all | database rows 6
+administrator | articles | delete | server yes | columns all | database rows 6
+administrator | authors | select | server yes | columns all | database rows 3
+administrator | authors | insert | server yes | columns all | database row passes
+administrator | authors | update | server yes | columns all | database rows 3
+administrator | authors | delete | server yes | columns all | database rows 3
+administrator | site_settings | select | server yes | columns all | database rows 1
+administrator | site_settings | insert | server yes | columns all | database row passes
+administrator | site_settings | update | server yes | columns all | database rows 1
+administrator | site_settings | delete | server yes | columns all | database rows 1
+administrator | files | select | server yes | columns all | database rows 8
+administrator | files | insert | server yes | columns all | database row passes
+administrator | files | update | server yes | columns all | database rows 8
+administrator | files | delete | server yes | columns all | database rows 8
+administrator | headla:users | select | server yes | columns all
+administrator | headla:users | insert | server yes | columns all
+administrator | headla:users | update | server yes | columns all
+administrator | headla:users | delete | server yes | columns all
+administrator | headla:activity | select | server yes | columns all
+administrator | headla:activity | insert | server yes | columns all
+administrator | headla:activity | update | server yes | columns all
+administrator | headla:activity | delete | server yes | columns all
+administrator | headla:schema | select | server yes | columns all
+administrator | headla:schema | insert | server yes | columns all
+administrator | headla:schema | update | server yes | columns all
+administrator | headla:schema | delete | server yes | columns all
+administrator | headla:roles | select | server yes | columns all
+administrator | headla:roles | insert | server yes | columns all
+administrator | headla:roles | update | server yes | columns all
+administrator | headla:roles | delete | server yes | columns all
+administrator | headla:tokens | select | server yes | columns all
+administrator | headla:tokens | insert | server yes | columns all
+administrator | headla:tokens | update | server yes | columns all
+administrator | headla:tokens | delete | server yes | columns all
+administrator | headla:webhooks | select | server yes | columns all
+administrator | headla:webhooks | insert | server yes | columns all
+administrator | headla:webhooks | update | server yes | columns all
+administrator | headla:webhooks | delete | server yes | columns all
+administrator | headla:jobs | select | server yes | columns all
+administrator | headla:jobs | insert | server yes | columns all
+administrator | headla:jobs | update | server yes | columns all
+administrator | headla:jobs | delete | server yes | columns all
+administrator | headla:settings | select | server yes | columns all
+administrator | headla:settings | insert | server yes | columns all
+administrator | headla:settings | update | server yes | columns all
+administrator | headla:settings | delete | server yes | columns all
+editor | articles | select | server yes | columns all | database rows 6
+editor | articles | insert | server yes | columns all | database row passes
+editor | articles | update | server yes | columns all | database rows 6
+editor | articles | delete | server yes | columns all | database rows 6
+editor | authors | select | server yes | columns all | database rows 3
+editor | authors | insert | server yes | columns all | database row passes
+editor | authors | update | server yes | columns all | database rows 3
+editor | authors | delete | server yes | columns all | database rows 3
+editor | site_settings | select | server yes | columns all | database rows 1
+editor | site_settings | insert | server no | columns id | database refused
+editor | site_settings | update | server yes | columns all | database rows 1
+editor | site_settings | delete | server no | columns id | database rows 0
+editor | files | select | server yes | columns all | database rows 8
+editor | files | insert | server yes | columns all | database row passes
+editor | files | update | server yes | columns all | database rows 8
+editor | files | delete | server yes | columns all | database rows 8
+editor | headla:users | select | server no | columns id
+editor | headla:users | insert | server no | columns id
+editor | headla:users | update | server no | columns id
+editor | headla:users | delete | server no | columns id
+editor | headla:activity | select | server no | columns id
+editor | headla:activity | insert | server no | columns id
+editor | headla:activity | update | server no | columns id
+editor | headla:activity | delete | server no | columns id
+editor | headla:schema | select | server no | columns id
+editor | headla:schema | insert | server no | columns id
+editor | headla:schema | update | server no | columns id
+editor | headla:schema | delete | server no | columns id
+editor | headla:roles | select | server no | columns id
+editor | headla:roles | insert | server no | columns id
+editor | headla:roles | update | server no | columns id
+editor | headla:roles | delete | server no | columns id
+editor | headla:tokens | select | server no | columns id
+editor | headla:tokens | insert | server no | columns id
+editor | headla:tokens | update | server no | columns id
+editor | headla:tokens | delete | server no | columns id
+editor | headla:webhooks | select | server no | columns id
+editor | headla:webhooks | insert | server no | columns id
+editor | headla:webhooks | update | server no | columns id
+editor | headla:webhooks | delete | server no | columns id
+editor | headla:jobs | select | server no | columns id
+editor | headla:jobs | insert | server no | columns id
+editor | headla:jobs | update | server no | columns id
+editor | headla:jobs | delete | server no | columns id
+editor | headla:settings | select | server no | columns id
+editor | headla:settings | insert | server no | columns id
+editor | headla:settings | update | server no | columns id
+editor | headla:settings | delete | server no | columns id
+author | articles | select | server yes | columns all | database rows 4
+author | articles | insert | server yes | columns all | database row passes
+author | articles | update | server yes | columns all | database rows 2
+author | articles | delete | server no | columns id | database rows 0
+author | authors | select | server yes | columns all | database rows 3
+author | authors | insert | server no | columns id | database refused
+author | authors | update | server no | columns id | database rows 0
+author | authors | delete | server no | columns id | database rows 0
+author | site_settings | select | server yes | columns all | database rows 1
+author | site_settings | insert | server no | columns id | database refused
+author | site_settings | update | server no | columns id | database rows 0
+author | site_settings | delete | server no | columns id | database rows 0
+author | files | select | server yes | columns all | database rows 8
+author | files | insert | server yes | columns all | database row passes
+author | files | update | server yes | columns all | database rows 1
+author | files | delete | server no | columns id | database rows 0
+author | headla:users | select | server no | columns id
+author | headla:users | insert | server no | columns id
+author | headla:users | update | server no | columns id
+author | headla:users | delete | server no | columns id
+author | headla:activity | select | server no | columns id
+author | headla:activity | insert | server no | columns id
+author | headla:activity | update | server no | columns id
+author | headla:activity | delete | server no | columns id
+author | headla:schema | select | server no | columns id
+author | headla:schema | insert | server no | columns id
+author | headla:schema | update | server no | columns id
+author | headla:schema | delete | server no | columns id
+author | headla:roles | select | server no | columns id
+author | headla:roles | insert | server no | columns id
+author | headla:roles | update | server no | columns id
+author | headla:roles | delete | server no | columns id
+author | headla:tokens | select | server no | columns id
+author | headla:tokens | insert | server no | columns id
+author | headla:tokens | update | server no | columns id
+author | headla:tokens | delete | server no | columns id
+author | headla:webhooks | select | server no | columns id
+author | headla:webhooks | insert | server no | columns id
+author | headla:webhooks | update | server no | columns id
+author | headla:webhooks | delete | server no | columns id
+author | headla:jobs | select | server no | columns id
+author | headla:jobs | insert | server no | columns id
+author | headla:jobs | update | server no | columns id
+author | headla:jobs | delete | server no | columns id
+author | headla:settings | select | server no | columns id
+author | headla:settings | insert | server no | columns id
+author | headla:settings | update | server no | columns id
+author | headla:settings | delete | server no | columns id
+editor API token | articles | select | server yes | columns all | database rows 6
+editor API token | articles | insert | server yes | columns all | database row passes
+editor API token | articles | update | server yes | columns all | database rows 6
+editor API token | articles | delete | server yes | columns all | database rows 6
+editor API token | authors | select | server yes | columns all | database rows 3
+editor API token | authors | insert | server yes | columns all | database row passes
+editor API token | authors | update | server yes | columns all | database rows 3
+editor API token | authors | delete | server yes | columns all | database rows 3
+editor API token | site_settings | select | server yes | columns all | database rows 1
+editor API token | site_settings | insert | server no | columns id | database refused
+editor API token | site_settings | update | server yes | columns all | database rows 1
+editor API token | site_settings | delete | server no | columns id | database rows 0
+editor API token | files | select | server yes | columns all | database rows 8
+editor API token | files | insert | server yes | columns all | database row passes
+editor API token | files | update | server yes | columns all | database rows 8
+editor API token | files | delete | server yes | columns all | database rows 8
+editor API token | headla:users | select | server no | columns id
+editor API token | headla:users | insert | server no | columns id
+editor API token | headla:users | update | server no | columns id
+editor API token | headla:users | delete | server no | columns id
+editor API token | headla:activity | select | server no | columns id
+editor API token | headla:activity | insert | server no | columns id
+editor API token | headla:activity | update | server no | columns id
+editor API token | headla:activity | delete | server no | columns id
+editor API token | headla:schema | select | server no | columns id
+editor API token | headla:schema | insert | server no | columns id
+editor API token | headla:schema | update | server no | columns id
+editor API token | headla:schema | delete | server no | columns id
+editor API token | headla:roles | select | server no | columns id
+editor API token | headla:roles | insert | server no | columns id
+editor API token | headla:roles | update | server no | columns id
+editor API token | headla:roles | delete | server no | columns id
+editor API token | headla:tokens | select | server no | columns id
+editor API token | headla:tokens | insert | server no | columns id
+editor API token | headla:tokens | update | server no | columns id
+editor API token | headla:tokens | delete | server no | columns id
+editor API token | headla:webhooks | select | server no | columns id
+editor API token | headla:webhooks | insert | server no | columns id
+editor API token | headla:webhooks | update | server no | columns id
+editor API token | headla:webhooks | delete | server no | columns id
+editor API token | headla:jobs | select | server no | columns id
+editor API token | headla:jobs | insert | server no | columns id
+editor API token | headla:jobs | update | server no | columns id
+editor API token | headla:jobs | delete | server no | columns id
+editor API token | headla:settings | select | server no | columns id
+editor API token | headla:settings | insert | server no | columns id
+editor API token | headla:settings | update | server no | columns id
+editor API token | headla:settings | delete | server no | columns id

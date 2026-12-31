@@ -1,0 +1,11 @@
+{
+  "GET /assets/{id}": {"query": ["width=800", "format=webp"], "save": "photo.webp"},
+  "GET /files/export": {"query": ["format=csv", "fields=id,title,filename", "sort=title"], "save": "files.csv"},
+  "GET /files/{id}/revisions": {"query": ["limit=20"]},
+  "GET /files": {"query": ["fields=id,title,filename", "sort=-id", "limit=20"]},
+  "POST /files": {"form": ["file=@photo.jpg", "title=Team photo"]},
+  "PATCH /files/{id}": {"body": {"title": "Team photo", "description": "The team in front of the office"}},
+  "PATCH /files/{id}/draft": {"body": {"title": "Team photo 2027"}},
+  "POST /files/{id}/publish": {"body": {"version": 1}},
+  "POST /files/{id}/schedules": {"body": {"action": "change", "run_at": "2027-01-15T09:00:00Z", "changes": {"title": "Team photo 2027"}}}
+}

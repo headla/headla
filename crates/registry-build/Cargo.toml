@@ -1,0 +1,15 @@
+[package]
+name = "headla-registry-build"
+description = "Headla build helper: generates the module list of a registry folder and joins the stylesheet of the admin"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+publish = false
+
+# No dependencies on purpose (std only): it runs in the build scripts of the crates that have a registry.
+
+[lints]
+workspace = true

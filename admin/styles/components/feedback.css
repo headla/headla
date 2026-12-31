@@ -1,0 +1,137 @@
+/* ---------- alerts, notifications, modal ---------- */
+/* The common alert look (issue #407): a tinted box, a 20 px icon 16 px from the bold title in the alert's colour, the message 10 px under
+   the title, and a close button at the end of the title's line when the alert can be closed. */
+.alert { display: flex; gap: var(--space-md); padding: var(--space-md); border-radius: var(--radius-md); background: var(--primary-light-hover); color: var(--gray-8); font-size: 0.875rem; }
+.alert .alert-title { font-weight: 700; color: var(--blue); }
+.alert-icon { flex: none; display: inline-flex; color: var(--blue); }
+.alert-icon svg { width: 1.25rem; height: 1.25rem; }
+.alert-body { flex: 1 1 auto; display: flex; flex-direction: column; gap: var(--space-xs); min-width: 0; }
+.alert-message { font-size: 0.875rem; }
+/* Buttons inside an alert: the standard size, an even gap under the text (issue #508). */
+.alert-actions { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin-top: var(--space-sm); }
+.alert-close {
+  flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; margin: -0.25rem -0.25rem 0 0; padding: 0; border: 0;
+  border-radius: var(--radius-sm); background: transparent; color: var(--blue); cursor: pointer;
+}
+.alert-close:hover { background: color-mix(in srgb, currentColor 10%, transparent); }
+.alert.red .alert-close { color: var(--red); }
+.alert.orange .alert-close { color: var(--orange); }
+.alert.red { background: var(--red-light-hover); }
+.alert.red .alert-title, .alert.red .alert-icon { color: var(--red); }
+.alert.accent { background: var(--primary-light); }
+.alert.accent .alert-title, .alert.accent .alert-icon { color: var(--primary-text); }
+.alert.orange { background: var(--orange-light); }
+.alert.orange .alert-title, .alert.orange .alert-icon { color: var(--orange); }
+.notifications { position: fixed; inset-inline-end: var(--space-md); bottom: var(--space-md); z-index: 300; display: flex; flex-direction: column; width: 21.25rem; max-width: calc(100vw - 2 * var(--space-md)); }
+/* The cards stack outside the two live regions, which are always there and hold only visually hidden words. */
+@media (max-width: 900px) { .notifications { inset-inline: var(--space-md); width: auto; max-width: none; } }
+/* On a phone a message lies over the bar at the top, as high as the bar, so it covers nothing of the page (review of issue #1257). */
+@media (max-width: 600px) {
+  .notifications { top: 0.25rem; bottom: auto; }
+  .notifications .notification { padding-block: 0.375rem; }
+}
+.notifications .toasts { display: flex; flex-direction: column; gap: 0.5rem; }
+/* A message (issue #407): no frame, a shadow, a 6 px bar in its colour, an optional bold title over dimmed words, and a close button. */
+.notification {
+  display: flex; align-items: center; gap: var(--space-xs); background: var(--surface); border-radius: var(--radius-md); box-shadow: var(--shadow-md), 0 0 0 1px var(--gray-3);
+  padding: 0.625rem 0.625rem 0.625rem 1.375rem; position: relative; font-size: 0.875rem; line-height: 1.45; color: var(--gray-9);
+}
+.notification::before { content: ""; position: absolute; inset-inline-start: 0.25rem; top: 0.5rem; bottom: 0.5rem; width: 0.375rem; border-radius: var(--radius-md); background: var(--primary); }
+.notification.error::before { background: var(--red); }
+.notification-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.notification-title { font-weight: 600; }
+.notification-text { text-wrap: balance; } /* two lines break in the middle, not before the last word */
+.notification-title + .notification-text { color: var(--gray-6); }
+.notification-close {
+  flex: none; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; padding: 0; border: 0; border-radius: var(--radius-sm);
+  background: transparent; color: var(--gray-7); cursor: pointer;
+}
+.notification-close:hover { background: var(--gray-1); }
+.notification-close:focus-visible, .alert-close:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* Dialogs and sheets (issue #406, the common look): 5 % of the window above a dialog, a deep shadow, a head at least 60 px high with
+   16 px around the title (11 px after the close button), and 16 px around the body. */
+.overlay { position: fixed; inset: 0; background: var(--overlay); z-index: 200; display: flex; align-items: flex-start; justify-content: center; padding: 5dvh var(--space-md) var(--space-md); overflow-y: auto; }
+.modal { background: var(--surface); border: 1px solid var(--modal-edge); border-radius: var(--radius-md); box-shadow: var(--shadow-xl); width: 100%; max-width: min(32.5rem, var(--form-width)); }
+/* A short dialog that asks one thing sits in the middle of the window, up and down. */
+.overlay.centered { align-items: center; padding-top: var(--space-md); }
+/* clip, not hidden: a hidden box can still be scrolled by focus or scrollIntoView, which slid the sheet up and showed the page behind */
+.overlay.side { padding: 0; align-items: stretch; justify-content: flex-end; overflow: clip; }
+.modal.side { max-width: min(30rem, var(--form-width)); height: 100%; border-radius: 0; display: flex; flex-direction: column; }
+.modal.side .modal-head { flex: none; }
+.modal.side .modal-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-bottom: 0; scroll-padding-bottom: 6rem; }
+/* A column of fields inside a sheet (the control and its options) keeps the gap the sheet has between fields. */
+.modal-body .grid-2 > div:not(.field) { display: flex; flex-direction: column; gap: var(--space-md); min-width: 0; }
+/* The footer of a sheet sits right under the body, 16 px below the text as in a dialog (the review of issue #406: not pinned to the
+   bottom of the sheet); in a long sheet it stays in view at the bottom while the body scrolls. It spans the whole sheet and pulls its
+   own 12 px of top padding back into the gap, so nothing scrolled under it shows at its edges or right above the buttons. */
+/* A line under the head and over the footer of a sheet keeps the fields that scroll under them apart from the title and the buttons
+   (review of #509).
+   The lines are drawn as shadows, so no space in the sheet changes. */
+.modal.side .modal-head { box-shadow: 0 1px 0 var(--gray-3); position: relative; z-index: 1; }
+.modal.side .modal-body { padding-top: var(--space-md); }
+.modal.side .modal-foot:not(.panel-foot) { box-shadow: 0 -1px 0 var(--gray-3); }
+.modal.side .modal-foot { position: sticky; bottom: 0; margin-top: calc(-1 * var(--space-sm)); margin-inline: calc(-1 * var(--space-md)); padding: var(--space-sm) var(--space-md) var(--space-md); background: var(--surface); }
+/* a row of switches: each switch keeps close to its words and far from the next one (issue 249) */
+.switch-row { gap: var(--space-sm) var(--space-xl); }
+/* Switches in two columns with shared edges: the second column starts at one x on every row (issue #105). */
+.switch-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-sm) var(--space-xl); align-items: start; }
+.switch-grid > * { min-width: 0; }
+.switch-grid .switch { white-space: normal; text-align: start; }
+/* The chevron of a disclosure starts at the left edge of the fields above it (review of #509): no padding before it at any width (a
+   phone gives small buttons 15 px), and the drawn chevron sits 5 px inside its 14 px icon box, so the box moves out by that much. */
+.btn.btn-sm.disclosure-button:not(.icon-btn) { gap: 0.375rem; padding-inline-start: 0; }
+.disclosure-mark { margin-inline-start: -0.3125rem; }
+.disclosure-mark { display: inline-flex; transform: rotate(-90deg); transition: transform 0.15s; }
+.disclosure-mark.open { transform: none; }
+.disclosure-body { margin-top: var(--space-xs); }
+.modal-head { display: flex; align-items: center; gap: var(--space-sm); min-height: 3.75rem; padding: var(--space-md); }
+/* The title in the semibold weight on one 16 px line, in every dialog and every side sheet (one weight for all: it is the heading of
+   what the overlay asks or holds); the text of the body 14 px on 1.45 lines; the buttons 16 px under the text and
+   16 px apart; the close button a neutral bordered 28 px square with 8 px corners, as the icon buttons of the top bar are, whose
+   edge lines up with the right edge of the content, and that shows the focus ring when the dialog gives it the focus on opening (a
+   dialog without fields focuses it, as the common look does). */
+.modal-head h2 { margin: 0; font-size: 1rem; font-weight: 600; line-height: 1; flex: 1; }
+/* A side sheet that holds sections with headings of their own (14 px semibold, `Modal { sections }`) has a larger title above them. */
+.modal.side.sections .modal-head h2 { font-size: 1.125rem; line-height: 1.2; }
+.modal-head .icon-btn { width: 1.75rem; height: 1.75rem; border-radius: var(--radius-md); }
+.modal-head .icon-btn:focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+.modal-body { padding: 0 var(--space-md) var(--space-md); display: flex; flex-direction: column; gap: var(--space-md); }
+.modal-body > p { font-size: 0.875rem; line-height: 1.45; }
+/* A dialog's text never leaves its last word alone on a line (issue #791: "you." stood alone under the reset question). */
+.modal-body p { text-wrap: pretty; }
+.modal-foot { display: flex; justify-content: flex-end; gap: var(--space-md); }
+/* Facts in a dialog (what an import adds, issue #459): the heading sits on its list, and the list is a table with row lines (the
+   common table with row borders): the name of each row reads as the value, its detail starts in a second column at the middle, so the
+   eye goes from a name to its counts along the line. */
+.modal-body .aside-heading { margin: 0; }
+.modal-body .aside-kv { margin: 0; font-size: 0.875rem; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; border-top: 1px solid var(--gray-3); }
+.modal-body .aside-kv :is(dt, dd) { padding-block: 0.5rem; border-bottom: 1px solid var(--gray-3); }
+.modal-body .aside-kv dt { color: var(--gray-9); padding-inline-end: var(--space-md); }
+.modal-body .aside-kv dd { margin: 0; color: var(--gray-6); text-align: start; }
+/* On a phone the detail goes under its name, in the same lined row, so it is never broken over two lines beside it. */
+@media (max-width: 600px) {
+  .modal-body .aside-kv { grid-template-columns: minmax(0, 1fr); }
+  .modal-body .aside-kv dt { padding-bottom: 0; border-bottom: 0; }
+  .modal-body .aside-kv dd { padding-top: 2px; }
+}
+/* A footer whose buttons share the row evenly (`modal-foot even`): on a sheet it keeps the whole gap above it, and on a phone each
+   button takes an equal part of the width, so no empty band is left beside them. */
+.modal.side .modal-foot.even { margin-top: 0; }
+@media (max-width: 600px) { .modal-foot.even { margin-top: 0; } .modal-foot.even > .btn { flex: 1 1 0; } }
+/* A footer whose buttons are as wide as each other on a phone, and that keeps the spacing of every footer (issue #1061). */
+@media (max-width: 600px) { .modal-foot.equal > .btn { flex: 1 1 0; } }
+
+.index-box { display: flex; align-items: flex-end; gap: var(--space-sm); }
+.index-box > .field { flex: 1 1 auto; min-width: 0; }
+
+/* A short warning under a form field (issue 342): orange words with a sign, not grey help text. */
+.warn-note { display: flex; align-items: flex-start; gap: 0.375rem; margin: 0.5rem 0 0; color: var(--orange); font-size: 0.8125rem; font-weight: 500; }
+.warn-note svg { flex: none; margin-top: 2px; }
+/* an option's switch stands on the row of the inputs beside it, under the space of their labels; on one column it needs none (issue 249) */
+.modal-body .grid-2 .switch-option { padding-top: calc(1.3125rem + 0.25rem); }
+.modal-body .grid-2 .switch-option > button.switch { min-height: 2.25rem; }
+@media (max-width: 900px) { .modal-body .grid-2 .switch-option { padding-top: 0; } }
+/* a line of help that belongs to the select above it sits as close to it as a description does (issue 249) */
+.modal-body .grid-2 > div > .option-note { margin-top: calc(2px - var(--space-md)); }
+/* A form grid under a notice starts its labels 20 px below the notice, as a field without a description does in an item form (issue 268). */
+.alert + .grid-2 { margin-top: 1.25rem; }

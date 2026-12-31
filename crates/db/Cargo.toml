@@ -1,0 +1,39 @@
+[package]
+name = "headla-db"
+description = "Headla PostgreSQL storage: sqlx, migrations, schema changes and row-level security"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+headla-core = { workspace = true, features = ["server"] }
+serde.workspace = true
+serde_json.workspace = true
+async-trait.workspace = true
+futures.workspace = true
+uuid = { workspace = true, features = ["v4"] }
+thiserror.workspace = true
+tokio.workspace = true
+sqlx.workspace = true
+sea-query.workspace = true
+sea-query-sqlx.workspace = true
+tracing.workspace = true
+
+[build-dependencies]
+headla-registry-build.workspace = true
+
+[dev-dependencies]
+headla-testroot.workspace = true
+tokio.workspace = true
+proptest.workspace = true
+criterion.workspace = true
+
+[[bench]]
+name = "filter_to_sql"
+harness = false
+
+[lints]
+workspace = true

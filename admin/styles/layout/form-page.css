@@ -1,0 +1,134 @@
+/* The two kinds of page (issue #495). A list page (a table, a library, a log) uses the whole width of the page area: a table gains from width. A form
+   page (anything that edits one thing) has a readable column; on a wide window the item page adds a rail of details beside it, so a wider screen
+   adds the rail and does not stretch the fields. Every page says which it is (`Screen::kind`) and the page frame writes it as `data-kind`; no page
+   sets a width of its own (`crates/arch/tests/page_kinds.rs`).   A dialog or drawer that holds a form is at most as wide (`.modal` in feedback.css). */
+:root {
+  --form-width: 55rem;
+  --form-rail: 22.5rem;
+  --form-gap: var(--space-xl);
+}
+/* On a very wide window the writing column and the rail grow with it, so the form is not a narrow block in the middle (issue #1040). */
+@media (min-width: 1800px) { :root { --form-width: 70rem; --form-rail: 27.5rem; } }
+.page[data-kind="form"] { max-width: var(--form-width); margin-inline: auto; }
+.page[data-kind="form-rail"] { max-width: calc(var(--form-width) + var(--form-gap) + var(--form-rail)); margin-inline: auto; }
+/* An item page with no details for the rail (a role that may see only the writing fields) is one column: its bar ends where the
+   form card ends, with no empty room beside the card (review of issue 109). */
+.page[data-kind="form-rail"]:has(.item-layout:not(.has-rail)) { max-width: var(--form-width); }
+/* The bar of a form page ends where its column ends: its rule does not run past the fields (review of #495). */
+.page:is([data-kind="form"], [data-kind="form-rail"]) .page-head.sticky { margin-inline: 0; padding-inline: 0;
+  box-shadow: -4px 0 var(--page), 4px 0 var(--page); } /* it covers the soft shadow of the card that passes under it, too (issue #1155) */
+
+/* The fieldset that disables the whole form has no frame of its own: the two cards inside carry it. */
+fieldset.item-card { border: 0; padding: 0; margin: 0; min-inline-size: 0; }
+/* A date with its buttons in the item form: a half column of the writing column and the rail are under the 460 px one line of a date, a
+   time and two buttons needs, so the rows are the ones of a phone (the same as phone.css): the boxes, the note of the zone, the buttons. */
+.item-fields .datetime-input, .item-fields .datetime-input.with-quick { grid-template-columns: minmax(0, 1fr) auto 7.5rem; column-gap: 0.375rem; }
+.item-fields .datetime-input > .time-box { max-width: none; }
+.item-fields .datetime-input > .zone-note { grid-column: 1 / -1; grid-row: 2; margin: -0.25rem 0 0; }
+.item-fields .datetime-input > .date-quick { grid-column: 1 / -1; grid-row: 3; justify-self: start; }
+.item-fields .date-quick .btn { padding: 0 0.625rem; min-width: 4rem; } /* Now, Clear and Change time zone stay on one line in the rail (issue #1040) */
+/* The item form: the writing column, and under it (a window under 1200 px) or beside it the rail of details. */
+.item-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); min-width: 0; }
+.item-main, .item-details { min-width: 0; }
+/* Without a rail the page is as wide as the writing column, so the bar above the card ends where the card ends (review of #95). */
+.page[data-kind="form-rail"]:has(.item-layout:not(.has-rail)) { max-width: var(--form-width); }
+/* The rail is one column, under the writing column as beside it: fields side by side would not line up when only one has a help text. Under
+   1200 px it is held to the width of the writing column. */
+.item-rail { display: flex; flex-direction: column; gap: var(--space-md); }
+.item-layout.has-rail > .item-details { max-width: var(--form-width); }
+.item-rail > .field-changed { padding-block-start: var(--space-xs); }
+/* The mark of a changed field follows the label down, so it stays on the label's line (issue #442). */
+.item-rail > .field-changed > .field-changed-note { inset-block-start: var(--space-xs); }
+/* The rail and the two columns ask for room in the form itself, not only in the window: the details panel takes from it (issue #1023). Two
+   columns of fields need 590 px, so a help text of one line does not wrap and the boxes of a row stay on one line. */
+fieldset.item-card { container: item-form / inline-size; }
+.item-main { container: item-main / inline-size; }
+@media (min-width: 1200px) { @container item-form (min-width: 52.5rem) {
+  .item-layout.has-rail {
+    grid-template-columns: minmax(0, var(--form-width)) minmax(18.75rem, var(--form-rail));
+    column-gap: var(--form-gap); align-items: stretch;
+  }
+  .item-layout.has-rail > .item-details { max-width: none; }
+} }
+@container item-main (max-width: 36.93625rem) {
+  .item-fields { grid-template-columns: minmax(0, 1fr); }
+  .item-fields > .grid-spacer { display: none; }
+}
+/* In the narrowest form (the details panel open on a small tablet) the day, the time and the buttons of a date have a row each, so no value is cut
+   and no button leaves the page (issue #1023). */
+.item-fields .date-quick { flex-wrap: wrap; }
+@container item-form (max-width: 18.75rem) {
+  .item-fields .datetime-input:is(*, .with-quick, .with-zone, .with-quick.with-zone) { grid-template-columns: minmax(0, 1fr); }
+  .item-fields .datetime-input > .datetime-at { display: none; }
+  .item-fields .datetime-input > .time-box { grid-row: 2; }
+  .item-fields .datetime-input > .zone-note { grid-row: 3; }
+  .item-fields .datetime-input > .date-quick { grid-row: 4; }
+}
+/* A value that is only read has the label of every field and a quiet box, so it does not look like loose text beside the inputs (issue #995). */
+/* The label is the label of every field (`.label`): the same size, weight and gap to its box; the field's own gap is the only space (#1169). */
+.read-value .label { display: block; font-size: 0.875rem; font-weight: 500; color: var(--gray-9); }
+.read-value-text {
+  display: flex; align-items: center; min-height: 2.25rem; box-sizing: border-box; padding: 0.375rem 0.75rem; font-size: 0.9375rem; line-height: 1.25rem;
+  gap: 0.5rem; color: var(--gray-9); overflow-wrap: anywhere; background: var(--gray-1); border: 1px solid var(--gray-3); border-radius: var(--radius-sm);
+}
+.read-value-body { flex: 1; min-width: 0; }
+/* A badge with no colour of its own (a "No") is the colour of the box: it keeps no side padding, so its text starts where the other values do and is set like them: no side padding or border, the size, weight and colour of the box (#1580). */
+.read-value-body > .badge:not(.green, .red, .orange, .blue, .violet, .accent, .outline, .filled) {
+  background: transparent; padding-inline: 0; border-inline-width: 0; font-size: inherit; font-weight: inherit; line-height: inherit; color: inherit;
+}
+.read-value-body > .md-view { min-width: 0; overflow-x: auto; }
+.read-lock { flex: none; display: inline-flex; color: var(--gray-6); }
+/* A calculated field says so in a word beside its label (issue #95). */
+.read-value .read-label { display: flex; align-items: center; gap: 0.375rem; }
+.read-value.calculated .description { color: var(--gray-8); }
+.calc-chip { font-size: 0.75rem; line-height: 1rem; padding: 0 0.5rem; border-radius: 0.5rem; background: var(--gray-2); color: var(--gray-8); }
+
+/* The size of a part of a form is a class, never a style of the page (issue #495): a field that is only as wide as its value, and a block of a
+   row that takes the room left but not less than a readable line. */
+.field-narrow { flex: 0 1 20rem; max-width: 20rem; min-width: 0; }
+.stack-grow { flex: 1; min-width: min(17.5rem, 100%); }
+.stack-min { min-width: min(17.5rem, 100%); }
+
+/* The small buttons of a field (Now, Clear, a suggested tag, Clear the choice) are buttons like the others: the common height and words (issue #1040). */
+/* A value longer than its box ends in an ellipsis and is not cut off. */
+.input, .select { text-overflow: ellipsis; }
+/* Fields side by side on a form page share the line of their labels and of their boxes, whether a label wraps (a long translation) or not:
+   each field is a subgrid of six rows of the grid (its label in the first, the rest one under the other in the order of the markup: the box,
+   the help text under it, a message), so the box of a field starts under the longest label of its row and a short label stays on its box
+   (issue #1324). A grid counts when its children are fields, an empty cell (`grid-spacer`), a full-width block (`span-2`), or a wrapper of
+   a field (`setting`, `grid-cell`): a wrapper takes the six rows and hands them to its field, so the e-mail settings, the password form,
+   the collection settings and the two-factor form keep their rows too; the fieldset that locks
+   a setting (`setting-lock`) draws no box, so the field in it stands in the wrapper (issue #2001). The gap between the rows is the
+   margin of the cell; the help text stands under the box (issue #1074). */
+/* The last margin of the cells goes again, so what follows the grid stands one gap under it, as under a grid with a plain gap. */
+.page .grid-2:not(.item-fields):not(:has(> :not(.field, .setting, .span-2, .grid-spacer, .grid-cell))) { row-gap: 0; margin-bottom: calc(var(--space-md) * -1); }
+.page .grid-2:not(.item-fields):not(:has(> :not(.field, .setting, .span-2, .grid-spacer, .grid-cell))) > :is(.field, .setting, .grid-cell, .span-2:has(> .field)) {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; margin-bottom: var(--space-md);
+}
+.page .grid-2:not(.item-fields):not(:has(> :not(.field, .setting, .span-2, .grid-spacer, .grid-cell))) > .grid-spacer { grid-row: span 6; }
+.page .grid-2:not(.item-fields):not(:has(> :not(.field, .setting, .span-2, .grid-spacer, .grid-cell))) > .span-2:not(:has(> .field)) { margin-bottom: var(--space-md); }
+.page .grid-2:not(.item-fields):not(:has(> :not(.field, .setting, .span-2, .grid-spacer, .grid-cell))) > :is(.setting, .grid-cell, .span-2) > .field,
+.page .grid-2:not(.item-fields):not(:has(> :not(.field, .setting, .span-2, .grid-spacer, .grid-cell))) > .setting > .setting-lock > .field {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-row: 1 / span 6; grid-template-rows: subgrid; row-gap: 0;
+}
+.page .grid-2:not(.item-fields):not(:has(> :not(.field, .setting, .span-2, .grid-spacer, .grid-cell))) > .field > .label,
+.page .grid-2:not(.item-fields):not(:has(> :not(.field, .setting, .span-2, .grid-spacer, .grid-cell))) > :is(.setting, .grid-cell, .span-2) > .field > .label,
+.page .grid-2:not(.item-fields):not(:has(> :not(.field, .setting, .span-2, .grid-spacer, .grid-cell))) > .setting > .setting-lock > .field > .label { grid-row: 1; align-self: end; }
+.page .grid-2:not(.item-fields):not(:has(> :not(.field, .setting, .span-2, .grid-spacer, .grid-cell))) > .field > :not(.label),
+.page .grid-2:not(.item-fields):not(:has(> :not(.field, .setting, .span-2, .grid-spacer, .grid-cell))) > :is(.setting, .grid-cell, .span-2) > .field > :not(.label),
+.page .grid-2:not(.item-fields):not(:has(> :not(.field, .setting, .span-2, .grid-spacer, .grid-cell))) > .setting > .setting-lock > .field > :not(.label) { margin-top: 0.25rem; }
+/* The tabs of a field start at the edge of its label: the first word, not its padding, is at the edge (#914). */
+.item-fields .tab-row > .tab-btn:first-child { padding-inline-start: 0; }
+
+/* The sections of the item form (issue #284): a heading, or a group that folds, over the rows of its fields. */
+.form-section + .form-section { margin-top: var(--space-lg); padding-top: var(--space-md); border-top: 1px solid var(--gray-3); }
+.form-section-title { margin: 0 0 var(--space-sm); font-size: 1rem; font-weight: 600; line-height: 1.5rem; }
+/* The heading of a fold starts at the edge of its fields on a phone too, where a small button gets side padding (phone.css). */
+.form-section .btn.btn-sm.disclosure-button { color: var(--gray-9); font-size: 1rem; font-weight: 600; padding-inline-start: 0; justify-content: flex-start; }
+/* The chevron of a fold heading stands at the edge of the fields, not 5 px before it. */
+.form-section .disclosure-button .disclosure-mark { margin-inline-start: 0; }
+.form-section .disclosure-body { margin-top: var(--space-sm); }
+/* The key of a collection whose keys the person types (issue #509): a row of its own, one column wide, so it is as wide as the text input that
+   would stand beside it; the next field starts the next row in the first column. */
+.item-fields > .own-row { grid-column: 1; }
+.item-fields > .own-row + * { grid-column-start: 1; }

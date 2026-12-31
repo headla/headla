@@ -1,0 +1,11 @@
+Subject: New sign-in to {{project}}
+
+Hello,
+
+Your {{project}} account was just used to sign in from a device we have not seen before.
+
+  When:   {{when}}
+  Device: {{device}}
+  From:   {{ip}}
+
+If this was you, there is nothing to do. If it was not, change your password now and tell an administrator.

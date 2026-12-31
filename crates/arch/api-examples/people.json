@@ -1,0 +1,11 @@
+{
+  "GET /users": {"query": ["sort=last_name"]},
+  "POST /users": {"body": {"email": "grace@example.com", "password": "a long sentence of your own", "first_name": "Grace", "last_name": "Hopper", "roles": ["editor"]}},
+  "POST /users/invite": {"body": {"email": "katherine@example.com", "first_name": "Katherine", "last_name": "Johnson", "roles": ["editor"]}},
+  "PATCH /users/me": {"body": {"first_name": "Ada"}},
+  "PATCH /users/me/preferences": {"body": {"theme": "dark", "language": "en", "time_zone": "Europe/London"}},
+  "PATCH /users/{id}": {"body": {"roles": ["author"], "status": "active"}},
+  "DELETE /users/{id}/2fa": {"body": {"password": "a long sentence of your own"}},
+  "DELETE /users/{id}/sessions": {"body": {"password": "a long sentence of your own"}},
+  "DELETE /users/{id}/sessions/{session}": {"body": {"password": "a long sentence of your own"}}
+}

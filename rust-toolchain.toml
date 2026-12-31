@@ -1,0 +1,6 @@
+# The exact Rust toolchain for Headla. Change it in a pull request of its own.
+[toolchain]
+channel = "1.100.0"
+components = ["rustfmt", "clippy", "llvm-tools-preview"]
+targets = ["wasm32-unknown-unknown"]
+profile = "minimal"

@@ -1,0 +1,30 @@
+/* ---------- collection icons and colours ---------- */
+.lucide { flex: none; display: block; }
+.coll-icon { display: inline-flex; color: var(--tint, currentColor); flex: none; }
+.nav-link.active .coll-icon { color: var(--tint, currentColor); }
+.coll-tile {
+  display: inline-grid; place-items: center; width: 2.625rem; height: 2.625rem; flex: none; border-radius: var(--radius-md);
+  color: var(--tint, var(--primary-text)); background: color-mix(in srgb, var(--tint, var(--primary)) 14%, var(--surface));
+  border: 1px solid color-mix(in srgb, var(--tint, var(--primary)) 25%, var(--surface));
+}
+.label-lead { display: inline-flex; align-items: center; gap: 0.375rem; }
+/* The star of a required field stands as close to the word as on every other label (issue #341). */
+.label-lead .req { margin-inline-start: -0.1875rem; }
+.look { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-sm); border: 1px solid var(--gray-3); border-radius: var(--radius-md); background: var(--surface); }
+.look-head { display: flex; align-items: center; gap: var(--space-sm); }
+.look-head .grow { flex: 1; min-width: 0; }
+.icon-tools { display: flex; gap: var(--space-xs); flex-wrap: wrap; }
+.icon-tools .input { flex: 1 1 11.25rem; width: auto; }
+.icon-tools .select-box { flex: 0 1 11.875rem; width: auto; }
+.icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(2.5rem, 100%), 1fr)); gap: 0.25rem; max-height: 14.5rem; overflow-y: auto; padding: 0.25rem; margin-top: var(--space-xs); border: 1px solid var(--gray-2); border-radius: var(--radius-sm); }
+.icon-option { display: grid; place-items: center; height: 2.5rem; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--gray-8); cursor: pointer; }
+.icon-option:hover { background: var(--gray-1); }
+.icon-option:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.icon-option.on { background: var(--primary-light); border-color: var(--primary); color: var(--primary-text); }
+.color-row { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+.swatch { width: 1.625rem; height: 1.625rem; padding: 0; border-radius: 50%; border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--gray-4); cursor: pointer; }
+.swatch.none { background: linear-gradient(135deg, var(--surface) 46%, var(--red) 46% 54%, var(--surface) 54%); }
+.swatch.on { box-shadow: 0 0 0 2px var(--gray-9); }
+.swatch:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+/* The typed colour is a row of its own under the palette, as tall as the other inputs, in the text font: a hint, not code (review of #509). */
+.input.color-hex { flex: 1 1 100%; width: auto; }

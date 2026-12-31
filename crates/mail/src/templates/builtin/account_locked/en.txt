@@ -1,0 +1,13 @@
+Subject: Your {{project}} account was locked
+
+Hello,
+
+Your {{project}} account was locked after too many failed sign-in attempts. It unlocks by itself after {{lock_minutes}} minutes.
+
+If these attempts were yours and you have forgotten your password, choose a new one with this link. It also unlocks your account at once:
+
+{{link}}
+
+The link works once and expires in {{minutes}} minutes.
+
+If the attempts were not yours, someone may be trying to guess your password. Your account is safe while it is locked; a new, strong password keeps it that way.

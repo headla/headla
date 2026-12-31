@@ -1,0 +1,21 @@
+[package]
+name = "headla-wire"
+description = "Headla wire shapes: the typed requests and answers of the API, shared by the server and the admin (serde only)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+authors.workspace = true
+
+[dependencies]
+serde = { workspace = true }
+serde_json.workspace = true
+# Only for the server's OpenAPI document (issue #562); the admin builds the shapes without it.
+utoipa = { workspace = true, optional = true }
+
+[features]
+openapi = ["dep:utoipa"]
+
+[lints]
+workspace = true

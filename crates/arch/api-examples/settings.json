@@ -1,0 +1,8 @@
+{
+  "GET /activity": {"query": ["collection=articles", "action=update", "limit=20"]},
+  "GET /jobs": {"query": ["state=failed", "limit=20"]},
+  "PATCH /settings": {"body": {"project_name": "My project", "password_min_length": 16}},
+  "POST /settings/mail/test": {"body": {"to": "ada@example.com"}},
+  "POST /webhooks": {"body": {"name": "Rebuild the website", "url": "https://build.example.com/hook", "collections": ["articles"], "events": ["created", "updated", "deleted"]}},
+  "PATCH /webhooks/{id}": {"body": {"enabled": false}}
+}

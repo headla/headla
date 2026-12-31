@@ -1,0 +1,60 @@
+# The findings of the attack scan (.github/scripts/attack-scan.sh, issue #501) that are no fault, each with the reason somebody checked.
+#
+#   <alert> <risk> <method> <path> # <reason>
+#
+# <alert> is ZAP's reference (https://www.zaproxy.org/docs/alerts/), <risk> the one ZAP gives it (Low, Medium or High): the same alert at
+# another risk is a new finding. <method> is an HTTP method or `*`; in <path> a `*` stands for any text, and
+# `?<parameter>` at its end accepts the finding in that parameter only (without it, in every one). A line lets a finding through in
+# every release, so name the smallest place, prove the reason first, and take the line out when the scan no longer sees the finding.
+# docs/releases.md, "The attack scan", says what to do with a new finding. Not every run sees every finding: the one of
+# 40018 needs two saves in different seconds, and `PATCH /collections/*` a collection that ZAP itself renamed before.
+
+# The admin may show a picture from any address, because a project names its own sign-in picture (`CSP` in
+# crates/server/src/web.rs). Only `img-src` is open: scripts, styles, fonts and requests stay with the server itself.
+10055-4 Medium GET /admin/* # only img-src allows other hosts: the project chooses the address of its sign-in picture
+
+# ASVS 5.0.0 V3.4.2 (docs/asvs.md): apps on other origins read the API with a token they send themselves.
+10098 Medium * /* # the origin is `*` without credentials, so a page of another site cannot use the session cookie of a visitor
+
+# Check 5 of the path rule is a guess of low confidence: it sends the last part of the address (`8` for /files/8, `roles` for /roles) as a
+# value and calls any answer 200 a file it could read. The checks that look for the content of a real file (6-1 to 6-4) are not listed.
+# Each line names one parameter where the finding was seen, the code was read and `../../etc/passwd` was sent by hand; a finding in another
+# one, such as the ID of /assets and /files, fails the scan. Stored files are opened by a key the server made and checks (`valid_key` in
+# crates/services/src/files/storage.rs).
+6-5 High GET /assets/*?width # a number of pixels, read as one
+6-5 High GET /assets/*?height # a number of pixels, read as one
+6-5 High GET /assets/*?quality # a number, read as one
+6-5 High GET /files/*?limit # a number of rows; the route reads one row of the database, not the file
+6-5 High GET /files/*?offset # a number of rows; the route reads one row of the database, not the file
+6-5 High GET /files/*/revisions/*?«id» # the number of a file, read as one; the route reads one row of the database, not the file
+6-5 High GET /items/*?limit # a number of rows
+6-5 High GET /items/*?offset # a number of rows
+6-5 High GET /items/*/revisions/*?«id» # the key of an item, sent to the database as a bound value
+6-5 High PATCH /items/*?limit # a number of rows, without effect on a change
+6-5 High PATCH /items/*?offset # a number of rows, without effect on a change
+6-5 High PATCH /items/*?page # the number of a page, without effect on a change
+6-5 High PATCH /items/*?aggregate # a sum of rows, without effect on a change
+6-5 High POST /items/*?slug # a text that is stored as a bound value
+6-5 High PATCH /collections/*?«collection» # the key of a collection, looked up in the data model
+6-5 High POST /collections/*/rename?«collection» # the key of a collection, looked up in the data model
+6-5 High POST /collections/*/rename?to # a new key: small letters, digits and `_` only
+6-5 High POST /fields/*/rename?«collection» # the key of a collection, looked up in the data model
+6-5 High POST /fields/*/rename?«field» # the key of a field, looked up in the data model
+6-5 High POST /fields/*/rename?to # a new key: small letters, digits and `_` only
+6-5 High POST /fields/*?field # a new key: small letters, digits and `_` only
+6-5 High POST /indexes/*?fields[1] # the key of a field, looked up in the data model
+6-5 High POST /relations?field # a new key: small letters, digits and `_` only
+6-5 High POST /roles?name # a text that is stored as a bound value
+
+# The answer holds `updated_at` to the second, so two saves in different seconds differ, which ZAP takes for a condition that worked. Sent by
+# hand within one second, `AND 1=1`, `AND 1=2` and `OR 1=1` give the same answer, and the title is stored with those words in it.
+40018 High PATCH /items/*/draft # only the time in the answer changed; the draft is saved as a bound value
+40018 High PATCH /files/*/draft?title # only the time in the answer changed; the draft is saved as a bound value
+
+# The API gives back the text it was given. It answers as JSON with `nosniff` and a policy that allows nothing to load, and the admin
+# writes text as text, so nothing runs it.
+40014-2 Low * /* # stored text comes back unchanged in a JSON answer, which no browser runs as a page
+
+# The export is a CSV file to download, with `nosniff` and a policy that lets nothing load, and the route reads no cookie. Tried by
+# hand: a browser that gets a title `<script>…` in it runs nothing, and runs it when the same text comes as HTML.
+40014-3 High GET /files/export?file # the title of a file comes back unchanged in a CSV download, which no browser runs as a page

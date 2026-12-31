@@ -1,0 +1,11 @@
+Subject: Confirm your new {{project}} email address
+
+Hello,
+
+A change of the email address of a {{project}} account to this address ({{new_email}}) was asked for. To confirm it, open this link:
+
+{{link}}
+
+The link works once and expires in {{minutes}} minutes. Until then nothing has changed.
+
+If you did not ask for this, ignore this email: the address stays as it is.

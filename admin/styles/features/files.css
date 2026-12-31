@@ -1,0 +1,63 @@
+/* ---------- files: the media library (issue #3) ---------- */
+.media-upload { margin-bottom: var(--space-md); }
+.media-upload-list { list-style: none; margin: var(--space-sm) 0 0; padding: 0; display: flex; flex-direction: column; gap: 2px; font-size: 0.8125rem; color: var(--gray-7); }
+.media-upload-list li.done { color: var(--green); }
+.media-upload-list li.failed { color: var(--red); }
+.media-toolbar { display: flex; align-items: center; gap: var(--space-sm); margin-bottom: var(--space-md); flex-wrap: wrap; }
+/* Why the file of the address could not be opened: as far from the files below it as the search box is (#1378). */
+.media-toolbar + .alert { margin-block-end: var(--space-md); }
+/* In the dialog that chooses a file its body sets the space between the parts. */
+.modal-body > :is(.media-upload, .media-toolbar) { margin-bottom: 0; }
+.media-toolbar .input { flex: 1 1 14rem; } /* the search box takes the free width of the row, up to the view buttons (#1169) */
+/* The search box and the two view buttons are one height (#1187): a 36 px row, a 44 px row on a phone. */
+.media-toolbar .input, .media-switch .icon-btn { height: var(--touch, 2.25rem); min-height: var(--touch, 2.25rem); }
+.media-switch .icon-btn { width: var(--touch, 2.25rem); }
+.media-switch { display: inline-flex; gap: 2px; }
+.media-switch .btn.active { background: var(--primary-light); border-color: var(--primary); color: var(--primary-text); }
+/* The library is one grid of columns that fill the row, and the files and the details stand in it: the details take the last two columns, so a
+   card has one size whether they are open or not and however many files there are (#1470). Three cards stand beside them in a window of
+   1440 px (#1187). Where only two columns fit (a phone, a narrow window, a large text), the details stand below them: the room of the library
+   decides, not the window, and 36.5 rem is three columns with the space between them. */
+.media-layout { container: media-layout / inline-size; --col: min(9.5rem, 100%); display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--col), 1fr)); gap: var(--space-md); align-items: start; }
+@media (min-width: 601px) { .media-layout { --col: 11.5rem; } }
+.media-main { display: grid; grid-template-columns: subgrid; }
+.media-main > *, .media-main, .media-details { min-width: 0; grid-column: 1 / -1; }
+@media (min-width: 900px) {
+  @container media-layout (min-width: 36.5rem) {
+    .media-layout:has(.media-details) .media-main { grid-column: 1 / -3; }
+    .media-layout .media-details { grid-column: -3 / -1; }
+  }
+}
+.media-grid { list-style: none; margin: 0 0 var(--space-md); padding: 0; display: grid; gap: var(--space-md); grid-template-columns: repeat(auto-fill, minmax(min(9.5rem, 100%), 1fr)); }
+.media-main .media-grid { grid-template-columns: subgrid; } /* the cards take the columns of the library */
+.media-tile { display: flex; flex-direction: column; width: 100%; gap: var(--space-sm); padding: var(--space-sm); background: var(--surface); border: 1px solid var(--gray-3); border-radius: var(--radius-md); cursor: pointer; text-align: start; color: inherit; font: inherit; }
+.media-tile:hover { border-color: var(--gray-5); }
+.media-tile.selected, .media-tile[aria-pressed="true"] { border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); } /* inside: the chosen card is as big as the others (#1470) */
+.media-thumb { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; background: var(--gray-1); border-radius: var(--radius-sm); overflow: hidden; }
+.media-name { font-size: 0.8125rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.asset-image { display: block; max-width: 100%; max-height: 100%; object-fit: cover; }
+.media-thumb .asset-image { width: 100%; height: 100%; }
+.asset-kind, .asset-missing, .asset-loading { display: inline-flex; align-items: center; justify-content: center; color: var(--gray-6); }
+.asset-loading { width: 100%; height: 100%; min-height: 2rem; background: var(--gray-1); }
+.media-list .media-mini { width: 3.5rem; }
+.media-list .media-mini .asset-image, .media-list .media-mini .asset-kind { width: 2.5rem; height: 2.5rem; border-radius: var(--radius-xs); }
+.media-link { background: none; border: 0; padding: 0; color: var(--primary-text); cursor: pointer; font: inherit; text-align: start; min-height: var(--touch, 0); }
+.media-link:hover { text-decoration: underline; }
+.media-list tr.selected td { background: var(--primary-light); }
+.media-details { display: flex; flex-direction: column; gap: var(--space-md); padding: var(--space-md); background: var(--surface); border: 1px solid var(--gray-3); border-radius: var(--radius-md); }
+.media-details-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); }
+.media-details-head h2 { margin: 0; font-size: 1rem; overflow-wrap: anywhere; }
+.media-preview { display: flex; justify-content: center; background: var(--gray-1); border-radius: var(--radius-sm); padding: var(--space-sm); }
+.media-preview .asset-image { max-height: 18rem; object-fit: contain; }
+.media-facts { display: grid; grid-template-columns: auto 1fr; gap: 0.25rem var(--space-md); margin: 0; font-size: 0.8125rem; }
+.media-facts > div { display: contents; }
+.media-facts dt { color: var(--gray-6); }
+.media-facts dd { margin: 0; overflow-wrap: anywhere; }
+.media-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; } /* its three buttons stand on one line of the panel (#1470) */
+/* the control of a field that holds a file */
+.file-field { display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap; }
+.file-field .media-thumb { width: 6rem; flex: none; }
+.file-field-actions { display: flex; gap: var(--space-sm); flex-wrap: wrap; }
+.file-choices { max-height: 22rem; overflow: auto; }
+.thumb-cell { display: inline-flex; width: 2.5rem; height: 2.5rem; vertical-align: middle; }
+.thumb-cell .asset-image, .thumb-cell .asset-kind { width: 100%; height: 100%; border-radius: var(--radius-xs); }
