@@ -193,5 +193,8 @@ fn the_file_for_a_trial_is_open_to_this_computer_only_and_names_the_same_image()
     let images: Vec<&str> = images.map(str::trim).collect();
     assert_eq!(images.len(), 2, "{images:?}");
     assert_eq!(images[0], images[1]);
-    assert!(page("README.md").contains(file), "the README has another file");
+    assert!(
+        page("README.md").contains(file),
+        "the README has another file"
+    );
 }
