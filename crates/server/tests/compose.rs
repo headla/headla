@@ -178,3 +178,20 @@ fn the_compose_file_and_the_operating_page_give_redis_the_same_account() {
     assert_eq!(operating.len(), 1, "{operating:?}");
     assert_eq!(account("docs/install.md"), operating);
 }
+
+/// Closest test: `the_compose_file_gives_redis_a_password_that_headla_uses`; it reads the file for a server, not the short one for a trial.
+#[test]
+fn the_file_for_a_trial_is_open_to_this_computer_only_and_names_the_same_image() {
+    let install = page("docs/install.md");
+    let (_, part) = install.split_once("\n## Try it with Docker\n").unwrap();
+    let file = part.split("```yaml\n").nth(1).unwrap();
+    let file = file.split("```").next().unwrap();
+    let ports: Vec<&str> = file.lines().filter(|l| l.contains("ports:")).collect();
+    assert_eq!(ports, ["    ports: [\"127.0.0.1:8800:8800\"]"]);
+
+    let images = install.lines().filter(|l| l.contains("image: headla/"));
+    let images: Vec<&str> = images.map(str::trim).collect();
+    assert_eq!(images.len(), 2, "{images:?}");
+    assert_eq!(images[0], images[1]);
+    assert!(page("README.md").contains(file), "the README has another file");
+}

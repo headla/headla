@@ -6,13 +6,13 @@
 name: CI
 
 # Runs once per change: on pull requests, and on pushes to main after a merge.
-# Documentation-only changes skip CI (NOTICE is not one: the licence checks read it).
+# A push of documentation only skips CI (NOTICE is not one: the licence checks read it). A pull request never skips it:
+# the rules of main wait for these checks, and a check that does not run would block the merge for ever.
 on:
   push:
     branches: [main]
     paths-ignore: ["**/*.md", "LICENSE.md", ".github/ISSUE_TEMPLATE/**"]
   pull_request:
-    paths-ignore: ["**/*.md", "LICENSE.md", ".github/ISSUE_TEMPLATE/**"]
 
 permissions:
   contents: read

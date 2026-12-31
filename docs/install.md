@@ -1,6 +1,44 @@
 # Install Headla
 
-This page takes a server with nothing on it to a running Headla behind HTTPS. The commands are for Ubuntu 24.04; on another
+Two ways: [try it on your own computer](#try-it-with-docker), which takes a minute, or put it [on a real server](#on-a-real-server).
+
+## Try it with Docker
+
+Save this as `compose.yaml` in an empty folder:
+
+```yaml
+services:
+  headla:
+    image: headla/headla:0.1.0
+    ports: ["127.0.0.1:8800:8800"]
+    environment:
+      DATABASE_URL: postgres://postgres:only-for-trying@db/postgres
+      HEADLA_ALLOW_PLAINTEXT: db,listen
+    volumes: ["files:/var/lib/headla/files"]
+    depends_on: { db: { condition: service_healthy } }
+  db:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: only-for-trying }
+    volumes: ["database:/var/lib/postgresql/data"]
+    healthcheck: { test: pg_isready -h 127.0.0.1 -U postgres, interval: 2s, retries: 30 }
+volumes: { files: , database: }
+```
+
+Start it with [Docker](https://docs.docker.com/get-started/get-docker/):
+
+```sh
+docker compose up
+```
+
+Open <http://localhost:8800/admin> and create your administrator. Your content stays when you stop it with Ctrl+C;
+`docker compose down -v` deletes everything.
+
+This file is for trying Headla on your own computer only: its password is public, and the connections have no TLS. The log warns about
+that, and about Redis, which is optional.
+
+## On a real server
+
+This part takes a server with nothing on it to a running Headla behind HTTPS. The commands are for Ubuntu 24.04; on another
 system only the names of the packages differ.
 
 1. Install [what Headla needs](#what-headla-needs): PostgreSQL and, if you like, Redis.
@@ -164,7 +202,7 @@ tables, which takes a few seconds; then [check that it runs](#check-that-it-runs
 
 ## The container image
 
-`headla/headla` holds the same program, for x86_64 and aarch64. It runs as an unprivileged user and has no shell. You need
+For a real server. `headla/headla` holds the same program, for x86_64 and aarch64. It runs as an unprivileged user and has no shell. You need
 [Docker](https://docs.docker.com/engine/install/) with Compose 2.23.1 or newer (`docker compose version` shows it):
 
 ```sh

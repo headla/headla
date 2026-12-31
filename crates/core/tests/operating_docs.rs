@@ -69,7 +69,9 @@ fn every_point_says_what_headla_sees_and_has_a_command_that_checks_it() {
 #[test]
 fn the_last_step_of_the_install_page_is_this_page() {
     let install = read("docs/install.md");
-    let steps = install.split("\n## ").next().unwrap_or_default();
+    let server = install.split("\n## On a real server\n").nth(1);
+    let server = server.expect("no part for a real server");
+    let steps = server.split("\n## ").next().unwrap_or_default();
     let last = steps
         .lines()
         .rfind(|l| l.starts_with(|c: char| c.is_ascii_digit()))
