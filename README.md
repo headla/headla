@@ -21,7 +21,33 @@ app reads it through a REST API. Everything is in one program; your data stays i
 
 ## Install
 
-You need PostgreSQL 16. Redis is optional and makes reading faster.
+**Try it with Docker.** Save this as `compose.yaml` in an empty folder:
+
+```yaml
+services:
+  headla:
+    image: headla/headla:0.1.1
+    ports: ["127.0.0.1:8800:8800"]
+    environment:
+      DATABASE_URL: postgres://postgres:only-for-trying@db/postgres
+      HEADLA_ALLOW_PLAINTEXT: db,listen
+    volumes: ["files:/var/lib/headla/files"]
+    depends_on: { db: { condition: service_healthy } }
+  db:
+    image: postgres:16
+    environment: { POSTGRES_PASSWORD: only-for-trying }
+    volumes: ["database:/var/lib/postgresql/data"]
+    healthcheck: { test: pg_isready -h 127.0.0.1 -U postgres, interval: 2s, retries: 30 }
+volumes: { files: , database: }
+```
+
+```sh
+docker compose up
+```
+
+Open <http://localhost:8800/admin> and create your administrator. This file is for your own computer only: its password is public.
+
+For a real server, choose one way:
 
 | Way | For |
 |---|---|
@@ -29,19 +55,7 @@ You need PostgreSQL 16. Redis is optional and makes reading faster.
 | [The program](docs/install.md#the-binary) | one file for Linux, macOS or Windows from the [releases](https://github.com/headla/headla/releases) |
 | [From source](docs/install.md#build-from-source) | with the Rust toolchain |
 
-To try it from source with example content (Git, a C compiler and [`rustup`](https://rustup.rs) have to be there):
-
-```sh
-git clone https://github.com/headla/headla.git
-cd headla
-rustup toolchain install
-createdb headla
-export DATABASE_URL=postgres://postgres@localhost:5432/headla
-cargo run --release -p headla -- --demo
-```
-
-Open http://127.0.0.1:8800/admin. The terminal shows the demo logins once. Without `--demo` the project is empty and the first page asks
-you to make the first administrator.
+To see it with example content, start the program in an empty database with `headla --demo`; the terminal shows the demo logins once.
 
 ## Documentation
 

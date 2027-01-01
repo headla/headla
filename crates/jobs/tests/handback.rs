@@ -48,7 +48,7 @@ async fn a_job_the_worker_took_and_did_not_run_goes_back_to_the_queue_when_it_st
         let queue = queue(&env);
         let registry = Arc::new(Registry::new().on::<Flaky, _, _>(|_, _| async { Ok(()) }));
         let workers = start(&queue, registry, vec![], &fast());
-        let name = workers.name().to_string();
+        let name = workers.name();
         let up = until_async(|| async { registered(&env, &name).await }).await;
         assert!(up, "the worker never registered as {name}");
         // One job in this worker's hand, one in the hand of a worker that is still running somewhere else.

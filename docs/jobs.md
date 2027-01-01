@@ -77,6 +77,10 @@ the orphan window of the library (a worker that dies is noticed by its missing h
 after that window). The `apalis` tables are shared by every project, so the migration does not touch them when
 they exist: a project that starts beside running workers cannot deadlock with them.
 
+When PostgreSQL cannot be reached for a moment, a worker ends with "job worker stopped with an error" in the log. It starts again by
+itself once the database answers: after 1 second at first, and after up to 30 seconds while the fault stays. The jobs it had taken go
+back to the queue first.
+
 ## Jobs written with a change: the outbox
 
 A job that a change causes must exist if and only if the change was committed. Queuing it after the

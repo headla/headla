@@ -2503,7 +2503,7 @@ dependencies = [
 
 [[package]]
 name = "headla"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "axum",
@@ -2541,7 +2541,7 @@ dependencies = [
 
 [[package]]
 name = "headla-access"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "casbin",
  "criterion",
@@ -2555,7 +2555,7 @@ dependencies = [
 
 [[package]]
 name = "headla-admin"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "dioxus",
  "futures-util",
@@ -2575,7 +2575,7 @@ dependencies = [
 
 [[package]]
 name = "headla-api"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "axum",
  "form_urlencoded",
@@ -2597,7 +2597,7 @@ dependencies = [
 
 [[package]]
 name = "headla-arch"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "headla-core",
  "headla-events",
@@ -2608,7 +2608,7 @@ dependencies = [
 
 [[package]]
 name = "headla-cache"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "futures",
  "headla-core",
@@ -2620,7 +2620,7 @@ dependencies = [
 
 [[package]]
 name = "headla-check"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "axum",
  "chromiumoxide",
@@ -2643,7 +2643,7 @@ dependencies = [
 
 [[package]]
 name = "headla-core"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "cel",
@@ -2660,7 +2660,7 @@ dependencies = [
 
 [[package]]
 name = "headla-db"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "criterion",
@@ -2682,7 +2682,7 @@ dependencies = [
 
 [[package]]
 name = "headla-events"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "headla-core",
  "serde",
@@ -2692,7 +2692,7 @@ dependencies = [
 
 [[package]]
 name = "headla-jobs"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "apalis",
  "apalis-core",
@@ -2716,7 +2716,7 @@ dependencies = [
 
 [[package]]
 name = "headla-mail"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "futures",
@@ -2736,7 +2736,7 @@ dependencies = [
 
 [[package]]
 name = "headla-net"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "bytes",
  "headla-core",
@@ -2752,11 +2752,11 @@ dependencies = [
 
 [[package]]
 name = "headla-registry-build"
-version = "0.1.0"
+version = "0.1.1"
 
 [[package]]
 name = "headla-secrets"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "aes-gcm",
  "hkdf 0.12.4",
@@ -2766,7 +2766,7 @@ dependencies = [
 
 [[package]]
 name = "headla-services"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "argon2",
  "async-trait",
@@ -2801,7 +2801,7 @@ dependencies = [
 
 [[package]]
 name = "headla-testkit"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "async-trait",
  "axum",
@@ -2825,11 +2825,11 @@ dependencies = [
 
 [[package]]
 name = "headla-testroot"
-version = "0.1.0"
+version = "0.1.1"
 
 [[package]]
 name = "headla-wire"
-version = "0.1.0"
+version = "0.1.1"
 dependencies = [
  "serde",
  "serde_json",

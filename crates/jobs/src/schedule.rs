@@ -95,10 +95,7 @@ impl Schedule {
                 Some((Ok(at), clock))
             })
             .boxed(),
-            None => CronScheduler::new(self.cron.clone())
-                .into_stream()
-                .map(|tick| tick.map(|t| t.get_timestamp()).map_err(|e| e.to_string()))
-                .boxed(),
+            None => wall_clock(self.cron.clone()),
         }
     }
 
@@ -115,6 +112,23 @@ impl Schedule {
     pub async fn fire(&self, queue: &Queue, timestamp: u64) -> Result<Queued, QueueError> {
         (self.enqueue)(queue.clone(), self.key(timestamp)).await
     }
+}
+
+/// The ticks of `cron` on the wall clock. A tick that has already passed when it is asked for (the computer slept, the queue answered
+/// slowly) is reported once. `CronScheduler` keeps such a tick as its next one and would report it without an end, so a new one takes
+/// its place and goes on from the present time.
+fn wall_clock(cron: cron::Schedule) -> BoxStream<'static, Result<u64, String>> {
+    let ticks = |cron: &cron::Schedule| CronScheduler::new(cron.clone()).into_stream().boxed();
+    let first = ticks(&cron);
+    futures::stream::unfold((cron, first), move |(cron, mut now)| async move {
+        let tick = now.next().await?;
+        if tick.is_err() {
+            now = ticks(&cron);
+        }
+        let tick = tick.map(|t| t.get_timestamp()).map_err(|e| e.to_string());
+        Some((tick, (cron, now)))
+    })
+    .boxed()
 }
 
 /// Keep ticking until told to stop; queue the job at each tick.
@@ -212,6 +226,18 @@ mod tests {
             (before..=after + 1).contains(&at),
             "tick at {at} is not the current second ({before}..={after})"
         );
+    }
+
+    // Closest test: `without_a_clock_the_cron_expression_ticks_at_the_current_second`, which asks for one tick and is never late.
+    #[tokio::test]
+    async fn a_late_tick_is_reported_once_and_the_schedule_goes_on() {
+        let mut ticks = wall_clock(parse_cron("* * * * * *").unwrap());
+        assert!(matches!(ticks.next().await, Some(Ok(_))));
+        // The next tick is known now; it passes while nobody asks for it.
+        tokio::time::sleep(Duration::from_millis(2_100)).await;
+        assert!(matches!(ticks.next().await, Some(Err(_))), "the late tick");
+        let next = tokio::time::timeout(Duration::from_secs(30), ticks.next()).await;
+        assert!(matches!(next, Ok(Some(Ok(_)))), "{next:?}");
     }
 
     #[test]

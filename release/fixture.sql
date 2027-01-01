@@ -1637,7 +1637,7 @@ ALTER TABLE ONLY headla_release_fixture.site_settings ALTER COLUMN id SET DEFAUL
 -- Data for Name: _sqlx_migrations; Type: TABLE DATA; Schema: headla_release_fixture; Owner: -
 --
 
-INSERT INTO headla_release_fixture._sqlx_migrations VALUES (1, 'initial', '2026-12-31 13:46:57.463683+00', true, '\x27a82548ca7ee6b9449c8d865a6aeadea45d720373ab315e13da5cac44d3ff3c22026d6c809ca56a1861777021cf28ff', 105247762);
+INSERT INTO headla_release_fixture._sqlx_migrations VALUES (1, 'initial', '2027-01-01 07:32:55.040366+00', true, '\x27a82548ca7ee6b9449c8d865a6aeadea45d720373ab315e13da5cac44d3ff3c22026d6c809ca56a1861777021cf28ff', 145587052);
 
 
 --
@@ -1646,43 +1646,43 @@ INSERT INTO headla_release_fixture._sqlx_migrations VALUES (1, 'initial', '2026-
 
 INSERT INTO headla_release_fixture.articles VALUES (2, 'Modelling relations between collections', 'modelling-relations', 'published', 2, '# Modelling relations between collections
 
-Sample body text for this **demo** article, written in *Markdown*.', 922, false, '2026-09-18 14:30:00+00', '["guide", "schema"]', '2026-12-31 13:46:58.078883+00', '2026-12-31 13:46:58.078883+00', 2);
+Sample body text for this **demo** article, written in *Markdown*.', 922, false, '2026-09-18 14:30:00+00', '["guide", "schema"]', '2027-01-01 07:32:55.539071+00', '2027-01-01 07:32:55.539071+00', 2);
 INSERT INTO headla_release_fixture.articles VALUES (3, 'Roles, grants and row policies', 'roles-and-policies', 'draft', 2, '# Roles, grants and row policies
 
-Sample body text for this **demo** article, written in *Markdown*.', 0, false, NULL, '["security"]', '2026-12-31 13:46:58.096834+00', '2026-12-31 13:46:58.096834+00', 3);
+Sample body text for this **demo** article, written in *Markdown*.', 0, false, NULL, '["security"]', '2027-01-01 07:32:55.549322+00', '2027-01-01 07:32:55.549322+00', 3);
 INSERT INTO headla_release_fixture.articles VALUES (4, 'Release notes: autumn update', 'release-notes-autumn', 'published', 3, '# Release notes: autumn update
 
-Sample body text for this **demo** article, written in *Markdown*.', 2310, true, '2026-10-05 08:15:00+00', '["news"]', '2026-12-31 13:46:58.114336+00', '2026-12-31 13:46:58.114336+00', 4);
+Sample body text for this **demo** article, written in *Markdown*.', 2310, true, '2026-10-05 08:15:00+00', '["news"]', '2027-01-01 07:32:55.559079+00', '2027-01-01 07:32:55.559079+00', 4);
 INSERT INTO headla_release_fixture.articles VALUES (5, 'Our old roadmap', 'old-roadmap', 'archived', 3, '# Our old roadmap
 
-Sample body text for this **demo** article, written in *Markdown*.', 77, false, '2025-12-01 10:00:00+00', '[]', '2026-12-31 13:46:58.13061+00', '2026-12-31 13:46:58.13061+00', 5);
+Sample body text for this **demo** article, written in *Markdown*.', 77, false, '2025-12-01 10:00:00+00', '[]', '2027-01-01 07:32:55.568106+00', '2027-01-01 07:32:55.568106+00', 5);
 INSERT INTO headla_release_fixture.articles VALUES (6, 'Filtering and sorting items', 'filtering-and-sorting', 'draft', 1, '# Filtering and sorting items
 
-Sample body text for this **demo** article, written in *Markdown*.', 0, false, NULL, '["guide", "api"]', '2026-12-31 13:46:58.146994+00', '2026-12-31 13:46:58.146994+00', 6);
+Sample body text for this **demo** article, written in *Markdown*.', 0, false, NULL, '["guide", "api"]', '2027-01-01 07:32:55.577252+00', '2027-01-01 07:32:55.577252+00', 6);
 INSERT INTO headla_release_fixture.articles VALUES (1, 'Kept revision', 'getting-started', 'published', 1, '# Getting started with headless content
 
-Sample body text for this **demo** article, written in *Markdown*.', 1840, true, '2026-09-02 09:00:00+00', '["guide", "basics"]', '2026-12-31 13:46:58.049277+00', '2026-12-31 13:46:59.453161+00', 1);
+Sample body text for this **demo** article, written in *Markdown*.', 1840, true, '2026-09-02 09:00:00+00', '["guide", "basics"]', '2027-01-01 07:32:55.518133+00', '2027-01-01 07:32:56.337154+00', 1);
 
 
 --
 -- Data for Name: authors; Type: TABLE DATA; Schema: headla_release_fixture; Owner: -
 --
 
-INSERT INTO headla_release_fixture.authors VALUES (1, 'Mara Lindqvist', 'mara@example.com', 'Writes about design systems and type.', '40076e32-7e86-4fe6-9c93-118a2fc19103', '2026-12-31 13:46:58.005614+00');
-INSERT INTO headla_release_fixture.authors VALUES (2, 'Tomás Ferreira', 'tomas@example.com', 'Backend engineer, coffee enthusiast.', NULL, '2026-12-31 13:46:58.015779+00');
-INSERT INTO headla_release_fixture.authors VALUES (3, 'Petra Rowan', 'petra@example.com', 'Covers product news and releases.', NULL, '2026-12-31 13:46:58.021215+00');
+INSERT INTO headla_release_fixture.authors VALUES (1, 'Mara Lindqvist', 'mara@example.com', 'Writes about design systems and type.', '20542f7f-d0c9-43e0-828d-9d8ba88b4349', '2027-01-01 07:32:55.494178+00');
+INSERT INTO headla_release_fixture.authors VALUES (2, 'Tomás Ferreira', 'tomas@example.com', 'Backend engineer, coffee enthusiast.', NULL, '2027-01-01 07:32:55.499466+00');
+INSERT INTO headla_release_fixture.authors VALUES (3, 'Petra Rowan', 'petra@example.com', 'Covers product news and releases.', NULL, '2027-01-01 07:32:55.502389+00');
 
 
 --
 -- Data for Name: files; Type: TABLE DATA; Schema: headla_release_fixture; Owner: -
 --
 
-INSERT INTO headla_release_fixture.files VALUES (1, 'Cover 1', 'cover-1.png', 'image/png', 3983, 48, 27, '4a129e0badea38d1fe8d0f793b1656bb115fa54983ce8e5b95740373de0e4f34', NULL, '43cb808e-1573-43c0-94a5-35e35932228f', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.027449+00');
-INSERT INTO headla_release_fixture.files VALUES (2, 'Cover 2', 'cover-2.png', 'image/png', 3983, 48, 27, '1b3edf47fdbe16afe9e6bf1189f6b66424187181d30678583db282587c6dd503', NULL, 'e03d7f85-29e6-433b-a386-f1151a695bcd', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.065427+00');
-INSERT INTO headla_release_fixture.files VALUES (3, 'Cover 3', 'cover-3.png', 'image/png', 3983, 48, 27, '633cc7a42ce5ffa6c305aa61eeb824156e957546e076a913c32a98e6946f949b', NULL, 'c1d2c7b4-b666-4996-9b1a-65facb4d6aea', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.086689+00');
-INSERT INTO headla_release_fixture.files VALUES (4, 'Cover 4', 'cover-4.png', 'image/png', 3983, 48, 27, '56058f630e2ae5b42cee4ba0740ba1dcd72ad2e885fcfaf8e30e40586accc8de', NULL, '47bec53c-36f8-4e70-8eb4-94bf19c3b775', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.103189+00');
-INSERT INTO headla_release_fixture.files VALUES (5, 'Cover 5', 'cover-5.png', 'image/png', 3983, 48, 27, '9cfa55b2d71a7fadfb4cb66f7638f44067a081aae74877c825aa21cf37cd0b8e', NULL, '4179088c-848b-4145-9443-a2b6cad3c774', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.120932+00');
-INSERT INTO headla_release_fixture.files VALUES (6, 'Cover 6', 'cover-6.png', 'image/png', 3983, 48, 27, '63431c9f66b289c11014f1104e7782bbc78d6e1fd572bd8e5a9caed01c8e8ea3', NULL, 'b0586dcc-5ed7-4911-8d1b-fdb7b445083a', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.137023+00');
+INSERT INTO headla_release_fixture.files VALUES (1, 'Cover 1', 'cover-1.png', 'image/png', 3983, 48, 27, '4a129e0badea38d1fe8d0f793b1656bb115fa54983ce8e5b95740373de0e4f34', NULL, '3e5868a5-6f07-42d8-a6ac-e35e94f8c9fa', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.505898+00');
+INSERT INTO headla_release_fixture.files VALUES (2, 'Cover 2', 'cover-2.png', 'image/png', 3983, 48, 27, '1b3edf47fdbe16afe9e6bf1189f6b66424187181d30678583db282587c6dd503', NULL, 'af4d3094-b6ab-4c9a-9069-1a15b5e6c33f', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.531132+00');
+INSERT INTO headla_release_fixture.files VALUES (3, 'Cover 3', 'cover-3.png', 'image/png', 3983, 48, 27, '633cc7a42ce5ffa6c305aa61eeb824156e957546e076a913c32a98e6946f949b', NULL, 'ceb65597-e76b-4362-855a-a67e0261fbf3', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.543408+00');
+INSERT INTO headla_release_fixture.files VALUES (4, 'Cover 4', 'cover-4.png', 'image/png', 3983, 48, 27, '56058f630e2ae5b42cee4ba0740ba1dcd72ad2e885fcfaf8e30e40586accc8de', NULL, '30a8bb5c-7c2c-403a-84fb-db40bea1fb8e', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.552884+00');
+INSERT INTO headla_release_fixture.files VALUES (5, 'Cover 5', 'cover-5.png', 'image/png', 3983, 48, 27, '9cfa55b2d71a7fadfb4cb66f7638f44067a081aae74877c825aa21cf37cd0b8e', NULL, '815ce8f0-e249-428f-98d4-dcb1d9c20c1b', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.562808+00');
+INSERT INTO headla_release_fixture.files VALUES (6, 'Cover 6', 'cover-6.png', 'image/png', 3983, 48, 27, '63431c9f66b289c11014f1104e7782bbc78d6e1fd572bd8e5a9caed01c8e8ea3', NULL, '67a2ea02-da29-46cc-83d6-8e7c4c45f902', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.571675+00');
 
 
 --
@@ -1731,7 +1731,7 @@ INSERT INTO headla_release_fixture.fx_posts VALUES (1, 'Hello');
 -- Data for Name: fx_posts_fx_tags; Type: TABLE DATA; Schema: headla_release_fixture; Owner: -
 --
 
-INSERT INTO headla_release_fixture.fx_posts_fx_tags VALUES (1, 1, 1, '01a2cc5a-99bb-7676-9207-f15a6e7b22ce');
+INSERT INTO headla_release_fixture.fx_posts_fx_tags VALUES (1, 1, 1, '01a2d02a-816c-75d2-ae51-1e164ca604c7');
 
 
 --
@@ -1759,35 +1759,35 @@ INSERT INTO headla_release_fixture.fx_types VALUES (1, 'short', 'a longer text',
 -- Data for Name: headla_activity; Type: TABLE DATA; Schema: headla_release_fixture; Owner: -
 --
 
-INSERT INTO headla_release_fixture.headla_activity VALUES (32, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.155781+00', 'roles', '018f0000-0000-7000-8000-00000000000a', NULL, NULL, NULL, NULL, '01a2cc5a-94f4-725b-9b21-6cff58cf081f', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (33, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.155781+00', 'roles', '018f0000-0000-7000-8000-00000000000e', NULL, NULL, NULL, NULL, '01a2cc5a-94f4-725b-9b21-6d0012754204', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (34, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.155781+00', 'roles', '018f0000-0000-7000-8000-00000000000b', NULL, NULL, NULL, NULL, '01a2cc5a-94f4-725b-9b21-6d0116040c09', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (35, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.155781+00', 'project', 'demo content', NULL, NULL, NULL, NULL, '01a2cc5a-94f4-725b-9b21-6d02f897ac91', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (36, 'login', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.253943+00', 'users', '9916d0db-3acf-48e2-b174-9960a24ceea9', NULL, '4d04fe6a-2206-4338-accd-1475b45ca5b1', NULL, '{"factors": "password"}', '01a2cc5a-954e-7223-994f-383da73bbc70', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (37, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.310095+00', 'collections', 'fx_types', NULL, 'd2660b35-d7cd-40b6-8b02-5b970f51a56d', NULL, NULL, '01a2cc5a-9590-71a1-b38c-3874b38c2a01', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (38, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.380989+00', 'fx_types', '1', NULL, '0a84e756-e5cc-4b2d-a4a3-83447184fbfe', NULL, '{"id": 1, "doc": {"a": [1, 2]}, "flag": true, "ident": "6f0c3b1e-6f0e-4c53-9b1e-2f9d3a7f0c11", "int_n": 3, "moment": "2026-11-26T09:30:00+00:00", "text_l": "a longer text", "text_s": "short", "float_n": "19.99"}', '01a2cc5a-95ce-7719-bcba-cac4962558fc', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (39, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.40126+00', 'collections', 'fx_orders', NULL, 'aacd4a07-1d89-47af-a1cb-94cb4777482a', NULL, NULL, '01a2cc5a-95ea-73d3-a53b-c7d79256d5d0', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (40, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.463326+00', 'collections', 'fx_invoices', NULL, '9fa29b9c-b4a5-4aa5-a184-059b81c5126c', NULL, NULL, '01a2cc5a-9629-77f9-b756-76e001600f53', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (41, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.533198+00', 'collections', 'fx_authors', NULL, '4d975c63-9ef7-4652-a446-2d6de1a96ea2', NULL, NULL, '01a2cc5a-966f-7235-8fc6-4654c3a76b26', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (42, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.615342+00', 'collections', 'fx_books', NULL, '87b4b7ee-e82f-4ca9-bb13-3eb97ab25ff5', NULL, NULL, '01a2cc5a-96c1-738f-a224-d6c7650c29d4', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (43, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.686142+00', 'collections', 'fx_posts', NULL, '1f0720bf-b028-4fb1-9b90-b10e34721870', NULL, NULL, '01a2cc5a-9708-705d-a90f-c6dc4a27cad7', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (44, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.761124+00', 'collections', 'fx_tags', NULL, '2d3a02ac-e513-4972-b60e-769f03a8f6c0', NULL, NULL, '01a2cc5a-9753-72f7-9429-16d798201893', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (45, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.83434+00', 'collections', 'fx_members', NULL, 'e4fd9af4-2829-4e0e-83ea-db1cfb0d2dce', NULL, NULL, '01a2cc5a-979c-7554-a052-e9ae4ac4cb28', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (46, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.910853+00', 'collections', 'fx_profiles', NULL, '18ea909f-b321-4735-b681-a14e275c1a7c', NULL, NULL, '01a2cc5a-97e9-735a-911e-eb8c5b700d29', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (47, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.986913+00', 'relations', 'fx_invoices.order', NULL, '5a6bd6cd-4c53-49bd-9b3a-c961198715b4', NULL, NULL, '01a2cc5a-982f-7022-9302-4c7121b75afd', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (48, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.053418+00', 'relations', 'fx_books.author', NULL, '7668f24f-2df6-42d4-b16b-3862294b18e7', NULL, NULL, '01a2cc5a-9870-71fd-909d-8f70be0c0f92', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (49, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.118522+00', 'relations', 'fx_posts_fx_tags', NULL, 'dbe054f6-8da9-43cd-b0c7-191d007f60aa', NULL, NULL, '01a2cc5a-98b8-73a1-ab0d-852d6344641f', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (50, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.203298+00', 'relations', 'fx_profiles.member', NULL, '91ccbcd5-8a84-4434-8a02-259eec8fb3fd', NULL, NULL, '01a2cc5a-9907-724d-8311-4d5ef5b61b2b', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (51, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.278789+00', 'fx_orders', '1', NULL, 'adf26bdd-bbaa-44eb-89d4-76db90651d62', NULL, '{"id": 1, "number": "A-1"}', '01a2cc5a-9953-704b-aee2-9648ce4d122b', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (52, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.322011+00', 'fx_invoices', '1', NULL, 'c6552d43-d994-46cb-92f3-0db0587f7249', NULL, '{"id": 1, "label": "first", "order": 1}', '01a2cc5a-997b-733e-94cb-2a179929a1ef', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (53, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.353902+00', 'fx_authors', '1', NULL, 'b9a0dc21-647f-46b5-8a17-d5815ccb0d3c', NULL, '{"id": 1, "name": "Ada"}', '01a2cc5a-999c-706c-9963-b5caced70eaa', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (54, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.353902+00', 'fx_books', '1', NULL, 'b9a0dc21-647f-46b5-8a17-d5815ccb0d3c', NULL, '{"id": 1, "title": "Notes", "author": 1}', '01a2cc5a-999e-7604-9efa-6f633311398a', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (55, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.387682+00', 'fx_posts', '1', NULL, '27925dc3-7aae-4dae-87b9-2358c46bab65', NULL, '{"id": 1, "title": "Hello"}', '01a2cc5a-99bd-71e6-b874-e55fc0b2f94a', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (56, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.387682+00', 'fx_tags', '1', NULL, '27925dc3-7aae-4dae-87b9-2358c46bab65', NULL, '{"id": 1, "name": "news"}', '01a2cc5a-99bf-711e-8cc7-142115aa4678', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (57, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.387682+00', 'fx_posts_fx_tags', '1', NULL, '27925dc3-7aae-4dae-87b9-2358c46bab65', NULL, '{"id": 1, "fx_tags_id": 1, "link_order": "01a2cc5a-99bb-7676-9207-f15a6e7b22ce", "fx_posts_id": 1}', '01a2cc5a-99c1-77d8-bcce-50f35422597f', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (58, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.421453+00', 'fx_members', '1', NULL, '334b683a-7754-4d1a-b666-448f4881c42d', NULL, '{"id": 1, "name": "Bo"}', '01a2cc5a-99df-72a6-8c1f-6fb04f50aa38', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (59, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.421453+00', 'fx_profiles', '1', NULL, '334b683a-7754-4d1a-b666-448f4881c42d', NULL, '{"id": 1, "bio": "about Bo", "member": 1}', '01a2cc5a-99e1-7778-9eb2-c2a991503e28', NULL);
-INSERT INTO headla_release_fixture.headla_activity VALUES (60, 'update', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.453161+00', 'articles', '1', NULL, '5c321eec-791e-4f50-9b41-ef17d718fc85', '{"title": "Getting started with headless content", "date_updated": "2026-12-31T13:46:58.049277+00:00"}', '{"title": "Kept revision", "date_updated": "2026-12-31T13:46:59.453161+00:00"}', '01a2cc5a-9a00-71e7-9bce-4ad7b6dbf340', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (32, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.582876+00', 'roles', '018f0000-0000-7000-8000-00000000000a', NULL, NULL, NULL, NULL, '01a2d02a-7ea4-74b4-87cc-1794aa872d04', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (33, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.582876+00', 'roles', '018f0000-0000-7000-8000-00000000000e', NULL, NULL, NULL, NULL, '01a2d02a-7ea4-74b4-87cc-179526a6340b', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (34, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.582876+00', 'roles', '018f0000-0000-7000-8000-00000000000b', NULL, NULL, NULL, NULL, '01a2d02a-7ea4-74b4-87cc-1796e9daf0f3', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (35, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.582876+00', 'project', 'demo content', NULL, NULL, NULL, NULL, '01a2d02a-7ea4-74b4-87cc-17978748389f', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (36, 'login', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.641105+00', 'users', '40af3779-5dc8-478a-8869-ed4113126ddd', NULL, '2806e097-7d5d-4982-8746-5824fc458faf', NULL, '{"factors": "password"}', '01a2d02a-7ed9-722a-a6bd-bd229e86e355', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (37, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.679533+00', 'collections', 'fx_types', NULL, '956d02e6-c2f1-4ea9-a765-58894e9b16ad', NULL, NULL, '01a2d02a-7f05-7028-b218-7a36c0abfefa', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (38, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.722148+00', 'fx_types', '1', NULL, '88b2436f-2d9e-4103-a327-10619987b91e', NULL, '{"id": 1, "doc": {"a": [1, 2]}, "flag": true, "ident": "6f0c3b1e-6f0e-4c53-9b1e-2f9d3a7f0c11", "int_n": 3, "moment": "2026-11-26T09:30:00+00:00", "text_l": "a longer text", "text_s": "short", "float_n": "19.99"}', '01a2d02a-7f2b-77e8-a377-dd6bb424d648', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (39, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.733775+00', 'collections', 'fx_orders', NULL, '8e66881a-9fd4-459b-a37e-81367c60ce06', NULL, NULL, '01a2d02a-7f3b-7571-bed6-5f0f7baab7bc', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (40, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.770394+00', 'collections', 'fx_invoices', NULL, 'e161d5c9-7e4e-4a1e-a8d9-a7e628f21889', NULL, NULL, '01a2d02a-7f60-74d3-9aee-6060681c3dca', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (41, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.812125+00', 'collections', 'fx_authors', NULL, '84dce635-efc1-4118-8a60-a21464375137', NULL, NULL, '01a2d02a-7f8a-7268-aa1a-c0cae62c99e5', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (42, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.854237+00', 'collections', 'fx_books', NULL, '898c5257-6480-4177-9747-733b5806b382', NULL, NULL, '01a2d02a-7fb4-758a-95c9-6d8984f06d64', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (43, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.896058+00', 'collections', 'fx_posts', NULL, '3fd6407f-190a-4009-8bf3-d65dad4acfba', NULL, NULL, '01a2d02a-7fde-76b0-af54-cb1df6ec0383', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (44, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.939638+00', 'collections', 'fx_tags', NULL, '15fc96df-7788-4565-af6a-a6c99422a81e', NULL, NULL, '01a2d02a-800a-76b5-b6c0-7b7191a00985', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (45, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.984428+00', 'collections', 'fx_members', NULL, 'ec6c487d-2c5c-4fa1-9387-1c2acf816355', NULL, NULL, '01a2d02a-8036-72df-afa5-f0631f439101', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (46, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.028644+00', 'collections', 'fx_profiles', NULL, 'ed8ba604-2e70-4932-b0e6-f4489ccacd5c', NULL, NULL, '01a2d02a-8062-73f9-aba0-0126fda7f502', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (47, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.075313+00', 'relations', 'fx_invoices.order', NULL, '1c2f38e3-5056-4b30-b901-3b5544b8d0ad', NULL, NULL, '01a2d02a-808e-7360-aeb1-0be31fa52611', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (48, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.120921+00', 'relations', 'fx_books.author', NULL, '9af413f6-689e-4806-b696-3447055a0d58', NULL, NULL, '01a2d02a-80ba-74d5-ad0e-69618b856e93', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (49, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.157267+00', 'relations', 'fx_posts_fx_tags', NULL, '0b224609-d8eb-40af-988d-3f247f36b6fd', NULL, NULL, '01a2d02a-80e2-762b-8d41-9f60b8b3b7de', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (50, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.198638+00', 'relations', 'fx_profiles.member', NULL, 'e1dfe392-7b4f-45b2-b7d5-86f4f1596792', NULL, NULL, '01a2d02a-8108-7161-88fa-0b21d46292a6', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (51, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.239072+00', 'fx_orders', '1', NULL, '1bf2656b-db42-4550-b06f-d61274b6a8ff', NULL, '{"id": 1, "number": "A-1"}', '01a2d02a-8131-75a8-96fa-e8ec62ab8de5', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (52, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.263614+00', 'fx_invoices', '1', NULL, 'c2f75987-d071-4d2d-a21f-daf3709b8875', NULL, '{"id": 1, "label": "first", "order": 1}', '01a2d02a-8148-77f8-abb3-0a0e2518e2b6', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (53, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.281369+00', 'fx_authors', '1', NULL, 'ea340ec9-e97f-489e-a202-00a6356ca73b', NULL, '{"id": 1, "name": "Ada"}', '01a2d02a-815a-725a-8ac0-d9c04435f518', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (54, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.281369+00', 'fx_books', '1', NULL, 'ea340ec9-e97f-489e-a202-00a6356ca73b', NULL, '{"id": 1, "title": "Notes", "author": 1}', '01a2d02a-815c-75e6-ad39-ea2a8fbf184f', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (55, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.300143+00', 'fx_posts', '1', NULL, '0e688d88-c560-4d28-bbcb-a9032fe0d93c', NULL, '{"id": 1, "title": "Hello"}', '01a2d02a-816d-76e4-aadc-c16cf698de2f', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (56, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.300143+00', 'fx_tags', '1', NULL, '0e688d88-c560-4d28-bbcb-a9032fe0d93c', NULL, '{"id": 1, "name": "news"}', '01a2d02a-816e-735f-907b-a3b19371a364', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (57, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.300143+00', 'fx_posts_fx_tags', '1', NULL, '0e688d88-c560-4d28-bbcb-a9032fe0d93c', NULL, '{"id": 1, "fx_tags_id": 1, "link_order": "01a2d02a-816c-75d2-ae51-1e164ca604c7", "fx_posts_id": 1}', '01a2d02a-816f-7510-96b3-1f8c9d27c56d', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (58, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.319276+00', 'fx_members', '1', NULL, 'f1244435-f913-438c-97d5-2134feb1a41e', NULL, '{"id": 1, "name": "Bo"}', '01a2d02a-8180-738b-85b7-d4a875a9a349', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (59, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.319276+00', 'fx_profiles', '1', NULL, 'f1244435-f913-438c-97d5-2134feb1a41e', NULL, '{"id": 1, "bio": "about Bo", "member": 1}', '01a2d02a-8181-729b-836e-4c2ea9e7aa07', NULL);
+INSERT INTO headla_release_fixture.headla_activity VALUES (60, 'update', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.337154+00', 'articles', '1', NULL, '729af8ee-21a7-4d63-b517-38e8d6850aa1', '{"title": "Getting started with headless content", "date_updated": "2027-01-01T07:32:55.518133+00:00"}', '{"title": "Kept revision", "date_updated": "2027-01-01T07:32:56.337154+00:00"}', '01a2d02a-8192-7059-b002-25ec3073fe97', NULL);
 
 
 --
@@ -1826,7 +1826,7 @@ INSERT INTO headla_release_fixture.headla_collections VALUES ('fx_posts_fx_tags'
 -- Data for Name: headla_drafts; Type: TABLE DATA; Schema: headla_release_fixture; Owner: -
 --
 
-INSERT INTO headla_release_fixture.headla_drafts VALUES ('articles', NULL, '{"title": "Kept draft"}', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.490091+00', '1', '{}', 1, NULL);
+INSERT INTO headla_release_fixture.headla_drafts VALUES ('articles', NULL, '{"title": "Kept draft"}', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.359477+00', '1', '{}', 1, NULL);
 
 
 --
@@ -1996,33 +1996,33 @@ INSERT INTO headla_release_fixture.headla_relations VALUES (11, 'fx_members', 'p
 -- Data for Name: headla_revisions; Type: TABLE DATA; Schema: headla_release_fixture; Owner: -
 --
 
-INSERT INTO headla_release_fixture.headla_revisions VALUES (1, 'authors', NULL, 1, 'create', NULL, '2026-12-31 13:46:58.005614+00', NULL, '{"id": 1, "bio": "Writes about design systems and type.", "name": "Mara Lindqvist", "email": "mara@example.com", "user_id": "40076e32-7e86-4fe6-9c93-118a2fc19103", "date_created": "2026-12-31T13:46:58.005614+00:00"}', '{}', '{"id": 1, "bio": "Writes about design systems and type.", "name": "Mara Lindqvist", "email": "mara@example.com", "user_id": "40076e32-7e86-4fe6-9c93-118a2fc19103", "date_created": "2026-12-31T13:46:58.005614+00:00"}', '1');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (2, 'authors', NULL, 1, 'create', NULL, '2026-12-31 13:46:58.015779+00', NULL, '{"id": 2, "bio": "Backend engineer, coffee enthusiast.", "name": "Tomás Ferreira", "email": "tomas@example.com", "user_id": null, "date_created": "2026-12-31T13:46:58.015779+00:00"}', '{}', '{"id": 2, "bio": "Backend engineer, coffee enthusiast.", "name": "Tomás Ferreira", "email": "tomas@example.com", "user_id": null, "date_created": "2026-12-31T13:46:58.015779+00:00"}', '2');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (3, 'authors', NULL, 1, 'create', NULL, '2026-12-31 13:46:58.021215+00', NULL, '{"id": 3, "bio": "Covers product news and releases.", "name": "Petra Rowan", "email": "petra@example.com", "user_id": null, "date_created": "2026-12-31T13:46:58.021215+00:00"}', '{}', '{"id": 3, "bio": "Covers product news and releases.", "name": "Petra Rowan", "email": "petra@example.com", "user_id": null, "date_created": "2026-12-31T13:46:58.021215+00:00"}', '3');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (4, 'files', NULL, 1, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.027449+00', NULL, '{"id": 1, "size": 3983, "type": "image/png", "title": "Cover 1", "width": 48, "height": 27, "storage": "43cb808e-1573-43c0-94a5-35e35932228f", "checksum": "4a129e0badea38d1fe8d0f793b1656bb115fa54983ce8e5b95740373de0e4f34", "filename": "cover-1.png", "description": null, "uploaded_by": "9916d0db-3acf-48e2-b174-9960a24ceea9", "date_created": "2026-12-31T13:46:58.027449+00:00"}', '{}', '{"id": 1, "size": 3983, "type": "image/png", "title": "Cover 1", "width": 48, "height": 27, "storage": "43cb808e-1573-43c0-94a5-35e35932228f", "checksum": "4a129e0badea38d1fe8d0f793b1656bb115fa54983ce8e5b95740373de0e4f34", "filename": "cover-1.png", "description": null, "uploaded_by": "9916d0db-3acf-48e2-b174-9960a24ceea9", "date_created": "2026-12-31T13:46:58.027449+00:00"}', '1');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (5, 'articles', NULL, 1, 'create', NULL, '2026-12-31 13:46:58.049277+00', NULL, '{"id": 1, "body": "# Getting started with headless content\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "getting-started", "tags": ["guide", "basics"], "cover": 1, "title": "Getting started with headless content", "views": 1840, "author": 1, "status": "published", "featured": true, "date_created": "2026-12-31T13:46:58.049277+00:00", "date_updated": "2026-12-31T13:46:58.049277+00:00", "published_on": "2026-09-02T09:00:00+00:00"}', '{}', '{"id": 1, "body": "# Getting started with headless content\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "getting-started", "tags": ["guide", "basics"], "cover": 1, "title": "Getting started with headless content", "views": 1840, "author": 1, "status": "published", "featured": true, "date_created": "2026-12-31T13:46:58.049277+00:00", "date_updated": "2026-12-31T13:46:58.049277+00:00", "published_on": "2026-09-02T09:00:00+00:00"}', '1');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (6, 'files', NULL, 1, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.065427+00', NULL, '{"id": 2, "size": 3983, "type": "image/png", "title": "Cover 2", "width": 48, "height": 27, "storage": "e03d7f85-29e6-433b-a386-f1151a695bcd", "checksum": "1b3edf47fdbe16afe9e6bf1189f6b66424187181d30678583db282587c6dd503", "filename": "cover-2.png", "description": null, "uploaded_by": "9916d0db-3acf-48e2-b174-9960a24ceea9", "date_created": "2026-12-31T13:46:58.065427+00:00"}', '{}', '{"id": 2, "size": 3983, "type": "image/png", "title": "Cover 2", "width": 48, "height": 27, "storage": "e03d7f85-29e6-433b-a386-f1151a695bcd", "checksum": "1b3edf47fdbe16afe9e6bf1189f6b66424187181d30678583db282587c6dd503", "filename": "cover-2.png", "description": null, "uploaded_by": "9916d0db-3acf-48e2-b174-9960a24ceea9", "date_created": "2026-12-31T13:46:58.065427+00:00"}', '2');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (7, 'articles', NULL, 1, 'create', NULL, '2026-12-31 13:46:58.078883+00', NULL, '{"id": 2, "body": "# Modelling relations between collections\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "modelling-relations", "tags": ["guide", "schema"], "cover": 2, "title": "Modelling relations between collections", "views": 922, "author": 2, "status": "published", "featured": false, "date_created": "2026-12-31T13:46:58.078883+00:00", "date_updated": "2026-12-31T13:46:58.078883+00:00", "published_on": "2026-09-18T14:30:00+00:00"}', '{}', '{"id": 2, "body": "# Modelling relations between collections\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "modelling-relations", "tags": ["guide", "schema"], "cover": 2, "title": "Modelling relations between collections", "views": 922, "author": 2, "status": "published", "featured": false, "date_created": "2026-12-31T13:46:58.078883+00:00", "date_updated": "2026-12-31T13:46:58.078883+00:00", "published_on": "2026-09-18T14:30:00+00:00"}', '2');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (8, 'files', NULL, 1, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.086689+00', NULL, '{"id": 3, "size": 3983, "type": "image/png", "title": "Cover 3", "width": 48, "height": 27, "storage": "c1d2c7b4-b666-4996-9b1a-65facb4d6aea", "checksum": "633cc7a42ce5ffa6c305aa61eeb824156e957546e076a913c32a98e6946f949b", "filename": "cover-3.png", "description": null, "uploaded_by": "9916d0db-3acf-48e2-b174-9960a24ceea9", "date_created": "2026-12-31T13:46:58.086689+00:00"}', '{}', '{"id": 3, "size": 3983, "type": "image/png", "title": "Cover 3", "width": 48, "height": 27, "storage": "c1d2c7b4-b666-4996-9b1a-65facb4d6aea", "checksum": "633cc7a42ce5ffa6c305aa61eeb824156e957546e076a913c32a98e6946f949b", "filename": "cover-3.png", "description": null, "uploaded_by": "9916d0db-3acf-48e2-b174-9960a24ceea9", "date_created": "2026-12-31T13:46:58.086689+00:00"}', '3');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (9, 'articles', NULL, 1, 'create', NULL, '2026-12-31 13:46:58.096834+00', NULL, '{"id": 3, "body": "# Roles, grants and row policies\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "roles-and-policies", "tags": ["security"], "cover": 3, "title": "Roles, grants and row policies", "views": 0, "author": 2, "status": "draft", "featured": false, "date_created": "2026-12-31T13:46:58.096834+00:00", "date_updated": "2026-12-31T13:46:58.096834+00:00", "published_on": null}', '{}', '{"id": 3, "body": "# Roles, grants and row policies\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "roles-and-policies", "tags": ["security"], "cover": 3, "title": "Roles, grants and row policies", "views": 0, "author": 2, "status": "draft", "featured": false, "date_created": "2026-12-31T13:46:58.096834+00:00", "date_updated": "2026-12-31T13:46:58.096834+00:00", "published_on": null}', '3');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (10, 'files', NULL, 1, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.103189+00', NULL, '{"id": 4, "size": 3983, "type": "image/png", "title": "Cover 4", "width": 48, "height": 27, "storage": "47bec53c-36f8-4e70-8eb4-94bf19c3b775", "checksum": "56058f630e2ae5b42cee4ba0740ba1dcd72ad2e885fcfaf8e30e40586accc8de", "filename": "cover-4.png", "description": null, "uploaded_by": "9916d0db-3acf-48e2-b174-9960a24ceea9", "date_created": "2026-12-31T13:46:58.103189+00:00"}', '{}', '{"id": 4, "size": 3983, "type": "image/png", "title": "Cover 4", "width": 48, "height": 27, "storage": "47bec53c-36f8-4e70-8eb4-94bf19c3b775", "checksum": "56058f630e2ae5b42cee4ba0740ba1dcd72ad2e885fcfaf8e30e40586accc8de", "filename": "cover-4.png", "description": null, "uploaded_by": "9916d0db-3acf-48e2-b174-9960a24ceea9", "date_created": "2026-12-31T13:46:58.103189+00:00"}', '4');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (11, 'articles', NULL, 1, 'create', NULL, '2026-12-31 13:46:58.114336+00', NULL, '{"id": 4, "body": "# Release notes: autumn update\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "release-notes-autumn", "tags": ["news"], "cover": 4, "title": "Release notes: autumn update", "views": 2310, "author": 3, "status": "published", "featured": true, "date_created": "2026-12-31T13:46:58.114336+00:00", "date_updated": "2026-12-31T13:46:58.114336+00:00", "published_on": "2026-10-05T08:15:00+00:00"}', '{}', '{"id": 4, "body": "# Release notes: autumn update\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "release-notes-autumn", "tags": ["news"], "cover": 4, "title": "Release notes: autumn update", "views": 2310, "author": 3, "status": "published", "featured": true, "date_created": "2026-12-31T13:46:58.114336+00:00", "date_updated": "2026-12-31T13:46:58.114336+00:00", "published_on": "2026-10-05T08:15:00+00:00"}', '4');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (14, 'files', NULL, 1, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.137023+00', NULL, '{"id": 6, "size": 3983, "type": "image/png", "title": "Cover 6", "width": 48, "height": 27, "storage": "b0586dcc-5ed7-4911-8d1b-fdb7b445083a", "checksum": "63431c9f66b289c11014f1104e7782bbc78d6e1fd572bd8e5a9caed01c8e8ea3", "filename": "cover-6.png", "description": null, "uploaded_by": "9916d0db-3acf-48e2-b174-9960a24ceea9", "date_created": "2026-12-31T13:46:58.137023+00:00"}', '{}', '{"id": 6, "size": 3983, "type": "image/png", "title": "Cover 6", "width": 48, "height": 27, "storage": "b0586dcc-5ed7-4911-8d1b-fdb7b445083a", "checksum": "63431c9f66b289c11014f1104e7782bbc78d6e1fd572bd8e5a9caed01c8e8ea3", "filename": "cover-6.png", "description": null, "uploaded_by": "9916d0db-3acf-48e2-b174-9960a24ceea9", "date_created": "2026-12-31T13:46:58.137023+00:00"}', '6');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (15, 'articles', NULL, 1, 'create', NULL, '2026-12-31 13:46:58.146994+00', NULL, '{"id": 6, "body": "# Filtering and sorting items\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "filtering-and-sorting", "tags": ["guide", "api"], "cover": 6, "title": "Filtering and sorting items", "views": 0, "author": 1, "status": "draft", "featured": false, "date_created": "2026-12-31T13:46:58.146994+00:00", "date_updated": "2026-12-31T13:46:58.146994+00:00", "published_on": null}', '{}', '{"id": 6, "body": "# Filtering and sorting items\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "filtering-and-sorting", "tags": ["guide", "api"], "cover": 6, "title": "Filtering and sorting items", "views": 0, "author": 1, "status": "draft", "featured": false, "date_created": "2026-12-31T13:46:58.146994+00:00", "date_updated": "2026-12-31T13:46:58.146994+00:00", "published_on": null}', '6');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (17, 'fx_types', NULL, 1, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.380989+00', '0a84e756-e5cc-4b2d-a4a3-83447184fbfe', '{"id": 1, "doc": {"a": [1, 2]}, "flag": true, "ident": "6f0c3b1e-6f0e-4c53-9b1e-2f9d3a7f0c11", "int_n": 3, "moment": "2026-11-26T09:30:00+00:00", "text_l": "a longer text", "text_s": "short", "float_n": "19.99"}', '{}', '{"id": 1, "doc": {"a": [1, 2]}, "flag": true, "ident": "6f0c3b1e-6f0e-4c53-9b1e-2f9d3a7f0c11", "int_n": 3, "moment": "2026-11-26T09:30:00+00:00", "text_l": "a longer text", "text_s": "short", "float_n": "19.99"}', '1');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (12, 'files', NULL, 1, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:58.120932+00', NULL, '{"id": 5, "size": 3983, "type": "image/png", "title": "Cover 5", "width": 48, "height": 27, "storage": "4179088c-848b-4145-9443-a2b6cad3c774", "checksum": "9cfa55b2d71a7fadfb4cb66f7638f44067a081aae74877c825aa21cf37cd0b8e", "filename": "cover-5.png", "description": null, "uploaded_by": "9916d0db-3acf-48e2-b174-9960a24ceea9", "date_created": "2026-12-31T13:46:58.120932+00:00"}', '{}', '{"id": 5, "size": 3983, "type": "image/png", "title": "Cover 5", "width": 48, "height": 27, "storage": "4179088c-848b-4145-9443-a2b6cad3c774", "checksum": "9cfa55b2d71a7fadfb4cb66f7638f44067a081aae74877c825aa21cf37cd0b8e", "filename": "cover-5.png", "description": null, "uploaded_by": "9916d0db-3acf-48e2-b174-9960a24ceea9", "date_created": "2026-12-31T13:46:58.120932+00:00"}', '5');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (13, 'articles', NULL, 1, 'create', NULL, '2026-12-31 13:46:58.13061+00', NULL, '{"id": 5, "body": "# Our old roadmap\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "old-roadmap", "tags": [], "cover": 5, "title": "Our old roadmap", "views": 77, "author": 3, "status": "archived", "featured": false, "date_created": "2026-12-31T13:46:58.13061+00:00", "date_updated": "2026-12-31T13:46:58.13061+00:00", "published_on": "2025-12-01T10:00:00+00:00"}', '{}', '{"id": 5, "body": "# Our old roadmap\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "old-roadmap", "tags": [], "cover": 5, "title": "Our old roadmap", "views": 77, "author": 3, "status": "archived", "featured": false, "date_created": "2026-12-31T13:46:58.13061+00:00", "date_updated": "2026-12-31T13:46:58.13061+00:00", "published_on": "2025-12-01T10:00:00+00:00"}', '5');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (16, 'site_settings', NULL, 1, 'create', NULL, '2026-12-31 13:46:58.153225+00', NULL, '{"id": 1, "tagline": "Notes on building with content", "site_name": "Northwind Journal", "contact_email": "hello@example.com", "maintenance_mode": false}', '{}', '{"id": 1, "tagline": "Notes on building with content", "site_name": "Northwind Journal", "contact_email": "hello@example.com", "maintenance_mode": false}', '1');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (18, 'fx_orders', NULL, 1, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.278789+00', 'adf26bdd-bbaa-44eb-89d4-76db90651d62', '{"id": 1, "number": "A-1"}', '{}', '{"id": 1, "number": "A-1"}', '1');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (19, 'fx_invoices', NULL, 1, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.322011+00', 'c6552d43-d994-46cb-92f3-0db0587f7249', '{"id": 1, "label": "first", "order": 1}', '{}', '{"id": 1, "label": "first", "order": 1}', '1');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (20, 'fx_authors', NULL, 1, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.353902+00', 'b9a0dc21-647f-46b5-8a17-d5815ccb0d3c', '{"id": 1, "name": "Ada"}', '{}', '{"id": 1, "name": "Ada"}', '1');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (21, 'fx_books', NULL, 1, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.353902+00', 'b9a0dc21-647f-46b5-8a17-d5815ccb0d3c', '{"id": 1, "title": "Notes", "author": 1}', '{}', '{"id": 1, "title": "Notes", "author": 1}', '1');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (22, 'fx_posts', NULL, 1, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.387682+00', '27925dc3-7aae-4dae-87b9-2358c46bab65', '{"id": 1, "title": "Hello"}', '{}', '{"id": 1, "title": "Hello"}', '1');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (23, 'fx_tags', NULL, 1, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.387682+00', '27925dc3-7aae-4dae-87b9-2358c46bab65', '{"id": 1, "name": "news"}', '{}', '{"id": 1, "name": "news"}', '1');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (24, 'fx_posts_fx_tags', NULL, 1, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.387682+00', '27925dc3-7aae-4dae-87b9-2358c46bab65', '{"id": 1, "fx_tags_id": 1, "link_order": "01a2cc5a-99bb-7676-9207-f15a6e7b22ce", "fx_posts_id": 1}', '{}', '{"id": 1, "fx_tags_id": 1, "link_order": "01a2cc5a-99bb-7676-9207-f15a6e7b22ce", "fx_posts_id": 1}', '1');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (25, 'fx_members', NULL, 1, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.421453+00', '334b683a-7754-4d1a-b666-448f4881c42d', '{"id": 1, "name": "Bo"}', '{}', '{"id": 1, "name": "Bo"}', '1');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (26, 'fx_profiles', NULL, 1, 'create', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.421453+00', '334b683a-7754-4d1a-b666-448f4881c42d', '{"id": 1, "bio": "about Bo", "member": 1}', '{}', '{"id": 1, "bio": "about Bo", "member": 1}', '1');
-INSERT INTO headla_release_fixture.headla_revisions VALUES (27, 'articles', NULL, 2, 'update', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.453161+00', '5c321eec-791e-4f50-9b41-ef17d718fc85', '{"id": 1, "body": "# Getting started with headless content\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "getting-started", "tags": ["guide", "basics"], "cover": 1, "title": "Kept revision", "views": 1840, "author": 1, "status": "published", "featured": true, "date_created": "2026-12-31T13:46:58.049277+00:00", "date_updated": "2026-12-31T13:46:59.453161+00:00", "published_on": "2026-09-02T09:00:00+00:00"}', '{"title": "Getting started with headless content", "date_updated": "2026-12-31T13:46:58.049277+00:00"}', '{"title": "Kept revision", "date_updated": "2026-12-31T13:46:59.453161+00:00"}', '1');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (1, 'authors', NULL, 1, 'create', NULL, '2027-01-01 07:32:55.494178+00', NULL, '{"id": 1, "bio": "Writes about design systems and type.", "name": "Mara Lindqvist", "email": "mara@example.com", "user_id": "20542f7f-d0c9-43e0-828d-9d8ba88b4349", "date_created": "2027-01-01T07:32:55.494178+00:00"}', '{}', '{"id": 1, "bio": "Writes about design systems and type.", "name": "Mara Lindqvist", "email": "mara@example.com", "user_id": "20542f7f-d0c9-43e0-828d-9d8ba88b4349", "date_created": "2027-01-01T07:32:55.494178+00:00"}', '1');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (2, 'authors', NULL, 1, 'create', NULL, '2027-01-01 07:32:55.499466+00', NULL, '{"id": 2, "bio": "Backend engineer, coffee enthusiast.", "name": "Tomás Ferreira", "email": "tomas@example.com", "user_id": null, "date_created": "2027-01-01T07:32:55.499466+00:00"}', '{}', '{"id": 2, "bio": "Backend engineer, coffee enthusiast.", "name": "Tomás Ferreira", "email": "tomas@example.com", "user_id": null, "date_created": "2027-01-01T07:32:55.499466+00:00"}', '2');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (3, 'authors', NULL, 1, 'create', NULL, '2027-01-01 07:32:55.502389+00', NULL, '{"id": 3, "bio": "Covers product news and releases.", "name": "Petra Rowan", "email": "petra@example.com", "user_id": null, "date_created": "2027-01-01T07:32:55.502389+00:00"}', '{}', '{"id": 3, "bio": "Covers product news and releases.", "name": "Petra Rowan", "email": "petra@example.com", "user_id": null, "date_created": "2027-01-01T07:32:55.502389+00:00"}', '3');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (4, 'files', NULL, 1, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.505898+00', NULL, '{"id": 1, "size": 3983, "type": "image/png", "title": "Cover 1", "width": 48, "height": 27, "storage": "3e5868a5-6f07-42d8-a6ac-e35e94f8c9fa", "checksum": "4a129e0badea38d1fe8d0f793b1656bb115fa54983ce8e5b95740373de0e4f34", "filename": "cover-1.png", "description": null, "uploaded_by": "40af3779-5dc8-478a-8869-ed4113126ddd", "date_created": "2027-01-01T07:32:55.505898+00:00"}', '{}', '{"id": 1, "size": 3983, "type": "image/png", "title": "Cover 1", "width": 48, "height": 27, "storage": "3e5868a5-6f07-42d8-a6ac-e35e94f8c9fa", "checksum": "4a129e0badea38d1fe8d0f793b1656bb115fa54983ce8e5b95740373de0e4f34", "filename": "cover-1.png", "description": null, "uploaded_by": "40af3779-5dc8-478a-8869-ed4113126ddd", "date_created": "2027-01-01T07:32:55.505898+00:00"}', '1');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (5, 'articles', NULL, 1, 'create', NULL, '2027-01-01 07:32:55.518133+00', NULL, '{"id": 1, "body": "# Getting started with headless content\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "getting-started", "tags": ["guide", "basics"], "cover": 1, "title": "Getting started with headless content", "views": 1840, "author": 1, "status": "published", "featured": true, "date_created": "2027-01-01T07:32:55.518133+00:00", "date_updated": "2027-01-01T07:32:55.518133+00:00", "published_on": "2026-09-02T09:00:00+00:00"}', '{}', '{"id": 1, "body": "# Getting started with headless content\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "getting-started", "tags": ["guide", "basics"], "cover": 1, "title": "Getting started with headless content", "views": 1840, "author": 1, "status": "published", "featured": true, "date_created": "2027-01-01T07:32:55.518133+00:00", "date_updated": "2027-01-01T07:32:55.518133+00:00", "published_on": "2026-09-02T09:00:00+00:00"}', '1');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (6, 'files', NULL, 1, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.531132+00', NULL, '{"id": 2, "size": 3983, "type": "image/png", "title": "Cover 2", "width": 48, "height": 27, "storage": "af4d3094-b6ab-4c9a-9069-1a15b5e6c33f", "checksum": "1b3edf47fdbe16afe9e6bf1189f6b66424187181d30678583db282587c6dd503", "filename": "cover-2.png", "description": null, "uploaded_by": "40af3779-5dc8-478a-8869-ed4113126ddd", "date_created": "2027-01-01T07:32:55.531132+00:00"}', '{}', '{"id": 2, "size": 3983, "type": "image/png", "title": "Cover 2", "width": 48, "height": 27, "storage": "af4d3094-b6ab-4c9a-9069-1a15b5e6c33f", "checksum": "1b3edf47fdbe16afe9e6bf1189f6b66424187181d30678583db282587c6dd503", "filename": "cover-2.png", "description": null, "uploaded_by": "40af3779-5dc8-478a-8869-ed4113126ddd", "date_created": "2027-01-01T07:32:55.531132+00:00"}', '2');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (7, 'articles', NULL, 1, 'create', NULL, '2027-01-01 07:32:55.539071+00', NULL, '{"id": 2, "body": "# Modelling relations between collections\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "modelling-relations", "tags": ["guide", "schema"], "cover": 2, "title": "Modelling relations between collections", "views": 922, "author": 2, "status": "published", "featured": false, "date_created": "2027-01-01T07:32:55.539071+00:00", "date_updated": "2027-01-01T07:32:55.539071+00:00", "published_on": "2026-09-18T14:30:00+00:00"}', '{}', '{"id": 2, "body": "# Modelling relations between collections\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "modelling-relations", "tags": ["guide", "schema"], "cover": 2, "title": "Modelling relations between collections", "views": 922, "author": 2, "status": "published", "featured": false, "date_created": "2027-01-01T07:32:55.539071+00:00", "date_updated": "2027-01-01T07:32:55.539071+00:00", "published_on": "2026-09-18T14:30:00+00:00"}', '2');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (8, 'files', NULL, 1, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.543408+00', NULL, '{"id": 3, "size": 3983, "type": "image/png", "title": "Cover 3", "width": 48, "height": 27, "storage": "ceb65597-e76b-4362-855a-a67e0261fbf3", "checksum": "633cc7a42ce5ffa6c305aa61eeb824156e957546e076a913c32a98e6946f949b", "filename": "cover-3.png", "description": null, "uploaded_by": "40af3779-5dc8-478a-8869-ed4113126ddd", "date_created": "2027-01-01T07:32:55.543408+00:00"}', '{}', '{"id": 3, "size": 3983, "type": "image/png", "title": "Cover 3", "width": 48, "height": 27, "storage": "ceb65597-e76b-4362-855a-a67e0261fbf3", "checksum": "633cc7a42ce5ffa6c305aa61eeb824156e957546e076a913c32a98e6946f949b", "filename": "cover-3.png", "description": null, "uploaded_by": "40af3779-5dc8-478a-8869-ed4113126ddd", "date_created": "2027-01-01T07:32:55.543408+00:00"}', '3');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (9, 'articles', NULL, 1, 'create', NULL, '2027-01-01 07:32:55.549322+00', NULL, '{"id": 3, "body": "# Roles, grants and row policies\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "roles-and-policies", "tags": ["security"], "cover": 3, "title": "Roles, grants and row policies", "views": 0, "author": 2, "status": "draft", "featured": false, "date_created": "2027-01-01T07:32:55.549322+00:00", "date_updated": "2027-01-01T07:32:55.549322+00:00", "published_on": null}', '{}', '{"id": 3, "body": "# Roles, grants and row policies\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "roles-and-policies", "tags": ["security"], "cover": 3, "title": "Roles, grants and row policies", "views": 0, "author": 2, "status": "draft", "featured": false, "date_created": "2027-01-01T07:32:55.549322+00:00", "date_updated": "2027-01-01T07:32:55.549322+00:00", "published_on": null}', '3');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (10, 'files', NULL, 1, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.552884+00', NULL, '{"id": 4, "size": 3983, "type": "image/png", "title": "Cover 4", "width": 48, "height": 27, "storage": "30a8bb5c-7c2c-403a-84fb-db40bea1fb8e", "checksum": "56058f630e2ae5b42cee4ba0740ba1dcd72ad2e885fcfaf8e30e40586accc8de", "filename": "cover-4.png", "description": null, "uploaded_by": "40af3779-5dc8-478a-8869-ed4113126ddd", "date_created": "2027-01-01T07:32:55.552884+00:00"}', '{}', '{"id": 4, "size": 3983, "type": "image/png", "title": "Cover 4", "width": 48, "height": 27, "storage": "30a8bb5c-7c2c-403a-84fb-db40bea1fb8e", "checksum": "56058f630e2ae5b42cee4ba0740ba1dcd72ad2e885fcfaf8e30e40586accc8de", "filename": "cover-4.png", "description": null, "uploaded_by": "40af3779-5dc8-478a-8869-ed4113126ddd", "date_created": "2027-01-01T07:32:55.552884+00:00"}', '4');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (11, 'articles', NULL, 1, 'create', NULL, '2027-01-01 07:32:55.559079+00', NULL, '{"id": 4, "body": "# Release notes: autumn update\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "release-notes-autumn", "tags": ["news"], "cover": 4, "title": "Release notes: autumn update", "views": 2310, "author": 3, "status": "published", "featured": true, "date_created": "2027-01-01T07:32:55.559079+00:00", "date_updated": "2027-01-01T07:32:55.559079+00:00", "published_on": "2026-10-05T08:15:00+00:00"}', '{}', '{"id": 4, "body": "# Release notes: autumn update\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "release-notes-autumn", "tags": ["news"], "cover": 4, "title": "Release notes: autumn update", "views": 2310, "author": 3, "status": "published", "featured": true, "date_created": "2027-01-01T07:32:55.559079+00:00", "date_updated": "2027-01-01T07:32:55.559079+00:00", "published_on": "2026-10-05T08:15:00+00:00"}', '4');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (14, 'files', NULL, 1, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.571675+00', NULL, '{"id": 6, "size": 3983, "type": "image/png", "title": "Cover 6", "width": 48, "height": 27, "storage": "67a2ea02-da29-46cc-83d6-8e7c4c45f902", "checksum": "63431c9f66b289c11014f1104e7782bbc78d6e1fd572bd8e5a9caed01c8e8ea3", "filename": "cover-6.png", "description": null, "uploaded_by": "40af3779-5dc8-478a-8869-ed4113126ddd", "date_created": "2027-01-01T07:32:55.571675+00:00"}', '{}', '{"id": 6, "size": 3983, "type": "image/png", "title": "Cover 6", "width": 48, "height": 27, "storage": "67a2ea02-da29-46cc-83d6-8e7c4c45f902", "checksum": "63431c9f66b289c11014f1104e7782bbc78d6e1fd572bd8e5a9caed01c8e8ea3", "filename": "cover-6.png", "description": null, "uploaded_by": "40af3779-5dc8-478a-8869-ed4113126ddd", "date_created": "2027-01-01T07:32:55.571675+00:00"}', '6');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (15, 'articles', NULL, 1, 'create', NULL, '2027-01-01 07:32:55.577252+00', NULL, '{"id": 6, "body": "# Filtering and sorting items\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "filtering-and-sorting", "tags": ["guide", "api"], "cover": 6, "title": "Filtering and sorting items", "views": 0, "author": 1, "status": "draft", "featured": false, "date_created": "2027-01-01T07:32:55.577252+00:00", "date_updated": "2027-01-01T07:32:55.577252+00:00", "published_on": null}', '{}', '{"id": 6, "body": "# Filtering and sorting items\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "filtering-and-sorting", "tags": ["guide", "api"], "cover": 6, "title": "Filtering and sorting items", "views": 0, "author": 1, "status": "draft", "featured": false, "date_created": "2027-01-01T07:32:55.577252+00:00", "date_updated": "2027-01-01T07:32:55.577252+00:00", "published_on": null}', '6');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (17, 'fx_types', NULL, 1, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.722148+00', '88b2436f-2d9e-4103-a327-10619987b91e', '{"id": 1, "doc": {"a": [1, 2]}, "flag": true, "ident": "6f0c3b1e-6f0e-4c53-9b1e-2f9d3a7f0c11", "int_n": 3, "moment": "2026-11-26T09:30:00+00:00", "text_l": "a longer text", "text_s": "short", "float_n": "19.99"}', '{}', '{"id": 1, "doc": {"a": [1, 2]}, "flag": true, "ident": "6f0c3b1e-6f0e-4c53-9b1e-2f9d3a7f0c11", "int_n": 3, "moment": "2026-11-26T09:30:00+00:00", "text_l": "a longer text", "text_s": "short", "float_n": "19.99"}', '1');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (12, 'files', NULL, 1, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:55.562808+00', NULL, '{"id": 5, "size": 3983, "type": "image/png", "title": "Cover 5", "width": 48, "height": 27, "storage": "815ce8f0-e249-428f-98d4-dcb1d9c20c1b", "checksum": "9cfa55b2d71a7fadfb4cb66f7638f44067a081aae74877c825aa21cf37cd0b8e", "filename": "cover-5.png", "description": null, "uploaded_by": "40af3779-5dc8-478a-8869-ed4113126ddd", "date_created": "2027-01-01T07:32:55.562808+00:00"}', '{}', '{"id": 5, "size": 3983, "type": "image/png", "title": "Cover 5", "width": 48, "height": 27, "storage": "815ce8f0-e249-428f-98d4-dcb1d9c20c1b", "checksum": "9cfa55b2d71a7fadfb4cb66f7638f44067a081aae74877c825aa21cf37cd0b8e", "filename": "cover-5.png", "description": null, "uploaded_by": "40af3779-5dc8-478a-8869-ed4113126ddd", "date_created": "2027-01-01T07:32:55.562808+00:00"}', '5');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (13, 'articles', NULL, 1, 'create', NULL, '2027-01-01 07:32:55.568106+00', NULL, '{"id": 5, "body": "# Our old roadmap\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "old-roadmap", "tags": [], "cover": 5, "title": "Our old roadmap", "views": 77, "author": 3, "status": "archived", "featured": false, "date_created": "2027-01-01T07:32:55.568106+00:00", "date_updated": "2027-01-01T07:32:55.568106+00:00", "published_on": "2025-12-01T10:00:00+00:00"}', '{}', '{"id": 5, "body": "# Our old roadmap\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "old-roadmap", "tags": [], "cover": 5, "title": "Our old roadmap", "views": 77, "author": 3, "status": "archived", "featured": false, "date_created": "2027-01-01T07:32:55.568106+00:00", "date_updated": "2027-01-01T07:32:55.568106+00:00", "published_on": "2025-12-01T10:00:00+00:00"}', '5');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (16, 'site_settings', NULL, 1, 'create', NULL, '2027-01-01 07:32:55.581299+00', NULL, '{"id": 1, "tagline": "Notes on building with content", "site_name": "Northwind Journal", "contact_email": "hello@example.com", "maintenance_mode": false}', '{}', '{"id": 1, "tagline": "Notes on building with content", "site_name": "Northwind Journal", "contact_email": "hello@example.com", "maintenance_mode": false}', '1');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (18, 'fx_orders', NULL, 1, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.239072+00', '1bf2656b-db42-4550-b06f-d61274b6a8ff', '{"id": 1, "number": "A-1"}', '{}', '{"id": 1, "number": "A-1"}', '1');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (19, 'fx_invoices', NULL, 1, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.263614+00', 'c2f75987-d071-4d2d-a21f-daf3709b8875', '{"id": 1, "label": "first", "order": 1}', '{}', '{"id": 1, "label": "first", "order": 1}', '1');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (20, 'fx_authors', NULL, 1, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.281369+00', 'ea340ec9-e97f-489e-a202-00a6356ca73b', '{"id": 1, "name": "Ada"}', '{}', '{"id": 1, "name": "Ada"}', '1');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (21, 'fx_books', NULL, 1, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.281369+00', 'ea340ec9-e97f-489e-a202-00a6356ca73b', '{"id": 1, "title": "Notes", "author": 1}', '{}', '{"id": 1, "title": "Notes", "author": 1}', '1');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (22, 'fx_posts', NULL, 1, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.300143+00', '0e688d88-c560-4d28-bbcb-a9032fe0d93c', '{"id": 1, "title": "Hello"}', '{}', '{"id": 1, "title": "Hello"}', '1');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (23, 'fx_tags', NULL, 1, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.300143+00', '0e688d88-c560-4d28-bbcb-a9032fe0d93c', '{"id": 1, "name": "news"}', '{}', '{"id": 1, "name": "news"}', '1');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (24, 'fx_posts_fx_tags', NULL, 1, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.300143+00', '0e688d88-c560-4d28-bbcb-a9032fe0d93c', '{"id": 1, "fx_tags_id": 1, "link_order": "01a2d02a-816c-75d2-ae51-1e164ca604c7", "fx_posts_id": 1}', '{}', '{"id": 1, "fx_tags_id": 1, "link_order": "01a2d02a-816c-75d2-ae51-1e164ca604c7", "fx_posts_id": 1}', '1');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (25, 'fx_members', NULL, 1, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.319276+00', 'f1244435-f913-438c-97d5-2134feb1a41e', '{"id": 1, "name": "Bo"}', '{}', '{"id": 1, "name": "Bo"}', '1');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (26, 'fx_profiles', NULL, 1, 'create', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.319276+00', 'f1244435-f913-438c-97d5-2134feb1a41e', '{"id": 1, "bio": "about Bo", "member": 1}', '{}', '{"id": 1, "bio": "about Bo", "member": 1}', '1');
+INSERT INTO headla_release_fixture.headla_revisions VALUES (27, 'articles', NULL, 2, 'update', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.337154+00', '729af8ee-21a7-4d63-b517-38e8d6850aa1', '{"id": 1, "body": "# Getting started with headless content\n\nSample body text for this **demo** article, written in *Markdown*.", "slug": "getting-started", "tags": ["guide", "basics"], "cover": 1, "title": "Kept revision", "views": 1840, "author": 1, "status": "published", "featured": true, "date_created": "2027-01-01T07:32:55.518133+00:00", "date_updated": "2027-01-01T07:32:56.337154+00:00", "published_on": "2026-09-02T09:00:00+00:00"}', '{"title": "Getting started with headless content", "date_updated": "2027-01-01T07:32:55.518133+00:00"}', '{"title": "Kept revision", "date_updated": "2027-01-01T07:32:56.337154+00:00"}', '1');
 
 
 --
@@ -2058,7 +2058,7 @@ INSERT INTO headla_release_fixture.headla_row_policies VALUES (6, '018f0000-0000
 -- Data for Name: headla_schedules; Type: TABLE DATA; Schema: headla_release_fixture; Owner: -
 --
 
-INSERT INTO headla_release_fixture.headla_schedules VALUES (1, 'articles', NULL, '2030-06-01 09:00:00+00', 'change', '{"status": "archived"}', '9916d0db-3acf-48e2-b174-9960a24ceea9', '2026-12-31 13:46:59.518438+00', 'pending', NULL, NULL, '1', '{}', '{}', NULL, 0);
+INSERT INTO headla_release_fixture.headla_schedules VALUES (1, 'articles', NULL, '2030-06-01 09:00:00+00', 'change', '{"status": "archived"}', '40af3779-5dc8-478a-8869-ed4113126ddd', '2027-01-01 07:32:56.376458+00', 'pending', NULL, NULL, '1', '{}', '{}', NULL, 0);
 
 
 --
@@ -2071,7 +2071,7 @@ INSERT INTO headla_release_fixture.headla_schedules VALUES (1, 'articles', NULL,
 -- Data for Name: headla_settings; Type: TABLE DATA; Schema: headla_release_fixture; Owner: -
 --
 
-INSERT INTO headla_release_fixture.headla_settings VALUES (1, 'Headla Demo', 'en', NULL, 'right', 15, false, 24, 30, 12, '', 587, 'starttls', '', NULL, '', 53, '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef', true, true, 10, 15, NULL, true, false, '0509376d-f558-4bce-8a74-a0091edd812a');
+INSERT INTO headla_release_fixture.headla_settings VALUES (1, 'Headla Demo', 'en', NULL, 'right', 15, false, 24, 30, 12, '', 587, 'starttls', '', NULL, '', 53, '0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef', true, true, 10, 15, NULL, true, false, '10b0a125-1921-419d-814b-0bd9d4363bcd');
 
 
 --
@@ -2084,18 +2084,18 @@ INSERT INTO headla_release_fixture.headla_settings VALUES (1, 'Headla Demo', 'en
 -- Data for Name: headla_user_roles; Type: TABLE DATA; Schema: headla_release_fixture; Owner: -
 --
 
-INSERT INTO headla_release_fixture.headla_user_roles VALUES ('9916d0db-3acf-48e2-b174-9960a24ceea9', '018f0000-0000-7000-8000-00000000000a');
-INSERT INTO headla_release_fixture.headla_user_roles VALUES ('e3081848-354d-4910-9e50-3ededad4bf78', '018f0000-0000-7000-8000-00000000000e');
-INSERT INTO headla_release_fixture.headla_user_roles VALUES ('40076e32-7e86-4fe6-9c93-118a2fc19103', '018f0000-0000-7000-8000-00000000000b');
+INSERT INTO headla_release_fixture.headla_user_roles VALUES ('40af3779-5dc8-478a-8869-ed4113126ddd', '018f0000-0000-7000-8000-00000000000a');
+INSERT INTO headla_release_fixture.headla_user_roles VALUES ('f7cc6ec9-fb31-4e4c-8fe1-65a6bf2de53b', '018f0000-0000-7000-8000-00000000000e');
+INSERT INTO headla_release_fixture.headla_user_roles VALUES ('20542f7f-d0c9-43e0-828d-9d8ba88b4349', '018f0000-0000-7000-8000-00000000000b');
 
 
 --
 -- Data for Name: headla_users; Type: TABLE DATA; Schema: headla_release_fixture; Owner: -
 --
 
-INSERT INTO headla_release_fixture.headla_users VALUES ('e3081848-354d-4910-9e50-3ededad4bf78', 'editor@example.com', 'Erin', 'Editor', '$argon2id$v=19$m=19456,t=2,p=1$BpUkAcPI+nIJekXl3ThcpA$LwNMtu08sb7YyOpFDc9bd8wBNC99VbSoJQBbbz8z8VY', 'active', NULL, 0, NULL, false, 0, false, 0, NULL);
-INSERT INTO headla_release_fixture.headla_users VALUES ('40076e32-7e86-4fe6-9c93-118a2fc19103', 'author@example.com', 'Mara', 'Lindqvist', '$argon2id$v=19$m=19456,t=2,p=1$VKf2jFqddtHHB160rw90eA$uiPERYCVz4ZzYpH7eZkhyt+iUdLTzRxzpObm0MoB1/U', 'active', NULL, 0, NULL, false, 0, false, 0, NULL);
-INSERT INTO headla_release_fixture.headla_users VALUES ('9916d0db-3acf-48e2-b174-9960a24ceea9', 'admin@example.com', 'Admin', 'User', '$argon2id$v=19$m=19456,t=2,p=1$v2la4AXAVNI4sUq3cp42KA$g6atmXgfed4CNdUxewLx0DDekw2pr+6VJb52sC5MQdQ', 'active', '2026-12-31 13:46:58.253943+00', 0, NULL, false, 0, false, 0, NULL);
+INSERT INTO headla_release_fixture.headla_users VALUES ('f7cc6ec9-fb31-4e4c-8fe1-65a6bf2de53b', 'editor@example.com', 'Erin', 'Editor', '$argon2id$v=19$m=19456,t=2,p=1$V5c4VhnLwAmnmjZL1U07yQ$X6rJuSg7esCUYYL/AEodJuxY5ILR5YmTqSPjPsHYuFM', 'active', NULL, 0, NULL, false, 0, false, 0, NULL);
+INSERT INTO headla_release_fixture.headla_users VALUES ('20542f7f-d0c9-43e0-828d-9d8ba88b4349', 'author@example.com', 'Mara', 'Lindqvist', '$argon2id$v=19$m=19456,t=2,p=1$xU6i46+IYXqSp/AOKwsgQA$ZT692xcuOpsvRCP0+bEeOPThJ1liTA2L7mBp+JG8i2I', 'active', NULL, 0, NULL, false, 0, false, 0, NULL);
+INSERT INTO headla_release_fixture.headla_users VALUES ('40af3779-5dc8-478a-8869-ed4113126ddd', 'admin@example.com', 'Admin', 'User', '$argon2id$v=19$m=19456,t=2,p=1$APeTjY4Cv1m+MFm48SXYog$mNwfDHKXZyTz96/QjK5NBhOdTYBylf+svUL4kIA4/N4', 'active', '2027-01-01 07:32:55.641105+00', 0, NULL, false, 0, false, 0, NULL);
 
 
 --
@@ -2817,10 +2817,10 @@ CREATE INDEX headla_auth_flows_expires ON headla_release_fixture.headla_auth_flo
 
 
 --
--- Name: headla_fts_9313eed65da2; Type: INDEX; Schema: headla_release_fixture; Owner: -
+-- Name: headla_fts_3f4e8976ae14; Type: INDEX; Schema: headla_release_fixture; Owner: -
 --
 
-CREATE INDEX headla_fts_9313eed65da2 ON headla_release_fixture.articles USING gin (to_tsvector('simple'::regconfig, "left"(body, 50000)));
+CREATE INDEX headla_fts_3f4e8976ae14 ON headla_release_fixture.articles USING gin (to_tsvector('simple'::regconfig, "left"(body, 50000)));
 
 
 --
@@ -2901,185 +2901,185 @@ CREATE INDEX headla_spent_tokens_spent_at ON headla_release_fixture.headla_spent
 
 
 --
--- Name: headla_trgm_07a0137faaee; Type: INDEX; Schema: headla_release_fixture; Owner: -
+-- Name: headla_trgm_132517410a90; Type: INDEX; Schema: headla_release_fixture; Owner: -
 --
 
-CREATE INDEX headla_trgm_07a0137faaee ON headla_release_fixture.site_settings USING gin (contact_email public.gin_trgm_ops);
-
-
---
--- Name: headla_trgm_18ff258f959d; Type: INDEX; Schema: headla_release_fixture; Owner: -
---
-
-CREATE INDEX headla_trgm_18ff258f959d ON headla_release_fixture.authors USING gin (bio public.gin_trgm_ops);
+CREATE INDEX headla_trgm_132517410a90 ON headla_release_fixture.fx_books USING gin (title public.gin_trgm_ops);
 
 
 --
--- Name: headla_trgm_1978e59281dc; Type: INDEX; Schema: headla_release_fixture; Owner: -
+-- Name: headla_trgm_2172a2c17b83; Type: INDEX; Schema: headla_release_fixture; Owner: -
 --
 
-CREATE INDEX headla_trgm_1978e59281dc ON headla_release_fixture.fx_tags USING gin (name public.gin_trgm_ops);
-
-
---
--- Name: headla_trgm_1e695b143fdb; Type: INDEX; Schema: headla_release_fixture; Owner: -
---
-
-CREATE INDEX headla_trgm_1e695b143fdb ON headla_release_fixture.fx_posts USING gin (title public.gin_trgm_ops);
+CREATE INDEX headla_trgm_2172a2c17b83 ON headla_release_fixture.fx_invoices USING gin (label public.gin_trgm_ops);
 
 
 --
--- Name: headla_trgm_20f8c4241b3e; Type: INDEX; Schema: headla_release_fixture; Owner: -
+-- Name: headla_trgm_23d7093c2507; Type: INDEX; Schema: headla_release_fixture; Owner: -
 --
 
-CREATE INDEX headla_trgm_20f8c4241b3e ON headla_release_fixture.files USING gin (type public.gin_trgm_ops);
-
-
---
--- Name: headla_trgm_3334966f3086; Type: INDEX; Schema: headla_release_fixture; Owner: -
---
-
-CREATE INDEX headla_trgm_3334966f3086 ON headla_release_fixture.fx_books USING gin (title public.gin_trgm_ops);
+CREATE INDEX headla_trgm_23d7093c2507 ON headla_release_fixture.files USING gin (filename public.gin_trgm_ops);
 
 
 --
--- Name: headla_trgm_38b2bd3698f1; Type: INDEX; Schema: headla_release_fixture; Owner: -
+-- Name: headla_trgm_263bdf9550cd; Type: INDEX; Schema: headla_release_fixture; Owner: -
 --
 
-CREATE INDEX headla_trgm_38b2bd3698f1 ON headla_release_fixture.files USING gin (uploaded_by public.gin_trgm_ops);
-
-
---
--- Name: headla_trgm_3de625f3f451; Type: INDEX; Schema: headla_release_fixture; Owner: -
---
-
-CREATE INDEX headla_trgm_3de625f3f451 ON headla_release_fixture.files USING gin (checksum public.gin_trgm_ops);
+CREATE INDEX headla_trgm_263bdf9550cd ON headla_release_fixture.site_settings USING gin (contact_email public.gin_trgm_ops);
 
 
 --
--- Name: headla_trgm_553691925845; Type: INDEX; Schema: headla_release_fixture; Owner: -
+-- Name: headla_trgm_28eb6fb8149b; Type: INDEX; Schema: headla_release_fixture; Owner: -
 --
 
-CREATE INDEX headla_trgm_553691925845 ON headla_release_fixture.authors USING gin (name public.gin_trgm_ops);
-
-
---
--- Name: headla_trgm_57a05e2c355a; Type: INDEX; Schema: headla_release_fixture; Owner: -
---
-
-CREATE INDEX headla_trgm_57a05e2c355a ON headla_release_fixture.site_settings USING gin (site_name public.gin_trgm_ops);
+CREATE INDEX headla_trgm_28eb6fb8149b ON headla_release_fixture.articles USING gin (body public.gin_trgm_ops);
 
 
 --
--- Name: headla_trgm_60aba6dbc84c; Type: INDEX; Schema: headla_release_fixture; Owner: -
+-- Name: headla_trgm_2d8c48257aed; Type: INDEX; Schema: headla_release_fixture; Owner: -
 --
 
-CREATE INDEX headla_trgm_60aba6dbc84c ON headla_release_fixture.site_settings USING gin (tagline public.gin_trgm_ops);
-
-
---
--- Name: headla_trgm_6210e77cd6a2; Type: INDEX; Schema: headla_release_fixture; Owner: -
---
-
-CREATE INDEX headla_trgm_6210e77cd6a2 ON headla_release_fixture.fx_orders USING gin (number public.gin_trgm_ops);
+CREATE INDEX headla_trgm_2d8c48257aed ON headla_release_fixture.files USING gin (uploaded_by public.gin_trgm_ops);
 
 
 --
--- Name: headla_trgm_83c0eaec18b7; Type: INDEX; Schema: headla_release_fixture; Owner: -
+-- Name: headla_trgm_2de8e10dc6aa; Type: INDEX; Schema: headla_release_fixture; Owner: -
 --
 
-CREATE INDEX headla_trgm_83c0eaec18b7 ON headla_release_fixture.files USING gin (filename public.gin_trgm_ops);
-
-
---
--- Name: headla_trgm_972db10f7492; Type: INDEX; Schema: headla_release_fixture; Owner: -
---
-
-CREATE INDEX headla_trgm_972db10f7492 ON headla_release_fixture.fx_types USING gin (text_s public.gin_trgm_ops);
+CREATE INDEX headla_trgm_2de8e10dc6aa ON headla_release_fixture.articles USING gin (slug public.gin_trgm_ops);
 
 
 --
--- Name: headla_trgm_9df6aea0cc60; Type: INDEX; Schema: headla_release_fixture; Owner: -
+-- Name: headla_trgm_343da702b787; Type: INDEX; Schema: headla_release_fixture; Owner: -
 --
 
-CREATE INDEX headla_trgm_9df6aea0cc60 ON headla_release_fixture.articles USING gin (title public.gin_trgm_ops);
-
-
---
--- Name: headla_trgm_b47afb8261a3; Type: INDEX; Schema: headla_release_fixture; Owner: -
---
-
-CREATE INDEX headla_trgm_b47afb8261a3 ON headla_release_fixture.files USING gin (description public.gin_trgm_ops);
+CREATE INDEX headla_trgm_343da702b787 ON headla_release_fixture.files USING gin (checksum public.gin_trgm_ops);
 
 
 --
--- Name: headla_trgm_ba17db3f51ec; Type: INDEX; Schema: headla_release_fixture; Owner: -
+-- Name: headla_trgm_3691fca4cd78; Type: INDEX; Schema: headla_release_fixture; Owner: -
 --
 
-CREATE INDEX headla_trgm_ba17db3f51ec ON headla_release_fixture.fx_profiles USING gin (bio public.gin_trgm_ops);
-
-
---
--- Name: headla_trgm_c0cef250ffcb; Type: INDEX; Schema: headla_release_fixture; Owner: -
---
-
-CREATE INDEX headla_trgm_c0cef250ffcb ON headla_release_fixture.articles USING gin (status public.gin_trgm_ops);
+CREATE INDEX headla_trgm_3691fca4cd78 ON headla_release_fixture.files USING gin (title public.gin_trgm_ops);
 
 
 --
--- Name: headla_trgm_cc443831b7b3; Type: INDEX; Schema: headla_release_fixture; Owner: -
+-- Name: headla_trgm_36e76bb4eaf4; Type: INDEX; Schema: headla_release_fixture; Owner: -
 --
 
-CREATE INDEX headla_trgm_cc443831b7b3 ON headla_release_fixture.files USING gin (title public.gin_trgm_ops);
-
-
---
--- Name: headla_trgm_d2b52deeaf7e; Type: INDEX; Schema: headla_release_fixture; Owner: -
---
-
-CREATE INDEX headla_trgm_d2b52deeaf7e ON headla_release_fixture.fx_types USING gin (text_l public.gin_trgm_ops);
+CREATE INDEX headla_trgm_36e76bb4eaf4 ON headla_release_fixture.fx_authors USING gin (name public.gin_trgm_ops);
 
 
 --
--- Name: headla_trgm_d40213586cb2; Type: INDEX; Schema: headla_release_fixture; Owner: -
+-- Name: headla_trgm_38e15ecc7c4c; Type: INDEX; Schema: headla_release_fixture; Owner: -
 --
 
-CREATE INDEX headla_trgm_d40213586cb2 ON headla_release_fixture.articles USING gin (slug public.gin_trgm_ops);
-
-
---
--- Name: headla_trgm_d58ce408f2fd; Type: INDEX; Schema: headla_release_fixture; Owner: -
---
-
-CREATE INDEX headla_trgm_d58ce408f2fd ON headla_release_fixture.fx_invoices USING gin (label public.gin_trgm_ops);
+CREATE INDEX headla_trgm_38e15ecc7c4c ON headla_release_fixture.authors USING gin (email public.gin_trgm_ops);
 
 
 --
--- Name: headla_trgm_d605fa7ada60; Type: INDEX; Schema: headla_release_fixture; Owner: -
+-- Name: headla_trgm_59c7a934bc8d; Type: INDEX; Schema: headla_release_fixture; Owner: -
 --
 
-CREATE INDEX headla_trgm_d605fa7ada60 ON headla_release_fixture.fx_authors USING gin (name public.gin_trgm_ops);
-
-
---
--- Name: headla_trgm_dcaa329879ec; Type: INDEX; Schema: headla_release_fixture; Owner: -
---
-
-CREATE INDEX headla_trgm_dcaa329879ec ON headla_release_fixture.authors USING gin (email public.gin_trgm_ops);
+CREATE INDEX headla_trgm_59c7a934bc8d ON headla_release_fixture.fx_posts USING gin (title public.gin_trgm_ops);
 
 
 --
--- Name: headla_trgm_e88e3b202fb3; Type: INDEX; Schema: headla_release_fixture; Owner: -
+-- Name: headla_trgm_770580e71701; Type: INDEX; Schema: headla_release_fixture; Owner: -
 --
 
-CREATE INDEX headla_trgm_e88e3b202fb3 ON headla_release_fixture.articles USING gin (body public.gin_trgm_ops);
+CREATE INDEX headla_trgm_770580e71701 ON headla_release_fixture.authors USING gin (name public.gin_trgm_ops);
 
 
 --
--- Name: headla_trgm_ffec988f201e; Type: INDEX; Schema: headla_release_fixture; Owner: -
+-- Name: headla_trgm_8c09ea7843b2; Type: INDEX; Schema: headla_release_fixture; Owner: -
 --
 
-CREATE INDEX headla_trgm_ffec988f201e ON headla_release_fixture.fx_members USING gin (name public.gin_trgm_ops);
+CREATE INDEX headla_trgm_8c09ea7843b2 ON headla_release_fixture.site_settings USING gin (tagline public.gin_trgm_ops);
+
+
+--
+-- Name: headla_trgm_8cb89fd602a7; Type: INDEX; Schema: headla_release_fixture; Owner: -
+--
+
+CREATE INDEX headla_trgm_8cb89fd602a7 ON headla_release_fixture.fx_profiles USING gin (bio public.gin_trgm_ops);
+
+
+--
+-- Name: headla_trgm_9d8664ed8d17; Type: INDEX; Schema: headla_release_fixture; Owner: -
+--
+
+CREATE INDEX headla_trgm_9d8664ed8d17 ON headla_release_fixture.articles USING gin (status public.gin_trgm_ops);
+
+
+--
+-- Name: headla_trgm_aadaa2dbe6f1; Type: INDEX; Schema: headla_release_fixture; Owner: -
+--
+
+CREATE INDEX headla_trgm_aadaa2dbe6f1 ON headla_release_fixture.files USING gin (description public.gin_trgm_ops);
+
+
+--
+-- Name: headla_trgm_ad123edc05ec; Type: INDEX; Schema: headla_release_fixture; Owner: -
+--
+
+CREATE INDEX headla_trgm_ad123edc05ec ON headla_release_fixture.site_settings USING gin (site_name public.gin_trgm_ops);
+
+
+--
+-- Name: headla_trgm_b19cb57f46d1; Type: INDEX; Schema: headla_release_fixture; Owner: -
+--
+
+CREATE INDEX headla_trgm_b19cb57f46d1 ON headla_release_fixture.articles USING gin (title public.gin_trgm_ops);
+
+
+--
+-- Name: headla_trgm_c25c1d1100d5; Type: INDEX; Schema: headla_release_fixture; Owner: -
+--
+
+CREATE INDEX headla_trgm_c25c1d1100d5 ON headla_release_fixture.fx_types USING gin (text_l public.gin_trgm_ops);
+
+
+--
+-- Name: headla_trgm_c8e4c3028418; Type: INDEX; Schema: headla_release_fixture; Owner: -
+--
+
+CREATE INDEX headla_trgm_c8e4c3028418 ON headla_release_fixture.files USING gin (type public.gin_trgm_ops);
+
+
+--
+-- Name: headla_trgm_df63ed1b2a2a; Type: INDEX; Schema: headla_release_fixture; Owner: -
+--
+
+CREATE INDEX headla_trgm_df63ed1b2a2a ON headla_release_fixture.fx_orders USING gin (number public.gin_trgm_ops);
+
+
+--
+-- Name: headla_trgm_e5689302d97d; Type: INDEX; Schema: headla_release_fixture; Owner: -
+--
+
+CREATE INDEX headla_trgm_e5689302d97d ON headla_release_fixture.fx_types USING gin (text_s public.gin_trgm_ops);
+
+
+--
+-- Name: headla_trgm_e86f232337f9; Type: INDEX; Schema: headla_release_fixture; Owner: -
+--
+
+CREATE INDEX headla_trgm_e86f232337f9 ON headla_release_fixture.fx_tags USING gin (name public.gin_trgm_ops);
+
+
+--
+-- Name: headla_trgm_e8e825949520; Type: INDEX; Schema: headla_release_fixture; Owner: -
+--
+
+CREATE INDEX headla_trgm_e8e825949520 ON headla_release_fixture.fx_members USING gin (name public.gin_trgm_ops);
+
+
+--
+-- Name: headla_trgm_ea1d0c892ae6; Type: INDEX; Schema: headla_release_fixture; Owner: -
+--
+
+CREATE INDEX headla_trgm_ea1d0c892ae6 ON headla_release_fixture.authors USING gin (bio public.gin_trgm_ops);
 
 
 --

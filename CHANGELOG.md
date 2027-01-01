@@ -9,6 +9,16 @@ Numbers up to about 2100 (`#1490`) belong to the tracker used before the first r
 
 ## Unreleased
 
+## [0.1.1] - 2027-01-01
+
+### Fixed
+- **A late timer no longer fills the disk** (#85). When a scheduled job's time had already passed before Headla looked at it, for example
+  because the computer slept, Headla repeated the same warning without an end and did not run that schedule again until a restart. It
+  now reports the missed time once and goes on.
+- **Background jobs go on after a short database outage** (#86). When PostgreSQL could not be reached for some seconds, the job worker ended
+  and no mail, webhook or scheduled job ran until Headla was started again. The worker now starts again by itself as soon as the database
+  answers.
+
 ## [0.1.0] - 2026-12-31
 
 The first public release of Headla, a headless CMS written in Rust. It is an early alpha: expect breaking changes before version 1.0.
