@@ -28,7 +28,7 @@ members = [
 resolver = "2"
 
 [workspace.package]
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "FSL-1.1-ALv2"
 repository = "https://github.com/headla/headla"
@@ -36,22 +36,22 @@ homepage = "https://headla.com"
 authors = ["The Headla Authors <contact@headla.com>"]
 
 [workspace.dependencies]
-headla-core = { path = "crates/core", version = "0.1.0", default-features = false }
-headla-cache = { path = "crates/cache", version = "0.1.0" }
-headla-access = { path = "crates/access", version = "0.1.0" }
-headla-db = { path = "crates/db", version = "0.1.0" }
-headla-events = { path = "crates/events", version = "0.1.0" }
-headla-mail = { path = "crates/mail", version = "0.1.0" }
-headla-secrets = { path = "crates/secrets", version = "0.1.0" }
-headla-net = { path = "crates/net", version = "0.1.0" }
-headla-wire = { path = "crates/wire", version = "0.1.0" }
-headla-jobs = { path = "crates/jobs", version = "0.1.0" }
-headla-services = { path = "crates/services", version = "0.1.0" }
-headla-api = { path = "crates/api", version = "0.1.0" }
-headla-testkit = { path = "crates/testkit", version = "0.1.0" }
-headla-registry-build = { path = "crates/registry-build", version = "0.1.0" }
-headla-testroot = { path = "crates/testroot", version = "0.1.0" }
-headla = { path = "crates/server", version = "0.1.0" }
+headla-core = { path = "crates/core", version = "0.1.1", default-features = false }
+headla-cache = { path = "crates/cache", version = "0.1.1" }
+headla-access = { path = "crates/access", version = "0.1.1" }
+headla-db = { path = "crates/db", version = "0.1.1" }
+headla-events = { path = "crates/events", version = "0.1.1" }
+headla-mail = { path = "crates/mail", version = "0.1.1" }
+headla-secrets = { path = "crates/secrets", version = "0.1.1" }
+headla-net = { path = "crates/net", version = "0.1.1" }
+headla-wire = { path = "crates/wire", version = "0.1.1" }
+headla-jobs = { path = "crates/jobs", version = "0.1.1" }
+headla-services = { path = "crates/services", version = "0.1.1" }
+headla-api = { path = "crates/api", version = "0.1.1" }
+headla-testkit = { path = "crates/testkit", version = "0.1.1" }
+headla-registry-build = { path = "crates/registry-build", version = "0.1.1" }
+headla-testroot = { path = "crates/testroot", version = "0.1.1" }
+headla = { path = "crates/server", version = "0.1.1" }
 
 serde = { version = "=1.0.230", features = ["derive"] }
 serde_json = { version = "=1.0.157", features = ["preserve_order", "float_roundtrip"] }

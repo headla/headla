@@ -26,7 +26,7 @@ app reads it through a REST API. Everything is in one program; your data stays i
 ```yaml
 services:
   headla:
-    image: headla/headla:0.1.0
+    image: headla/headla:0.1.1
     ports: ["127.0.0.1:8800:8800"]
     environment:
       DATABASE_URL: postgres://postgres:only-for-trying@db/postgres
