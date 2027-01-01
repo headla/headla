@@ -3,6 +3,7 @@
 //! no new job, lets the running ones finish (up to a grace period) and then the
 //! queue library hands anything unfinished back to the queue.
 
+use crate::hand_back::{hand_back, recovered};
 use crate::job::{Envelope, JobContext, JobError};
 use crate::pause::Pause;
 use crate::queue::Queue;
@@ -18,7 +19,7 @@ use apalis_core::backend::ext::BackendExt;
 use apalis_postgres::Config;
 use futures::FutureExt;
 use headla_events::EventBus;
-use std::sync::Arc;
+use std::sync::{Arc, Mutex, PoisonError};
 use std::time::Duration;
 use tokio::sync::watch;
 use tokio::task::JoinHandle;
@@ -120,7 +121,8 @@ async fn run_job(
 #[derive(Debug)]
 pub struct Workers {
     queue: Queue,
-    name: String,
+    /// The name of the worker that runs now: one that starts again gets a new one.
+    name: Arc<Mutex<String>>,
     stop: watch::Sender<bool>,
     done: JoinHandle<()>,
     ticks: Vec<JoinHandle<()>>,
@@ -129,8 +131,8 @@ pub struct Workers {
 
 impl Workers {
     /// The name this worker has in the queue (what the jobs it takes are locked by).
-    pub fn name(&self) -> &str {
-        &self.name
+    pub fn name(&self) -> String {
+        current(&self.name)
     }
 
     /// Also turn events from `bus` into jobs, by `rules`, until these workers stop.
@@ -164,47 +166,44 @@ impl Workers {
             tracing::warn!("workers did not stop in time; abandoning running jobs to the queue");
             done.abort();
         }
-        hand_back(&self.queue, &self.name).await;
+        hand_back(&self.queue, &current(&self.name)).await;
     }
 }
 
-/// Put back the jobs this worker took and did not finish. A worker fetches jobs ahead of running them (`Queued`), and a job whose
-/// handler was dropped at the end of the grace period is still `Running`: both rows stay locked by a worker that is gone, and no
-/// other worker takes them until the queue library's orphan window (minutes) ends. The ones that finished are `Done` and are left.
-///
-/// The worker may have dropped a fetch of its own at the moment it closed: the statement is on its way to the database and can
-/// commit after this runs. Every connection of the pool that is idle is taken first (taking one waits until the database has
-/// answered whatever was left unread on it), so the update comes after that commit.
-async fn hand_back(queue: &Queue, worker: &str) {
-    let pool = queue.pool();
-    let mut held = vec![];
-    for _ in 0..pool.size() {
-        match tokio::time::timeout(Duration::from_millis(250), pool.acquire()).await {
-            Ok(Ok(conn)) => held.push(conn),
-            _ => break,
-        }
-    }
-    let update = sqlx::query(
-        "UPDATE apalis.jobs SET status = 'Pending', lock_by = NULL, lock_at = NULL
-         WHERE job_type = $1 AND lock_by = $2 AND status IN ('Queued', 'Running')",
-    )
-    .bind(queue.name())
-    .bind(worker);
-    let handed = match held.last_mut() {
-        Some(conn) => update.execute(&mut **conn).await,
-        None => update.execute(pool).await,
+/// The name in `name`; a panic elsewhere while it was held leaves a whole name behind.
+fn current(name: &Mutex<String>) -> String {
+    name.lock().unwrap_or_else(PoisonError::into_inner).clone()
+}
+
+/// Run one worker named `name` until it is told to stop or ends with an error, which is logged.
+async fn work(
+    queue: &Queue,
+    name: &str,
+    registry: Arc<Registry>,
+    cfg: &RunConfig,
+    mut stopped: watch::Receiver<bool>,
+) {
+    let config = Config::default()
+        .queue(queue.name())
+        .batch_size(cfg.concurrency.max(1));
+    let backend = queue
+        .storage()
+        .with_config(config)
+        .poll_with_strategy(Pause::new(cfg.poll));
+    let retry = JobRetry::new(registry.clone(), cfg.backoff);
+    let worker = WorkerBuilder::new(name.to_string())
+        .backend(backend)
+        .data(registry)
+        // The limit wraps the retries: a job in its backoff keeps its slot.
+        .concurrency(cfg.concurrency.max(1))
+        .retry(retry)
+        .build(run_job);
+    let signal = async move {
+        let _ = stopped.wait_for(|s| *s).await;
+        Ok::<(), apalis_core::error::WorkerError>(())
     };
-    match handed {
-        Ok(done) if done.rows_affected() > 0 => {
-            tracing::info!(
-                jobs = done.rows_affected(),
-                "jobs this worker had not finished went back to the queue"
-            );
-        }
-        Ok(_) => {}
-        Err(e) => {
-            tracing::warn!(error = %e, "could not hand back the jobs this worker had not finished")
-        }
+    if let Err(e) = worker.run_until(signal).await {
+        tracing::error!(error = %e, "job worker stopped with an error");
     }
 }
 
@@ -217,29 +216,19 @@ pub fn start(
     cfg: &RunConfig,
 ) -> Workers {
     let (stop, mut stopped) = watch::channel(false);
-    let config = Config::default()
-        .queue(queue.name())
-        .batch_size(cfg.concurrency.max(1));
-    let backend = queue
-        .storage()
-        .with_config(config)
-        .poll_with_strategy(Pause::new(cfg.poll));
-    let retry = JobRetry::new(registry.clone(), cfg.backoff);
-    let name = worker_name(queue.name());
-    let worker = WorkerBuilder::new(name.clone())
-        .backend(backend)
-        .data(registry)
-        // The limit wraps the retries: a job in its backoff keeps its slot.
-        .concurrency(cfg.concurrency.max(1))
-        .retry(retry)
-        .build(run_job);
+    let name = Arc::new(Mutex::new(worker_name(queue.name())));
+    let (own, shown, settings) = (queue.clone(), name.clone(), cfg.clone());
+    // The queue library ends a worker at the first error of the database, for example when it was away for some seconds. The worker
+    // then starts again once the database answers; without that no job would run until Headla itself is started again (issue #86).
     let done = tokio::spawn(async move {
-        let signal = async move {
-            let _ = stopped.wait_for(|s| *s).await;
-            Ok::<(), apalis_core::error::WorkerError>(())
-        };
-        if let Err(e) = worker.run_until(signal).await {
-            tracing::error!(error = %e, "job worker stopped with an error");
+        loop {
+            let worker = current(&shown);
+            work(&own, &worker, registry.clone(), &settings, stopped.clone()).await;
+            if *stopped.borrow() || !recovered(&own, &worker, &mut stopped).await {
+                return;
+            }
+            *shown.lock().unwrap_or_else(PoisonError::into_inner) = worker_name(own.name());
+            tracing::info!("the job worker starts again");
         }
     });
     let ticks = schedules
