@@ -261,3 +261,7 @@ pub fn start(
         grace: cfg.grace,
     }
 }
+
+#[cfg(test)]
+#[path = "runner_tests.rs"]
+mod tests;
