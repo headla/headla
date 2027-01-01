@@ -3,7 +3,7 @@
 //! no new job, lets the running ones finish (up to a grace period) and then the
 //! queue library hands anything unfinished back to the queue.
 
-use crate::hand_back::{hand_back, recovered};
+use crate::hand_back::{hand_back, next_wait, recovered};
 use crate::job::{Envelope, JobContext, JobError};
 use crate::pause::Pause;
 use crate::queue::Queue;
@@ -20,7 +20,7 @@ use apalis_postgres::Config;
 use futures::FutureExt;
 use headla_events::EventBus;
 use std::sync::{Arc, Mutex, PoisonError};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 use tokio::sync::watch;
 use tokio::task::JoinHandle;
 
@@ -207,6 +207,30 @@ async fn work(
     }
 }
 
+/// Run a worker, and a new one each time it ended with an error, until told to stop. The queue library ends a worker at the first
+/// error of the database, for example when it was away for some seconds; no job would run after that until Headla itself is started
+/// again (issue #86). `name` always holds the name of the worker that runs: the library refuses a name it has seen.
+async fn keep_working(
+    queue: &Queue,
+    name: &Mutex<String>,
+    registry: Arc<Registry>,
+    cfg: &RunConfig,
+    mut stopped: watch::Receiver<bool>,
+) {
+    let mut wait = Duration::ZERO;
+    loop {
+        let worker = current(name);
+        let started = Instant::now();
+        work(queue, &worker, registry.clone(), cfg, stopped.clone()).await;
+        wait = next_wait(wait, started.elapsed());
+        if !recovered(queue, &worker, &mut wait, &mut stopped).await {
+            return;
+        }
+        *name.lock().unwrap_or_else(PoisonError::into_inner) = worker_name(queue.name());
+        tracing::info!("the job worker starts again");
+    }
+}
+
 /// Start a worker on `queue` that runs the jobs of `registry`, and tick the
 /// `schedules` (each tick queues its job once across all instances).
 pub fn start(
@@ -215,21 +239,11 @@ pub fn start(
     schedules: Vec<Schedule>,
     cfg: &RunConfig,
 ) -> Workers {
-    let (stop, mut stopped) = watch::channel(false);
+    let (stop, stopped) = watch::channel(false);
     let name = Arc::new(Mutex::new(worker_name(queue.name())));
     let (own, shown, settings) = (queue.clone(), name.clone(), cfg.clone());
-    // The queue library ends a worker at the first error of the database, for example when it was away for some seconds. The worker
-    // then starts again once the database answers; without that no job would run until Headla itself is started again (issue #86).
     let done = tokio::spawn(async move {
-        loop {
-            let worker = current(&shown);
-            work(&own, &worker, registry.clone(), &settings, stopped.clone()).await;
-            if *stopped.borrow() || !recovered(&own, &worker, &mut stopped).await {
-                return;
-            }
-            *shown.lock().unwrap_or_else(PoisonError::into_inner) = worker_name(own.name());
-            tracing::info!("the job worker starts again");
-        }
+        keep_working(&own, &shown, registry, &settings, stopped).await;
     });
     let ticks = schedules
         .into_iter()
