@@ -228,10 +228,12 @@ jobs:
       - uses: taiki-e/install-action@fe3acb53a98b62c772db35de75ce0e4595e7ca8c # v2.90.8
         with:
           tool: cargo-mutants@27.1.0
+      # Some tests stop a server in the middle of its work, which can leave a measurement file without its header. One such file
+      # must not end the report; a failed test still does, and so does coverage below the limit.
       - name: Measure
         run: >-
           cargo llvm-cov --workspace --exclude headla-admin --exclude headla-check --locked
-          --json --summary-only --output-path coverage.json
+          --failure-mode all --json --summary-only --output-path coverage.json
       - name: Report (fails below 80% for headla-core, headla-db and headla-access)
         run: python3 .github/scripts/coverage.py coverage.json 80 core db access
 
