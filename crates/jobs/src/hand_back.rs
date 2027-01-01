@@ -49,7 +49,7 @@ pub(crate) async fn hand_back(queue: &Queue, worker: &str) -> bool {
             let jobs = done.rows_affected();
             tracing::info!(
                 jobs,
-                "jobs this worker had not finished went back to the queue"
+                "handed the unfinished jobs of this worker back to the queue"
             );
             true
         }

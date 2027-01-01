@@ -222,6 +222,9 @@ async fn keep_working(
         let worker = current(name);
         let started = Instant::now();
         work(queue, &worker, registry.clone(), cfg, stopped.clone()).await;
+        if *stopped.borrow() {
+            return;
+        }
         wait = next_wait(wait, started.elapsed());
         if !recovered(queue, &worker, &mut wait, &mut stopped).await {
             return;
