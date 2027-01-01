@@ -9,7 +9,7 @@ Save this as `compose.yaml` in an empty folder:
 ```yaml
 services:
   headla:
-    image: headla/headla:0.1.0
+    image: headla/headla:0.1.1
     ports: ["127.0.0.1:8800:8800"]
     environment:
       DATABASE_URL: postgres://postgres:only-for-trying@db/postgres
@@ -132,7 +132,7 @@ Take the version and the platform from the [releases](https://github.com/headla/
 `aarch64-unknown-linux-gnu`.
 
 ```sh
-VERSION=0.1.0
+VERSION=0.1.1
 PLATFORM=x86_64-unknown-linux-gnu
 curl -fLO "https://github.com/headla/headla/releases/download/v$VERSION/headla-$VERSION-$PLATFORM.tar.gz"
 curl -fLO "https://github.com/headla/headla/releases/download/v$VERSION/SHA256SUMS"
@@ -225,7 +225,7 @@ chmod 600 .env
 cat > compose.yaml <<'YAML'
 services:
   headla:
-    image: headla/headla:0.1.0
+    image: headla/headla:0.1.1
     restart: unless-stopped
     # Headla ends its running jobs before it stops when it gets this signal.
     stop_signal: SIGINT
